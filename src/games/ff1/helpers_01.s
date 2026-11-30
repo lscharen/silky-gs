@@ -4,91 +4,15 @@
 
             mx    %11
 
-_R01_000
-            phk
-            plb
-            lda   lut_OWPtrTbl+$100,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R01_000    LDA_LONG_X MinimapDecompress-$3E40      ; lda lut_OWPtrTbl+$100,x
 
-_R01_001
-            phk
-            plb
-            lda   lut_OWPtrTbl+$101,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R01_001    LDA_LONG_X MinimapDecompress-$3E3F      ; lda lut_OWPtrTbl+$101,x
 
-_R01_002
-            phk
-            plb
-            lda   lut_OWPtrTbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R01_002    LDA_LONG_X MinimapDecompress-$3F40      ; lda lut_OWPtrTbl,x
 
-_R01_003
-            phk
-            plb
-            lda   lut_OWPtrTbl+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R01_003    LDA_LONG_X MinimapDecompress-$3F3F      ; lda lut_OWPtrTbl+1,x
 
-_I01_004
-            lda   $11
-            bmi   _I01_004H
-            bit   #$FE
-            beq   _I01_004Z
-_I01_004O
-            lda   ($10),y
-            rts
-_I01_004H   bit   #$40
-            bne   _I01_004O
-            phk
-            plb
-            lda   ($10),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I01_004Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $10
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I01_004    MMC1_LDA_IND_Y $10
 
 _S01_BF61
             jsr   _I01_004                          ; BF61 LDA (tmp), Y         ; get tile

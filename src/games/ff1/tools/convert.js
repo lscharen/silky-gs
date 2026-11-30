@@ -171,6 +171,10 @@ const SAFE_EXPR = /^(?:[A-Za-z_][A-Za-z0-9_]*|\$[0-9A-Fa-f]+|%[01]+|\d+)(?:[+-](
 const HOOKS = new Set(fs.readFileSync(path.join(PROJECT_ROOT, 'src', 'rom', 'rom_inject.s'), 'latin1')
   .split(/\r?\n/).map((l) => (l.match(/^([A-Z]{3}_[0-9A-F]{4}(?:_[XY])?)\b/) || [])[1]).filter(Boolean));
 
+// The helper macros that exist (rom/rom_inject.s): the helpers use them when one does the job
+const MACROS = new Set(fs.readFileSync(path.join(PROJECT_ROOT, 'src', 'rom', 'rom_inject.s'), 'latin1')
+  .split(/\r?\n/).map((l) => (l.match(/^([A-Z][A-Z0-9_]*)\s+mac\b/i) || [])[1]).filter(Boolean));
+
 // MMC1 register writes: the register is selected by address bits 13-14
 const MMC1_HOOK = (v) => `STA_MMC1_REG${(v >> 13) & 3}`;
 
@@ -361,6 +365,28 @@ function convertBank(b, ctx) {
   }
 
   // --- the lines
+
+  // A switched bank's reads of itself (the bank's code runs in its own segment): the helper reads with long
+  // addressing (rom_inject.s's _LONG macros), through the operand when it names only this bank's labels,
+  // else through the closest label before the address (or the first one).  Not a label inside a patch
+  // (the patch's code moves it).  The fixed bank reads the selected bank: through DBR.
+  const inPatch = (v) => Object.entries(PATCHES).some(([k, d]) => k.startsWith(`${b}:`)
+    && v > parseInt(k.slice(3), 16) && v < parseInt(k.slice(3), 16) + d.bytes);
+  const ownLabels = new Map();          // Merlin32 name -> address, $8000-$BFFF
+  for (const [n, v] of bank.labels) if (v >= 0x8000 && v < 0xC000 && !inPatch(v)) ownLabels.set(merlinName(b, n), v);
+  const byAddr = [...ownLabels].sort((p, q) => p[1] - q[1]);
+  function longOperand(v, operand) {
+    if (PLAIN || b === '0F') return null;
+    const base = operand.replace(/,[xy]$/, '');
+    const names = base.match(/[A-Za-z_][A-Za-z0-9_]*/g) || [];
+    if (names.length && names.every((n) => ownLabels.has(n))) return base;
+    let at = byAddr[0];                 // none before it: the first one (minus the offset)
+    for (const e of byAddr) { if (e[1] > v) break; at = e; }
+    if (!at) return null;
+    const off = v - at[1];
+    if (off < 0) return `${at[0]}-${-off < 0x100 ? hex2(-off) : hex4(-off)}`;
+    return `${at[0]}${off ? `+${off < 0x100 ? hex2(off) : hex4(off)}` : ''}`;
+  }
 
   let patch = null;
   const merged = new Set();             // indexes of the lines a (dp),Y helper absorbed
@@ -609,7 +635,8 @@ function convertBank(b, ctx) {
       }
       // Reads of the switched bank: with DBR = K
       if (v >= 0x8000 && v < 0xC000) {
-        const name = ctx.romRead(b, mn, instrText(x, false).operand);
+        const operand = instrText(x, false).operand;
+        const name = ctx.romRead(b, mn, mode, operand, longOperand(v, operand));
         record(`${orig} -> jsr ${name}`);
         return [fmt(ins('jsr', name), `; ${where}  (${orig}: the switched bank)`)];
       }
@@ -738,10 +765,13 @@ function makeContext() {
     helpers,
 
     // abs / abs,X / abs,Y read of $8000-$BFFF: with DBR = K (the selected bank, since the MMC1 shim runs
-    // the code in its bank's copy of the fixed bank)
-    romRead(b, mn, operand) {
+    // the code in its bank's copy of the fixed bank).  long: the address, for a switched bank's read of
+    // itself with long addressing (OP_LONG[_X|_Y])
+    romRead(b, mn, mode, operand, long) {
       const key = `R ${mn} ${operand}`;
       const name = `_R${b}_${String(helpers[b].n++).padStart(3, '0')}`;
+      const macro = `${mn.toUpperCase()}_LONG${{ abs: '', absx: '_X', absy: '_Y' }[mode]}`;
+      if (long && MACROS.has(macro)) return add(b, key, name, [fmt(`${name.padEnd(12)}${macro} ${long}`, `; ${mn} ${operand}`)]);
       return add(b, key, name, [`${name}`, ins('phk'), ins('plb'), ins(mn, operand), ...restoreBank, ins('rts')]);
     },
 
@@ -753,21 +783,21 @@ function makeContext() {
         ins('php'), ins('ldx', SCRATCH_X), ins('plp'), ins('rts')]);
     },
 
-    // jmp (ptr): the 65816 reads the pointer from bank $00; the pointer is in the NES RAM
+    // jmp (ptr): the 65816 reads the pointer from bank $00; the pointer is in the NES RAM.  JMP_ABS_IND
+    // (rom/rom_inject.s): pei / rti from the zero page (lda / rti past it), in the same bank, nothing patched
     jmpInd(b, v, operand) {
       const key = `J ${v}`;
       const name = `_J${b}_${String(helpers[b].n++).padStart(3, '0')}`;
-      const lo = v < 0x100 ? hex2(v) : hex4(v);
-      const hi = v < 0x100 ? hex2(v + 1) : hex4(v + 1);
-      return add(b, key, name, [`${name}`, ins('php'), ins('pha'), ins('lda', lo), ins('stal', `${name}P+1`), ins('lda', hi),
-        ins('stal', `${name}P+2`), ins('pla'), ins('plp'), fmt(`${name}P`.padEnd(12) + 'jmp   $0000', `; (${operand})`)]);
+      return add(b, key, name, [fmt(`${name.padEnd(12)}JMP_ABS_IND ${v < 0x100 ? hex2(v) : hex4(v)}`, `; jmp (${operand})`)]);
     },
 
     // The (dp),Y load itself, by the pointer's high byte: $80-$BF with DBR = K, $00-$01 from the direct
-    // page, else through DBR (the NES RAM, the cartridge RAM, the fixed bank)
+    // page, else through DBR (the NES RAM, the cartridge RAM, the fixed bank).  lda: rom_inject.s's
+    // MMC1_LDA_IND_Y, which does the same
     indCore(b, mn, ptr) {
       const key = `I ${mn} ${ptr}`;
       const name = `_I${b}_${String(helpers[b].n++).padStart(3, '0')}`;
+      if (mn === 'lda') return add(b, key, name, [`${name.padEnd(12)}MMC1_LDA_IND_Y ${ptr}`]);
       const isLda = mn === 'lda';
       const saveA = isLda ? [] : [ins('sta', SCRATCH_A)];
       const getA = isLda ? [] : [ins('lda', SCRATCH_A)];

@@ -4,325 +4,51 @@
 
             mx    %11
 
-_R0E_000
-            phk
-            plb
-            lda   $84A7,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_000    LDA_LONG_X TitleScreen_Copyright+$27    ; lda $84A7,x
 
-_R0E_001
-            phk
-            plb
-            lda   $84A6,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_001    LDA_LONG_X TitleScreen_Copyright+$26    ; lda $84A6,x
 
-_R0E_003
-            phk
-            plb
-            cmp   lut_DecD6_hi,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_003    CMP_LONG_X lut_DecD6_hi                 ; cmp lut_DecD6_hi,x
 
-_R0E_004
-            phk
-            plb
-            cmp   lut_DecD6_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_004    CMP_LONG_X lut_DecD6_md                 ; cmp lut_DecD6_md,x
 
-_R0E_005
-            phk
-            plb
-            cmp   lut_DecD6_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_005    CMP_LONG_X lut_DecD6_lo                 ; cmp lut_DecD6_lo,x
 
-_R0E_006
-            phk
-            plb
-            sbc   lut_DecD6_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_006    SBC_LONG_X lut_DecD6_lo                 ; sbc lut_DecD6_lo,x
 
-_R0E_007
-            phk
-            plb
-            sbc   lut_DecD6_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_007    SBC_LONG_X lut_DecD6_md                 ; sbc lut_DecD6_md,x
 
-_R0E_008
-            phk
-            plb
-            sbc   lut_DecD6_hi,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_008    SBC_LONG_X lut_DecD6_hi                 ; sbc lut_DecD6_hi,x
 
-_R0E_009
-            phk
-            plb
-            cmp   lut_DecD5_hi,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_009    CMP_LONG_X lut_DecD5_hi                 ; cmp lut_DecD5_hi,x
 
-_R0E_010
-            phk
-            plb
-            cmp   lut_DecD5_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_010    CMP_LONG_X lut_DecD5_md                 ; cmp lut_DecD5_md,x
 
-_R0E_011
-            phk
-            plb
-            cmp   lut_DecD5_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_011    CMP_LONG_X lut_DecD5_lo                 ; cmp lut_DecD5_lo,x
 
-_R0E_012
-            phk
-            plb
-            sbc   lut_DecD5_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_012    SBC_LONG_X lut_DecD5_lo                 ; sbc lut_DecD5_lo,x
 
-_R0E_013
-            phk
-            plb
-            sbc   lut_DecD5_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_013    SBC_LONG_X lut_DecD5_md                 ; sbc lut_DecD5_md,x
 
-_R0E_014
-            phk
-            plb
-            sbc   lut_DecD5_hi,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_014    SBC_LONG_X lut_DecD5_hi                 ; sbc lut_DecD5_hi,x
 
-_R0E_015
-            phk
-            plb
-            cmp   lut_DecD4_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_015    CMP_LONG_X lut_DecD4_md                 ; cmp lut_DecD4_md,x
 
-_R0E_016
-            phk
-            plb
-            cmp   lut_DecD4_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_016    CMP_LONG_X lut_DecD4_lo                 ; cmp lut_DecD4_lo,x
 
-_R0E_017
-            phk
-            plb
-            sbc   lut_DecD4_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_017    SBC_LONG_X lut_DecD4_lo                 ; sbc lut_DecD4_lo,x
 
-_R0E_018
-            phk
-            plb
-            sbc   lut_DecD4_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_018    SBC_LONG_X lut_DecD4_md                 ; sbc lut_DecD4_md,x
 
-_R0E_019
-            phk
-            plb
-            cmp   lut_DecD3_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_019    CMP_LONG_X lut_DecD3_md                 ; cmp lut_DecD3_md,x
 
-_R0E_020
-            phk
-            plb
-            cmp   lut_DecD3_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_020    CMP_LONG_X lut_DecD3_lo                 ; cmp lut_DecD3_lo,x
 
-_R0E_021
-            phk
-            plb
-            sbc   lut_DecD3_lo,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_021    SBC_LONG_X lut_DecD3_lo                 ; sbc lut_DecD3_lo,x
 
-_R0E_022
-            phk
-            plb
-            sbc   lut_DecD3_md,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_022    SBC_LONG_X lut_DecD3_md                 ; sbc lut_DecD3_md,x
 
-_I0E_023
-            lda   $15
-            bmi   _I0E_023H
-            bit   #$FE
-            beq   _I0E_023Z
-_I0E_023O
-            lda   ($14),y
-            rts
-_I0E_023H   bit   #$40
-            bne   _I0E_023O
-            phk
-            plb
-            lda   ($14),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0E_023Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $14
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0E_023    MMC1_LDA_IND_Y $14
 
 _S0E_9046
             jsr   _I0E_023                          ; 9046 LDA (tmp+4), Y
@@ -344,308 +70,50 @@ _S0E_9055
             sta   $13                               ; 9057 STA tmp+3
             rts
 
-_R0E_027
-            phk
-            plb
-            lda   lut_MapObjTalkJumpTbl+$100,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_027    LDA_LONG_Y lut_MapObjTalkJumpTbl+$100   ; lda lut_MapObjTalkJumpTbl+$100,y
 
-_R0E_028
-            phk
-            plb
-            lda   lut_MapObjTalkJumpTbl+$101,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_028    LDA_LONG_Y lut_MapObjTalkJumpTbl+$101   ; lda lut_MapObjTalkJumpTbl+$101,y
 
-_J0E_029
-            php
-            pha
-            lda   $16
-            stal  _J0E_029P+1
-            lda   $17
-            stal  _J0E_029P+2
-            pla
-            plp
-_J0E_029P   jmp   $0000                             ; ($0016)
+_J0E_029    JMP_ABS_IND $16                         ; jmp ($0016)
 
-_R0E_030
-            phk
-            plb
-            lda   lut_MapObjTalkJumpTbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_030    LDA_LONG_Y lut_MapObjTalkJumpTbl        ; lda lut_MapObjTalkJumpTbl,y
 
-_R0E_031
-            phk
-            plb
-            lda   lut_MapObjTalkJumpTbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_031    LDA_LONG_Y lut_MapObjTalkJumpTbl+1      ; lda lut_MapObjTalkJumpTbl+1,y
 
-_R0E_033
-            phk
-            plb
-            lda   lut_LineupSlots,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_033    LDA_LONG_X lut_LineupSlots              ; lda lut_LineupSlots,x
 
-_R0E_034
-            phk
-            plb
-            lda   lut_PtyGenBuf,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_034    LDA_LONG_X lut_PtyGenBuf                ; lda lut_PtyGenBuf,x
 
-_R0E_035
-            phk
-            plb
-            lda   lut_NameInputRowStart,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_035    LDA_LONG_X lut_NameInputRowStart        ; lda lut_NameInputRowStart,x
 
-_R0E_036
-            phk
-            plb
-            lda   lut_NameInput+$100,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_036    LDA_LONG_X lut_NameInput+$100           ; lda lut_NameInput+$100,x
 
-_R0E_037
-            phk
-            plb
-            lda   lut_NameInput,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_037    LDA_LONG_X lut_NameInput                ; lda lut_NameInput,x
 
-_R0E_038
-            phk
-            plb
-            lda   lut_TitleCursor_Y,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_038    LDA_LONG_X lut_TitleCursor_Y            ; lda lut_TitleCursor_Y,x
 
-_R0E_039
-            phk
-            plb
-            lda   lut_ShopEntryJump,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_039    LDA_LONG_X lut_ShopEntryJump            ; lda lut_ShopEntryJump,x
 
-_R0E_040
-            phk
-            plb
-            lda   lut_ShopEntryJump+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_040    LDA_LONG_X lut_ShopEntryJump+1          ; lda lut_ShopEntryJump+1,x
 
-_J0E_041
-            php
-            pha
-            lda   $10
-            stal  _J0E_041P+1
-            lda   $11
-            stal  _J0E_041P+2
-            pla
-            plp
-_J0E_041P   jmp   $0000                             ; ($0010)
+_J0E_041    JMP_ABS_IND $10                         ; jmp ($0010)
 
-_R0E_042
-            phk
-            plb
-            lda   lut_ShopAttributes,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_042    LDA_LONG_X lut_ShopAttributes           ; lda lut_ShopAttributes,x
 
-_R0E_043
-            phk
-            plb
-            lda   lut_ShopkeepAdditive,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_043    LDA_LONG_X lut_ShopkeepAdditive         ; lda lut_ShopkeepAdditive,x
 
-_R0E_044
-            phk
-            plb
-            lda   lut_ShopData,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_044    LDA_LONG_X lut_ShopData                 ; lda lut_ShopData,x
 
-_R0E_045
-            phk
-            plb
-            lda   lut_ShopData+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_045    LDA_LONG_X lut_ShopData+1               ; lda lut_ShopData+1,x
 
-_I0E_046
-            lda   $11
-            bmi   _I0E_046H
-            bit   #$FE
-            beq   _I0E_046Z
-_I0E_046O
-            lda   ($10),y
-            rts
-_I0E_046H   bit   #$40
-            bne   _I0E_046O
-            phk
-            plb
-            lda   ($10),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0E_046Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $10
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0E_046    MMC1_LDA_IND_Y $10
 
 _S0E_A7E1
             jsr   _I0E_046                          ; A7E1 LDA (tmp), Y        ; get the item from the shop LUTs
             sta   item_box,y                        ; A7E3 STA item_box, Y     ; put it in the item box
             rts
 
-_I0E_047
-            lda   text_ptr+1
-            bmi   _I0E_047H
-            bit   #$FE
-            beq   _I0E_047Z
-_I0E_047O
-            lda   (text_ptr),y
-            rts
-_I0E_047H   bit   #$40
-            bne   _I0E_047O
-            phk
-            plb
-            lda   (text_ptr),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0E_047Z   stx   $0801
-            php
-            tya
-            clc
-            adc   text_ptr
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0E_047    MMC1_LDA_IND_Y text_ptr
 
 _S0E_A928
             jsr   _I0E_047                          ; A928 LDA (text_ptr), Y    ; fetch the cursor X coord from out LUT
@@ -657,637 +125,109 @@ _S0E_A92D
             sta   shopcurs_y                        ; A92F STA shopcurs_y       ; and record it
             rts
 
-_R0E_049
-            phk
-            plb
-            lda   lut_ShopStrings,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_049    LDA_LONG_X lut_ShopStrings              ; lda lut_ShopStrings,x
 
-_R0E_050
-            phk
-            plb
-            lda   lut_ShopStrings+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_050    LDA_LONG_X lut_ShopStrings+1            ; lda lut_ShopStrings+1,x
 
-_R0E_051
-            phk
-            plb
-            lda   lut_ShopBox_X,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_051    LDA_LONG_X lut_ShopBox_X                ; lda lut_ShopBox_X,x
 
-_R0E_052
-            phk
-            plb
-            lda   lut_ShopBox_Y,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_052    LDA_LONG_X lut_ShopBox_Y                ; lda lut_ShopBox_Y,x
 
-_R0E_053
-            phk
-            plb
-            lda   lut_ShopBox_Wd,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_053    LDA_LONG_X lut_ShopBox_Wd               ; lda lut_ShopBox_Wd,x
 
-_R0E_054
-            phk
-            plb
-            lda   lut_ShopBox_Ht,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_054    LDA_LONG_X lut_ShopBox_Ht               ; lda lut_ShopBox_Ht,x
 
-_R0E_055
-            phk
-            plb
-            lda   lut_MagicPermisPtr,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_055    LDA_LONG_X lut_MagicPermisPtr           ; lda lut_MagicPermisPtr,x
 
-_R0E_056
-            phk
-            plb
-            lda   lut_MagicPermisPtr+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_056    LDA_LONG_X lut_MagicPermisPtr+1         ; lda lut_MagicPermisPtr+1,x
 
 _S0E_AB03
             jsr   _I0E_046                          ; AB03 LDA (tmp), Y        ; use it as index to get the desired permissions byte
             sta   $14                               ; AB05 STA tmp+4           ; store permissions byte in tmp+4 for future use
             rts
 
-_R0E_058
-            phk
-            plb
-            lda   lut_BIT,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_058    LDA_LONG_X lut_BIT                      ; lda lut_BIT,x
 
-_R0E_059
-            phk
-            plb
-            lda   lutMenuPalettes,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_059    LDA_LONG_X lutMenuPalettes              ; lda lutMenuPalettes,x
 
-_R0E_060
-            phk
-            plb
-            lda   $B177,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_060    LDA_LONG_X ItemMenu_Loop+$2F            ; lda $B177,x
 
-_R0E_061
-            phk
-            plb
-            lda   $B178,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_061    LDA_LONG_X ItemMenu_Loop+$30            ; lda $B178,x
 
-_R0E_063
-            phk
-            plb
-            lda   $B3FC,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_063    LDA_LONG_X DrawItemTargetCursor+$0E     ; lda $B3FC,x
 
-_R0E_064
-            phk
-            plb
-            lda   $B452,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_064    LDA_LONG_X DrawItemTargetMenu+$52       ; lda $B452,x
 
-_R0E_065
-            phk
-            plb
-            lda   $B453,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_065    LDA_LONG_X DrawItemTargetMenu+$53       ; lda $B453,x
 
-_R0E_066
-            phk
-            plb
-            lda   $B527,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_066    LDA_LONG_X EnterStatusMenu+$7A          ; lda $B527,x
 
-_R0E_067
-            phk
-            plb
-            lda   $B528,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_067    LDA_LONG_X EnterStatusMenu+$7B          ; lda $B528,x
 
-_R0E_068
-            phk
-            plb
-            lda   $B529,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_068    LDA_LONG_X EnterStatusMenu+$7C          ; lda $B529,x
 
-_R0E_069
-            phk
-            plb
-            lda   $B52A,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_069    LDA_LONG_X EnterStatusMenu+$7D          ; lda $B52A,x
 
-_R0E_070
-            phk
-            plb
-            lda   lut_MainMenuSubCursor,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_070    LDA_LONG_X lut_MainMenuSubCursor        ; lda lut_MainMenuSubCursor,x
 
-_R0E_071
-            phk
-            plb
-            lda   lut_MainMenuSubCursor+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_071    LDA_LONG_X lut_MainMenuSubCursor+1      ; lda lut_MainMenuSubCursor+1,x
 
-_R0E_072
-            phk
-            plb
-            lda   lut_MainMenuCursor_Y,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_072    LDA_LONG_Y lut_MainMenuCursor_Y         ; lda lut_MainMenuCursor_Y,y
 
-_R0E_073
-            phk
-            plb
-            lda   lut_ItemMenuCursor,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_073    LDA_LONG_X lut_ItemMenuCursor           ; lda lut_ItemMenuCursor,x
 
-_R0E_074
-            phk
-            plb
-            lda   lut_ItemMenuCursor+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_074    LDA_LONG_X lut_ItemMenuCursor+1         ; lda lut_ItemMenuCursor+1,x
 
-_R0E_075
-            phk
-            plb
-            lda   lut_MainItemBoxes,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_075    LDA_LONG_X lut_MainItemBoxes            ; lda lut_MainItemBoxes,x
 
-_R0E_076
-            phk
-            plb
-            lda   lut_MainItemBoxes+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_076    LDA_LONG_X lut_MainItemBoxes+1          ; lda lut_MainItemBoxes+1,x
 
-_R0E_077
-            phk
-            plb
-            lda   lut_MainItemBoxes+2,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_077    LDA_LONG_X lut_MainItemBoxes+2          ; lda lut_MainItemBoxes+2,x
 
-_R0E_078
-            phk
-            plb
-            lda   lut_MainItemBoxes+3,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_078    LDA_LONG_X lut_MainItemBoxes+3          ; lda lut_MainItemBoxes+3,x
 
-_R0E_079
-            phk
-            plb
-            lda   lut_MenuText,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_079    LDA_LONG_X lut_MenuText                 ; lda lut_MenuText,x
 
-_R0E_080
-            phk
-            plb
-            lda   lut_MenuText+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_080    LDA_LONG_X lut_MenuText+1               ; lda lut_MenuText+1,x
 
 _S0E_B96F
             jsr   _I0E_046                          ; B96F LDA (tmp), Y            ; get the byte
             cmp   #$10                              ; B971 CMP #$10                ; compare it to $10 (charater stat control code)
             rts
 
-_R0E_084
-            phk
-            plb
-            lda   lut_ClassEquipBit,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_084    LDA_LONG_X lut_ClassEquipBit            ; lda lut_ClassEquipBit,x
 
-_R0E_085
-            phk
-            plb
-            lda   lut_ClassEquipBit+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_085    LDA_LONG_X lut_ClassEquipBit+1          ; lda lut_ClassEquipBit+1,x
 
-_R0E_086
-            phk
-            plb
-            lda   lut_WeaponPermissions,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_086    LDA_LONG_X lut_WeaponPermissions        ; lda lut_WeaponPermissions,x
 
-_R0E_087
-            phk
-            plb
-            lda   lut_WeaponPermissions+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_087    LDA_LONG_X lut_WeaponPermissions+1      ; lda lut_WeaponPermissions+1,x
 
-_R0E_088
-            phk
-            plb
-            lda   lut_ArmorPermissions,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_088    LDA_LONG_X lut_ArmorPermissions         ; lda lut_ArmorPermissions,x
 
-_R0E_089
-            phk
-            plb
-            lda   lut_ArmorPermissions+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_089    LDA_LONG_X lut_ArmorPermissions+1       ; lda lut_ArmorPermissions+1,x
 
-_R0E_090
-            phk
-            plb
-            lda   lut_ArmorTypes,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_090    LDA_LONG_X lut_ArmorTypes               ; lda lut_ArmorTypes,x
 
-_R0E_092
-            phk
-            plb
-            lda   $BE7C,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_092    LDA_LONG_X DrawEquipMenu+$89            ; lda $BE7C,x
 
-_R0E_093
-            phk
-            plb
-            lda   $BE7D,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_093    LDA_LONG_X DrawEquipMenu+$8A            ; lda $BE7D,x
 
-_R0E_094
-            phk
-            plb
-            lda   $BE7E,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_094    LDA_LONG_X DrawEquipMenu+$8B            ; lda $BE7E,x
 
-_R0E_095
-            phk
-            plb
-            lda   $BE7F,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_095    LDA_LONG_X DrawEquipMenu+$8C            ; lda $BE7F,x
 
-_R0E_096
-            phk
-            plb
-            lda   lut_EquipMenuCurs,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_096    LDA_LONG_X lut_EquipMenuCurs            ; lda lut_EquipMenuCurs,x
 
-_R0E_098
-            phk
-            plb
-            lda   lut_EquipMenuCurs+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_098    LDA_LONG_X lut_EquipMenuCurs+1          ; lda lut_EquipMenuCurs+1,x
 
-_R0E_099
-            phk
-            plb
-            lda   $BEF4,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_099    LDA_LONG_X DrawEquipMenuModeCurs+$0E    ; lda $BEF4,x
 
-_R0E_100
-            phk
-            plb
-            lda   $BF22,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_100    LDA_LONG_X UpdateEquipMenuModeAttrib+$2B ; lda $BF22,x
 
-_R0E_101
-            phk
-            plb
-            lda   $BF23,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_101    LDA_LONG_X UpdateEquipMenuModeAttrib+$2C ; lda $BF23,x
 
-_R0E_102
-            phk
-            plb
-            lda   $BF24,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_102    LDA_LONG_X UpdateEquipMenuModeAttrib+$2D ; lda $BF24,x
 
-_R0E_103
-            phk
-            plb
-            lda   $BF25,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0E_103    LDA_LONG_X UpdateEquipMenuModeAttrib+$2E ; lda $BF25,x
 

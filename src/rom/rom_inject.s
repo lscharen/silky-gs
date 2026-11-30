@@ -1196,6 +1196,14 @@ ADC_LONG_X  mac
             adcl ]1,x
             rts
             <<<
+SBC_LONG_X  mac
+            sbcl ]1,x
+            rts
+            <<<
+EOR_LONG_X  mac
+            eorl ]1,x
+            rts
+            <<<
 
 LDA_ABS_Y   mac
             phx

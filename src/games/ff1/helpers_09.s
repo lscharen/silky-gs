@@ -4,161 +4,31 @@
 
             mx    %11
 
-_R09_000
-            phk
-            plb
-            lda   lut_MinimapTitleCHRDest_hi,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_000    LDA_LONG_Y lut_MinimapTitleCHRDest_hi   ; lda lut_MinimapTitleCHRDest_hi,y
 
-_R09_001
-            phk
-            plb
-            lda   lut_MinimapTitleCHRDest_lo,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_001    LDA_LONG_Y lut_MinimapTitleCHRDest_lo   ; lda lut_MinimapTitleCHRDest_lo,y
 
-_R09_002
-            phk
-            plb
-            adc   lut_MinimapBitplane,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_002    ADC_LONG_X lut_MinimapBitplane          ; adc lut_MinimapBitplane,x
 
-_I09_003
-            lda   minimap_ptr+1
-            bmi   _I09_003H
-            bit   #$FE
-            beq   _I09_003Z
-_I09_003O
-            lda   (minimap_ptr),y
-            rts
-_I09_003H   bit   #$40
-            bne   _I09_003O
-            phk
-            plb
-            lda   (minimap_ptr),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I09_003Z   stx   $0801
-            php
-            tya
-            clc
-            adc   minimap_ptr
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I09_003    MMC1_LDA_IND_Y minimap_ptr
 
 _S09_BB1F
             jsr   _I09_003                          ; BB1F LDA (minimap_ptr), Y   ; get the preloaded CHR data
             jsr   STA_2007                          ; BB21 STA $2007              ; and draw it
             rts
 
-_R09_004
-            phk
-            plb
-            lda   lut_MinimapBitplane,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_004    LDA_LONG_X lut_MinimapBitplane          ; lda lut_MinimapBitplane,x
 
-_I09_005
-            lda   $11
-            bmi   _I09_005H
-            bit   #$FE
-            beq   _I09_005Z
-_I09_005O
-            lda   ($10),y
-            rts
-_I09_005H   bit   #$40
-            bne   _I09_005O
-            phk
-            plb
-            lda   ($10),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I09_005Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $10
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I09_005    MMC1_LDA_IND_Y $10
 
 _S09_BB63
             jsr   _I09_005                          ; BB63 LDA (tmp), Y       ; copy a byte from source to dest
             sta   ($12),y                           ; BB65 STA (tmp+2), Y
             rts
 
-_R09_006
-            phk
-            plb
-            lda   lut_MinimapDecorCHRDest_hi,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_006    LDA_LONG_Y lut_MinimapDecorCHRDest_hi   ; lda lut_MinimapDecorCHRDest_hi,y
 
-_R09_007
-            phk
-            plb
-            lda   lut_MinimapDecorCHRDest_lo,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_007    LDA_LONG_Y lut_MinimapDecorCHRDest_lo   ; lda lut_MinimapDecorCHRDest_lo,y
 
 _S09_BC74
             jsr   _I09_003                          ; BC74 LDA (minimap_ptr), Y   ; get the preloaded CHR data
@@ -170,60 +40,16 @@ _S09_BCB8
             sta   ($12),y                           ; BCBA STA (tmp+2), Y     ;  to dest
             rts
 
-_R09_012
-            phk
-            plb
-            lda   lut_MinimapTileset,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_012    LDA_LONG_X lut_MinimapTileset           ; lda lut_MinimapTileset,x
 
-_R09_013
-            phk
-            plb
-            ora   lut_MinimapTileset,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_013    ORA_LONG_X lut_MinimapTileset           ; ora lut_MinimapTileset,x
 
 _S09_BE71
             jsr   _I09_005                          ; BE71 LDA (tmp), Y     ; get byte from LUT
             jsr   STA_2007                          ; BE73 STA $2007        ; draw it
             rts
 
-_R09_017
-            phk
-            plb
-            lda   lut_MinimapSprCHR,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_017    LDA_LONG_X lut_MinimapSprCHR            ; lda lut_MinimapSprCHR,x
 
-_R09_018
-            phk
-            plb
-            lda   lut_MinimapBGPal,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R09_018    LDA_LONG_X lut_MinimapBGPal             ; lda lut_MinimapBGPal,x
 

@@ -4,65 +4,11 @@
 
             mx    %11
 
-_R0D_000
-            phk
-            plb
-            lda   $9DF5,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_000    LDA_LONG_Y MiniGame_ShufflePuzzle+$55   ; lda $9DF5,y
 
-_R0D_001
-            phk
-            plb
-            lda   lut_TheEnd_AttrTable,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_001    LDA_LONG_X lut_TheEnd_AttrTable         ; lda lut_TheEnd_AttrTable,x
 
-_I0D_002
-            lda   theend_src+1
-            bmi   _I0D_002H
-            bit   #$FE
-            beq   _I0D_002Z
-_I0D_002O
-            lda   (theend_src),y
-            rts
-_I0D_002H   bit   #$40
-            bne   _I0D_002O
-            phk
-            plb
-            lda   (theend_src),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0D_002Z   stx   $0801
-            php
-            tya
-            clc
-            adc   theend_src
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0D_002    MMC1_LDA_IND_Y theend_src
 
 _S0D_A4E6
             jsr   _I0D_002                          ; A4E6 LDA (theend_src), Y         ; Grab a source byte
@@ -92,70 +38,15 @@ _S0D_A50FT  sta   $0800                             ; taken: return to $A514
             plp
             rts
 
-_R0D_004
-            phk
-            plb
-            lda   $A594,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_004    LDA_LONG_X DrawFancyTheEndGraphic+$0194 ; lda $A594,x
 
-_R0D_005
-            phk
-            plb
-            lda   lut_TheEndPixelPosition_X,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_005    LDA_LONG_X lut_TheEndPixelPosition_Ylo+$A0 ; lda lut_TheEndPixelPosition_X,x
 
-_R0D_006
-            phk
-            plb
-            adc   lut_TheEndPixelPosition_Ylo,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_006    ADC_LONG_Y lut_TheEndPixelPosition_Ylo  ; adc lut_TheEndPixelPosition_Ylo,y
 
-_R0D_007
-            phk
-            plb
-            lda   lut_TheEndPixelPosition_Yhi,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_007    LDA_LONG_Y lut_TheEndPixelPosition_Ylo+$50 ; lda lut_TheEndPixelPosition_Yhi,y
 
-_R0D_008
-            phk
-            plb
-            lda   lut_TheEndPixelMasks,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_008    LDA_LONG_X lut_TheEndPixelPosition_Ylo+$F0 ; lda lut_TheEndPixelMasks,x
 
 _I0D_009
             sta   $0800
@@ -257,122 +148,25 @@ _S0D_A66C
             sta   ($66),y                           ; A66E STA (@bufaddr), Y
             rts
 
-_I0D_017
-            lda   $11
-            bmi   _I0D_017H
-            bit   #$FE
-            beq   _I0D_017Z
-_I0D_017O
-            lda   ($10),y
-            rts
-_I0D_017H   bit   #$40
-            bne   _I0D_017O
-            phk
-            plb
-            lda   ($10),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0D_017Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $10
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0D_017    MMC1_LDA_IND_Y $10
 
 _S0D_AE4A
             jsr   _I0D_017                          ; AE4A LDA (tmp), Y
             jsr   STA_2007                          ; AE4C STA $2007              ; draw low bitplane data
             rts
 
-_I0D_018
-            lda   $13
-            bmi   _I0D_018H
-            bit   #$FE
-            beq   _I0D_018Z
-_I0D_018O
-            lda   ($12),y
-            rts
-_I0D_018H   bit   #$40
-            bne   _I0D_018O
-            phk
-            plb
-            lda   ($12),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0D_018Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $12
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0D_018    MMC1_LDA_IND_Y $12
 
 _S0D_AE5C
             jsr   _I0D_018                          ; AE5C LDA (tmp+2), Y
             jsr   STA_2007                          ; AE5E STA $2007
             rts
 
-_R0D_019
-            phk
-            plb
-            lda   lut_PuzzleStart,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_019    LDA_LONG_X lut_PuzzleStart              ; lda lut_PuzzleStart,x
 
-_R0D_020
-            phk
-            plb
-            lda   lut_BridgeBGPal,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_020    LDA_LONG_X lut_BridgeBGPal              ; lda lut_BridgeBGPal,x
 
-_R0D_021
-            phk
-            plb
-            lda   $B091,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_021    LDA_LONG_X Music_NewSong+$8E            ; lda $B091,x
 
 _S0D_B050
             jsr   _I0D_017                          ; B050 LDA (tmp), Y          ;   and set it as this channel's score pointer
@@ -389,39 +183,7 @@ _S0D_B179
             sta   ch_vol,x                          ; B17B STA ch_vol, X        ; and record that as channel's output volume
             rts
 
-_I0D_025
-            lda   mu_scoreptr+1
-            bmi   _I0D_025H
-            bit   #$FE
-            beq   _I0D_025Z
-_I0D_025O
-            lda   (mu_scoreptr),y
-            rts
-_I0D_025H   bit   #$40
-            bne   _I0D_025O
-            phk
-            plb
-            lda   (mu_scoreptr),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0D_025Z   stx   $0801
-            php
-            tya
-            clc
-            adc   mu_scoreptr
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0D_025    MMC1_LDA_IND_Y mu_scoreptr
 
 _S0D_B1A5
             jsr   _I0D_025                          ; B1A5 LDA (mu_scoreptr), Y    ; get a byte from the score
@@ -433,18 +195,7 @@ _S0D_B1F7
             and   #$0F                              ; B1F9 AND #$0F              ;  mask out the low 4 bits
             rts
 
-_R0D_027
-            phk
-            plb
-            lda   lut_EnvSpeeds,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_027    LDA_LONG_Y lut_EnvSpeeds                ; lda lut_EnvSpeeds,y
 
 _S0D_B237
             jsr   _I0D_025                          ; B237 LDA (mu_scoreptr), Y    ; to resume the loop, get low byte of loop address from the score
@@ -476,143 +227,23 @@ _S0D_B2B3
             sta   ch_lenctr,x                       ; B2B5 STA ch_lenctr, X
             rts
 
-_R0D_034
-            phk
-            plb
-            adc   lut_OctaveOffset,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_034    ADC_LONG_Y lut_OctaveOffset             ; adc lut_OctaveOffset,y
 
-_R0D_035
-            phk
-            plb
-            lda   lut_Bridge_LastPage
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_035    LDA_LONG lut_Bridge_LastPage            ; lda lut_Bridge_LastPage
 
-_R0D_036
-            phk
-            plb
-            cmp   lut_Ending_LastPage
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_036    CMP_LONG lut_Ending_LastPage            ; cmp lut_Ending_LastPage
 
-_R0D_037
-            phk
-            plb
-            cmp   lut_Bridge_LastPage
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_037    CMP_LONG lut_Bridge_LastPage            ; cmp lut_Bridge_LastPage
 
-_R0D_038
-            phk
-            plb
-            lda   lut_StorySecondaryAttrib,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_038    LDA_LONG_X lut_StorySecondaryAttrib     ; lda lut_StorySecondaryAttrib,x
 
-_R0D_040
-            phk
-            plb
-            lda   lut_EndingBGPal,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_040    LDA_LONG_X lut_EndingBGPal              ; lda lut_EndingBGPal,x
 
-_R0D_041
-            phk
-            plb
-            lda   lut_CreditsText,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_041    LDA_LONG_X lut_CreditsText              ; lda lut_CreditsText,x
 
-_R0D_042
-            phk
-            plb
-            lda   lut_CreditsText+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_042    LDA_LONG_X lut_CreditsText+1            ; lda lut_CreditsText+1,x
 
-_I0D_043
-            lda   text_ptr+1
-            bmi   _I0D_043H
-            bit   #$FE
-            beq   _I0D_043Z
-_I0D_043O
-            lda   (text_ptr),y
-            rts
-_I0D_043H   bit   #$40
-            bne   _I0D_043O
-            phk
-            plb
-            lda   (text_ptr),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0D_043Z   stx   $0801
-            php
-            tya
-            clc
-            adc   text_ptr
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0D_043    MMC1_LDA_IND_Y text_ptr
 
 _S0D_BA28
             jsr   _I0D_043                          ; BA28 LDA (text_ptr), Y
@@ -638,55 +269,11 @@ _S0D_BA42T  sta   $0800                             ; taken: return to $BA56
             plp
             rts
 
-_R0D_046
-            phk
-            plb
-            lda   lut_StoryText,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_046    LDA_LONG_X lut_StoryText                ; lda lut_StoryText,x
 
-_R0D_047
-            phk
-            plb
-            lda   lut_StoryText+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_047    LDA_LONG_X lut_StoryText+1              ; lda lut_StoryText+1,x
 
-_R0D_048
-            phk
-            plb
-            lda   lut_MGDirection_Y,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_048    LDA_LONG_Y lut_MGDirection_Y            ; lda lut_MGDirection_Y,y
 
-_R0D_049
-            phk
-            plb
-            lda   lut_MGDirection_X,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0D_049    LDA_LONG_Y lut_MGDirection_X            ; lda lut_MGDirection_X,y
 
