@@ -1,0 +1,8066 @@
+[
+ {
+  "bank": "01",
+  "addr": "$BF46",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl+$100,x -> jsr _R01_000"
+ },
+ {
+  "bank": "01",
+  "addr": "$BF4B",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl+$101,x -> jsr _R01_001"
+ },
+ {
+  "bank": "01",
+  "addr": "$BF53",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl,x -> jsr _R01_002"
+ },
+ {
+  "bank": "01",
+  "addr": "$BF58",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl+1,x -> jsr _R01_003"
+ },
+ {
+  "bank": "01",
+  "addr": "$BF61",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S01_BF61"
+ },
+ {
+  "bank": "01",
+  "addr": "$BF73",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S01_BF73"
+ },
+ {
+  "bank": "01",
+  "addr": "$BF98",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl+$100,x -> jsr _R01_000"
+ },
+ {
+  "bank": "01",
+  "addr": "$BF9D",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl+$101,x -> jsr _R01_001"
+ },
+ {
+  "bank": "01",
+  "addr": "$BFA5",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl,x -> jsr _R01_002"
+ },
+ {
+  "bank": "01",
+  "addr": "$BFAA",
+  "len": 3,
+  "what": "lda lut_OWPtrTbl+1,x -> jsr _R01_003"
+ },
+ {
+  "bank": "01",
+  "addr": "$BFB3",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S01_BFB3"
+ },
+ {
+  "bank": "01",
+  "addr": "$BFC5",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S01_BFC5"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB0F",
+  "len": 3,
+  "what": "lda lut_MinimapTitleCHRDest_hi,y -> jsr _R09_000"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB12",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB15",
+  "len": 3,
+  "what": "lda lut_MinimapTitleCHRDest_lo,y -> jsr _R09_001"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB19",
+  "len": 3,
+  "what": "adc lut_MinimapBitplane,x -> jsr _R09_002"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB1C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB1F",
+  "len": 5,
+  "what": "lda (minimap_ptr),y + next -> jsr _S09_BB1F"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB38",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB3D",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB42",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB5A",
+  "len": 3,
+  "what": "lda lut_MinimapBitplane,x -> jsr _R09_004"
+ },
+ {
+  "bank": "09",
+  "addr": "$BB63",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S09_BB63"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC06",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC09",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC64",
+  "len": 3,
+  "what": "lda lut_MinimapDecorCHRDest_hi,y -> jsr _R09_006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC67",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC6A",
+  "len": 3,
+  "what": "lda lut_MinimapDecorCHRDest_lo,y -> jsr _R09_007"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC6E",
+  "len": 3,
+  "what": "adc lut_MinimapBitplane,x -> jsr _R09_002"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC71",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC74",
+  "len": 5,
+  "what": "lda (minimap_ptr),y + next -> jsr _S09_BC74"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC8D",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC92",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BC97",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BCAF",
+  "len": 3,
+  "what": "lda lut_MinimapBitplane,x -> jsr _R09_004"
+ },
+ {
+  "bank": "09",
+  "addr": "$BCB8",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S09_BCB8"
+ },
+ {
+  "bank": "09",
+  "addr": "$BD4E",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "09",
+  "addr": "$BD56",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "09",
+  "addr": "$BD5B",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "09",
+  "addr": "$BD60",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BD65",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BD9C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BD9F",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDA5",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDB1",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDB6",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDBB",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDCF",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDD4",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDD9",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDDE",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDE3",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDF3",
+  "len": 3,
+  "what": "lda lut_MinimapTileset,x -> jsr _R09_012"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDF9",
+  "len": 3,
+  "what": "ora lut_MinimapTileset,x -> jsr _R09_013"
+ },
+ {
+  "bank": "09",
+  "addr": "$BDFF",
+  "len": 3,
+  "what": "ora lut_MinimapTileset,x -> jsr _R09_013"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE05",
+  "len": 3,
+  "what": "ora lut_MinimapTileset,x -> jsr _R09_013"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE58",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE5D",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE62",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE71",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S09_BE71"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE7E",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE83",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE88",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE8F",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE98",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "09",
+  "addr": "$BE9D",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BEA2",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "09",
+  "addr": "$BEA7",
+  "len": 3,
+  "what": "lda lut_MinimapSprCHR,x -> jsr _R09_017"
+ },
+ {
+  "bank": "09",
+  "addr": "$BEAA",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "09",
+  "addr": "$BEB4",
+  "len": 3,
+  "what": "lda lut_MinimapBGPal,x -> jsr _R09_018"
+ },
+ {
+  "bank": "09",
+  "addr": "$BED0",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "09",
+  "addr": "$BED8",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "09",
+  "addr": "$BEDD",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "09",
+  "addr": "$BEE2",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "09",
+  "addr": "$BEE7",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9968",
+  "len": 4,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9968"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9975",
+  "len": 4,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9975"
+ },
+ {
+  "bank": "0B",
+  "addr": "$997A",
+  "len": 4,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_997A"
+ },
+ {
+  "bank": "0B",
+  "addr": "$997F",
+  "len": 4,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_997F"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9984",
+  "len": 4,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9984"
+ },
+ {
+  "bank": "0B",
+  "addr": "$998A",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_998A"
+ },
+ {
+  "bank": "0B",
+  "addr": "$999B",
+  "len": 3,
+  "what": "lda ($80),y + next -> jsr _S0B_999B"
+ },
+ {
+  "bank": "0B",
+  "addr": "$99C2",
+  "len": 3,
+  "what": "sta music_track -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$99C8",
+  "len": 3,
+  "what": "ldy respondrate -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$99CB",
+  "len": 3,
+  "what": "lda lut_RespondDelay,y -> jsr _R0B_007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9A06",
+  "len": 24,
+  "what": "GetJoyInput: the runtime controller byte, bits reversed (support.s)"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9A43",
+  "len": 4,
+  "what": "lda (btlptr),y + next -> jsr _S0B_9A43"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9A88",
+  "len": 4,
+  "what": "lda (btlptr),y + next -> jsr _S0B_9A88"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9AA9",
+  "len": 3,
+  "what": "lda lut_AilmentObToIb,y -> jsr _R0B_010"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9AB0",
+  "len": 3,
+  "what": "lda lut_AilmentIbToOb,y -> jsr _R0B_011"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9AC2",
+  "len": 3,
+  "what": "sta cur_bank -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9AD3",
+  "len": 3,
+  "what": "lda btlformation -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9AF7",
+  "len": 3,
+  "what": "sta music_track -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9B8A",
+  "len": 4,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9B8A"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9B9C",
+  "len": 4,
+  "what": "lda (lvlup_exptoadv),y + next -> jsr _S0B_9B9C"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9BB7",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable,y -> jsr _R0B_015"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9BBC",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable+1,y -> jsr _R0B_016"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9BC1",
+  "len": 3,
+  "what": "lda lut_CharMagicPtrTable,y -> jsr _R0B_017"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9BC6",
+  "len": 3,
+  "what": "lda lut_CharMagicPtrTable+1,y -> jsr _R0B_018"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9BCD",
+  "len": 4,
+  "what": "lda ($86),y + next -> jsr _S0B_9BCD"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C03",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9C03"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C07",
+  "len": 4,
+  "what": "adc (lvlup_chstats),y + next -> jsr _S0B_9C07"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C16",
+  "len": 4,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9C16"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C29",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9C29"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C30",
+  "len": 3,
+  "what": "lda lut_LevelUpDataPtrs,y -> jsr _R0B_024"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C39",
+  "len": 3,
+  "what": "lda lut_LevelUpDataPtrs+1,y -> jsr _R0B_025"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C4A",
+  "len": 5,
+  "what": "lda (lvlup_chstats,x) + next -> jsr _S0B_9C4A"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C52",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9C52"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C55",
+  "len": 3,
+  "what": "adc lut_LvlUpHitRateBonus,x -> jsr _R0B_028"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C5F",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9C5F"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C62",
+  "len": 3,
+  "what": "adc lut_LvlUpMagDefBonus,x -> jsr _R0B_030"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C75",
+  "len": 4,
+  "what": "lda ($82),y + next -> jsr _S0B_9C75"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C7D",
+  "len": 3,
+  "what": "lda (lvlup_chmagic),y + next -> jsr _S0B_9C7D"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9C9D",
+  "len": 4,
+  "what": "cmp (lvlup_chmagic),y + next -> jsr _S0B_9C9D"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9CA2",
+  "len": 3,
+  "what": "lda (lvlup_chmagic),y + next -> jsr _S0B_9CA2"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9CB1",
+  "len": 5,
+  "what": "lda ($82),y + next -> jsr _S0B_9CB1"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9CB8",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9CB8"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9D22",
+  "len": 4,
+  "what": "adc (lvlup_chstats),y + next -> jsr _S0B_9D22"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9D3E",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9D3E"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9D45",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9D45"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9D57",
+  "len": 3,
+  "what": "lda (lvlup_chstats),y + next -> jsr _S0B_9D57"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9D9E",
+  "len": 3,
+  "what": "sta cur_bank -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9E37",
+  "len": 4,
+  "what": "lda ($82),y + next -> jsr _S0B_9E37"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9E58",
+  "len": 4,
+  "what": "lda ($82),y + next -> jsr _S0B_9E58"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9E66",
+  "len": 5,
+  "what": "lda ($80),y + next -> jsr _S0B_9E66"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9E6C",
+  "len": 5,
+  "what": "lda ($80),y + next -> jsr _S0B_9E6C"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9E7D",
+  "len": 4,
+  "what": "lda ($80),y + next -> jsr _S0B_9E7D"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9EB1",
+  "len": 4,
+  "what": "lda ($80),y + next -> jsr _S0B_9EB1"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9EC1",
+  "len": 4,
+  "what": "lda ($80),y + next -> jsr _S0B_9EC1"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9F40",
+  "len": 3,
+  "what": "sta cur_bank -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9F46",
+  "len": 3,
+  "what": "ldx lut_EOBText,y -> jsr _R0B_050"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9F49",
+  "len": 3,
+  "what": "lda lut_EOBText+1,y -> jsr _R0B_051"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9F88",
+  "len": 3,
+  "what": "sta cur_bank -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9F8B",
+  "len": 3,
+  "what": "lda music_track -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9F93",
+  "len": 3,
+  "what": "sta music_track -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9FAD",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9FD4",
+  "len": 4,
+  "what": "prev + lda ($8A),y -> jsr _S0B_9FD4"
+ },
+ {
+  "bank": "0B",
+  "addr": "$9FDB",
+  "len": 4,
+  "what": "lda ($8A),y + next -> jsr _S0B_9FDB"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A007",
+  "len": 4,
+  "what": "lda ($8A),y + next -> jsr _S0B_A007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A041",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A046",
+  "len": 3,
+  "what": "sta $400D -> nop (an unused APU register)"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A049",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A04E",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A064",
+  "len": 3,
+  "what": "sta music_track -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A06F",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A0AF",
+  "len": 3,
+  "what": "lda :StupidestLutInTheWorld,y -> jsr _R0B_055"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A0C7",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A0D1",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A0D8",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A0E1",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A10B",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A11A",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A11E",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A141",
+  "len": 3,
+  "what": "lda btlformation -> dp"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A183",
+  "len": 3,
+  "what": "lda lut_EnemyCountByBattleType,x -> jsr _R0B_056"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A20D",
+  "len": 4,
+  "what": "lda (btltmp+10),y + next -> jsr _S0B_A20D"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A212",
+  "len": 3,
+  "what": "lda (btltmp+10),y + next -> jsr _S0B_A212"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A282",
+  "len": 3,
+  "what": "lda lut_FiendTSAPtrs,x -> jsr _R0B_059"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A287",
+  "len": 3,
+  "what": "lda lut_FiendTSAPtrs+1,x -> jsr _R0B_060"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A2C6",
+  "len": 3,
+  "what": "lda :lut_AtOffset,y -> jsr _R0B_061"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A2CA",
+  "len": 5,
+  "what": "lda (btltmp+4),y + next -> jsr _S0B_A2CA"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A43F",
+  "len": 3,
+  "what": "lda lut_DrawFormation_NonFiend,x -> jsr _R0B_063"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A444",
+  "len": 3,
+  "what": "lda lut_DrawFormation_NonFiend+1,x -> jsr _R0B_064"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A449",
+  "len": 3,
+  "what": "jmp (btltmp+$C) -> jmp _J0B_065"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A463",
+  "len": 3,
+  "what": "lda :lut_AttributeOffset,x -> jsr _R0B_066"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A4A7",
+  "len": 3,
+  "what": "lda :lut_NTAddress,x -> jsr _R0B_067"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A4AD",
+  "len": 3,
+  "what": "lda :lut_NTAddress,x -> jsr _R0B_067"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A566",
+  "len": 3,
+  "what": "lda :lut_NTAddress,x -> jsr _R0B_069"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A56C",
+  "len": 3,
+  "what": "lda :lut_NTAddress,x -> jsr _R0B_069"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5A6",
+  "len": 3,
+  "what": "lda :lut_LargeEn0_Attributes,y -> jsr _R0B_071"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5AD",
+  "len": 3,
+  "what": "lda :lut_LargeEn0_Attributes,y -> jsr _R0B_071"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5B4",
+  "len": 3,
+  "what": "lda :lut_LargeEn0_Attributes,y -> jsr _R0B_071"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5BB",
+  "len": 3,
+  "what": "lda :lut_LargeEn0_Attributes,y -> jsr _R0B_071"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5D5",
+  "len": 3,
+  "what": "lda :lut_LargeEn1_Attributes,y -> jsr _R0B_075"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5DC",
+  "len": 3,
+  "what": "lda :lut_LargeEn1_Attributes,y -> jsr _R0B_075"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5E3",
+  "len": 3,
+  "what": "lda :lut_LargeEn1_Attributes,y -> jsr _R0B_075"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A5EA",
+  "len": 3,
+  "what": "lda :lut_LargeEn1_Attributes,y -> jsr _R0B_075"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A615",
+  "len": 3,
+  "what": "lda :lut_SmallEn_AtOffset,x -> jsr _R0B_079"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A634",
+  "len": 3,
+  "what": "lda :lut_SmallEn_AtOffset,x -> jsr _R0B_079"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A6A9",
+  "len": 3,
+  "what": "lda :lut_SmallEn_DrawPos,x -> jsr _R0B_081"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A6AE",
+  "len": 3,
+  "what": "lda :lut_SmallEn_DrawPos+1,x -> jsr _R0B_082"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A747",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A74C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A785",
+  "len": 3,
+  "what": "stx $2007 -> jsr STX_2007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A789",
+  "len": 3,
+  "what": "stx $2007 -> jsr STX_2007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A78D",
+  "len": 3,
+  "what": "stx $2007 -> jsr STX_2007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A791",
+  "len": 3,
+  "what": "stx $2007 -> jsr STX_2007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A795",
+  "len": 3,
+  "what": "stx $2007 -> jsr STX_2007"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A799",
+  "len": 3,
+  "what": "stx $2007 -> jsr STX_2007"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9387",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_9387"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9460",
+  "len": 3,
+  "what": "lda :JumpTable,y -> jsr _R0C_001"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9465",
+  "len": 3,
+  "what": "lda :JumpTable+1,y -> jsr _R0C_002"
+ },
+ {
+  "bank": "0C",
+  "addr": "$946C",
+  "len": 3,
+  "what": "jmp ($0088) -> jmp _J0C_003"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9482",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_9482"
+ },
+ {
+  "bank": "0C",
+  "addr": "$94D1",
+  "len": 3,
+  "what": "lda lut_BattleSubMenu,y -> jsr _R0C_005"
+ },
+ {
+  "bank": "0C",
+  "addr": "$94D6",
+  "len": 3,
+  "what": "lda lut_BattleSubMenu+1,y -> jsr _R0C_006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$94DB",
+  "len": 3,
+  "what": "jmp ($0088) -> jmp _J0C_003"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9577",
+  "len": 5,
+  "what": "lda ($80),y + next -> jsr _S0C_9577"
+ },
+ {
+  "bank": "0C",
+  "addr": "$957E",
+  "len": 5,
+  "what": "lda ($80),y + next -> jsr _S0C_957E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9594",
+  "len": 4,
+  "what": "prev + lda ($80),y -> jsr _S0C_9594"
+ },
+ {
+  "bank": "0C",
+  "addr": "$967F",
+  "len": 3,
+  "what": "ora (btl_ob_charstat_ptr),y + next -> jsr _S0C_967F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$96BB",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_96BB"
+ },
+ {
+  "bank": "0C",
+  "addr": "$96F2",
+  "len": 3,
+  "what": "lda ($88),y + next -> jsr _S0C_96F2"
+ },
+ {
+  "bank": "0C",
+  "addr": "$978D",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9792",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9795",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0C",
+  "addr": "$979C",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0C",
+  "addr": "$97A1",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0C",
+  "addr": "$97CA",
+  "len": 24,
+  "what": "DoFrame_WithInput: the runtime controller byte, bits reversed (support.s)"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9991",
+  "len": 3,
+  "what": "adc lut_CharacterPoseTSA,x -> jsr _R0C_014"
+ },
+ {
+  "bank": "0C",
+  "addr": "$99EF",
+  "len": 3,
+  "what": "adc lut_WeaponSwingTSA,x -> jsr _R0C_015"
+ },
+ {
+  "bank": "0C",
+  "addr": "$99F5",
+  "len": 3,
+  "what": "lda lut_WeaponSwingTSA+4,x -> jsr _R0C_016"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9A0F",
+  "len": 3,
+  "what": "adc lut_WeaponSwingTSA,x -> jsr _R0C_015"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9A15",
+  "len": 3,
+  "what": "lda lut_WeaponSwingTSA+4,x -> jsr _R0C_016"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9A2E",
+  "len": 3,
+  "what": "lda lut_MainCombatBoxCursorPos-1,y -> jsr _R0C_019"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9A3F",
+  "len": 3,
+  "what": "lda lut_PlayerTargetCursorPos-1,y -> jsr _R0C_020"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9AB8",
+  "len": 3,
+  "what": "lda lut_EnemyTargetMenuJumpTbl,y -> jsr _R0C_021"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9ABD",
+  "len": 3,
+  "what": "lda lut_EnemyTargetMenuJumpTbl+1,y -> jsr _R0C_022"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9AC2",
+  "len": 3,
+  "what": "jmp ($0088) -> jmp _J0C_003"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9ADC",
+  "len": 3,
+  "what": "ldy lut_EnemyIndex9Small,x -> jsr _R0C_024"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9AF1",
+  "len": 3,
+  "what": "lda lut_Target9SmallCursorPos,y -> jsr _R0C_025"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9B06",
+  "len": 3,
+  "what": "ldy lut_EnemyIndex4Large,x -> jsr _R0C_026"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9B1B",
+  "len": 3,
+  "what": "lda lut_Target4LargeCursorPos,y -> jsr _R0C_027"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9B30",
+  "len": 3,
+  "what": "ldy lut_EnemyIndexMix,x -> jsr _R0C_028"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9B45",
+  "len": 3,
+  "what": "lda lut_TargetMixCursorPos,y -> jsr _R0C_029"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9BFA",
+  "len": 3,
+  "what": "lda lut_ItemCursorPos-1,y -> jsr _R0C_030"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9C08",
+  "len": 3,
+  "what": "lda lut_DrinkCursorPos-1,y -> jsr _R0C_031"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9C46",
+  "len": 3,
+  "what": "lda lut_MagicCursorPos,y -> jsr _R0C_032"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9C4C",
+  "len": 3,
+  "what": "lda lut_MagicCursorPos+1,y -> jsr _R0C_033"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9E45",
+  "len": 3,
+  "what": "sta music_track -> dp"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A07E",
+  "len": 3,
+  "what": "sta cur_bank -> dp"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A081",
+  "len": 3,
+  "what": "lda music_track -> dp"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A089",
+  "len": 3,
+  "what": "sta music_track -> dp"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A0A8",
+  "len": 3,
+  "what": "lda lut_UnformattedCombatBoxBuffer,y -> jsr _R0C_034"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A0AD",
+  "len": 3,
+  "what": "lda lut_UnformattedCombatBoxBuffer+1,y -> jsr _R0C_035"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A0FD",
+  "len": 3,
+  "what": "lda lut_CharacterOAMOffset,y -> jsr _R0C_036"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A147",
+  "len": 3,
+  "what": "lda lut_IBCharStatsPtrTable,y -> jsr _R0C_037"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A14C",
+  "len": 3,
+  "what": "lda lut_IBCharStatsPtrTable+1,y -> jsr _R0C_038"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A151",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable,y -> jsr _R0C_039"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A156",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable+1,y -> jsr _R0C_040"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A16B",
+  "len": 3,
+  "what": "lda lut_InitialTurnOrder-1,y -> jsr _R0C_041"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A249",
+  "len": 4,
+  "what": "lda ($88),y + next -> jsr _S0C_A249"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A24E",
+  "len": 4,
+  "what": "lda ($88),y + next -> jsr _S0C_A24E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A254",
+  "len": 4,
+  "what": "lda ($8A),y + next -> jsr _S0C_A254"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A25C",
+  "len": 5,
+  "what": "lda ($88),y + next -> jsr _S0C_A25C"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A262",
+  "len": 5,
+  "what": "lda ($88),y + next -> jsr _S0C_A262"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A270",
+  "len": 5,
+  "what": "lda ($8A),y + next -> jsr _S0C_A270"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A276",
+  "len": 5,
+  "what": "lda ($8A),y + next -> jsr _S0C_A276"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A3BF",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A3BF"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A3EE",
+  "len": 3,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A3EE"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A3FF",
+  "len": 5,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A3FF"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A439",
+  "len": 5,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A439"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A43F",
+  "len": 5,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A43F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A46E",
+  "len": 4,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A46E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A476",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A476"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A497",
+  "len": 4,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A497"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A49F",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A49F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A4D2",
+  "len": 4,
+  "what": "lda ($84),y + next -> jsr _S0C_A4D2"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A4D7",
+  "len": 4,
+  "what": "lda ($84),y + next -> jsr _S0C_A4D7"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A4E2",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A4E2"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A4E9",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A4E9"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A4F0",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A4F0"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A4F7",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A4F7"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A4FE",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A4FE"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A505",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A505"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A50C",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A50C"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A513",
+  "len": 5,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A513"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A51A",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A51A"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A521",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A521"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A528",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A528"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A52F",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A52F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A536",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A536"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A53D",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A53D"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A544",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A544"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A54B",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A54B"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A551",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A551"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A599",
+  "len": 4,
+  "what": "lda ($84),y + next -> jsr _S0C_A599"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A59E",
+  "len": 4,
+  "what": "lda ($84),y + next -> jsr _S0C_A59E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5A9",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A5A9"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5B0",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A5B0"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5B7",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A5B7"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5BE",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A5BE"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5C5",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A5C5"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5CC",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A5CC"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5D3",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A5D3"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5DA",
+  "len": 5,
+  "what": "lda ($86),y + next -> jsr _S0C_A5DA"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5E1",
+  "len": 5,
+  "what": "lda ($84),y + next -> jsr _S0C_A5E1"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5E8",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A5E8"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5EF",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A5EF"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5F6",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A5F6"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A5FD",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A5FD"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A604",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A604"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A60B",
+  "len": 5,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_A60B"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A612",
+  "len": 5,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A612"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A618",
+  "len": 5,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A618"
+ },
+ {
+  "bank": "0C",
+  "addr": "$A61F",
+  "len": 5,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_A61F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AA63",
+  "len": 3,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AA63"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AA8A",
+  "len": 3,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AA8A"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AA8E",
+  "len": 3,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AA8E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AAA0",
+  "len": 3,
+  "what": "lda lut_CharStatusPPUAddr,y -> jsr _R0C_100"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AAA5",
+  "len": 3,
+  "what": "lda lut_CharStatusPPUAddr+1,y -> jsr _R0C_101"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AAAD",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AAFE",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB03",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB0B",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB55",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB5A",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB62",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB6C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB71",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB74",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB77",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB91",
+  "len": 3,
+  "what": "sta soft2000 -> dp"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB94",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB9A",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AB9F",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC25",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable,y -> jsr _R0C_039"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC2A",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable+1,y -> jsr _R0C_040"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC32",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable,y -> jsr _R0C_039"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC37",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable+1,y -> jsr _R0C_040"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC3F",
+  "len": 3,
+  "what": "lda lut_CharMagicData,y -> jsr _R0C_106"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC44",
+  "len": 3,
+  "what": "lda lut_CharMagicData+1,y -> jsr _R0C_107"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC4C",
+  "len": 3,
+  "what": "lda lut_CharMagicData,y -> jsr _R0C_106"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC51",
+  "len": 3,
+  "what": "lda lut_CharMagicData+1,y -> jsr _R0C_107"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AC82",
+  "len": 10,
+  "what": "battle: swap a byte of the OB / IB stats (support.s)"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ACA8",
+  "len": 3,
+  "what": "adc lut_AilmentWeight,y -> jsr _R0C_110"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ACE2",
+  "len": 3,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_ACE2"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AD07",
+  "len": 3,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AD07"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AD0A",
+  "len": 3,
+  "what": "lda lut_InBattleCharPaletteAssign,y -> jsr _R0C_113"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AD68",
+  "len": 3,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AD68"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AD82",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AD82"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AD87",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AD87"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AD8C",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AD8C"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AD91",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_AD91"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ADAD",
+  "len": 4,
+  "what": "lda ($88),y + next -> jsr _S0C_ADAD"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ADB3",
+  "len": 4,
+  "what": "prev + lda ($88),y -> jsr _S0C_ADB3"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ADBD",
+  "len": 4,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_ADBD"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ADC9",
+  "len": 4,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_ADC9"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ADDB",
+  "len": 3,
+  "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_ADDB"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ADE4",
+  "len": 3,
+  "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_ADE4"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AFB2",
+  "len": 3,
+  "what": "lda :lut_RomRamMapping,x -> jsr _R0C_125"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AFB5",
+  "len": 3,
+  "what": "prev + lda (btltmp+$C),y -> jsr _S0C_AFB5"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AFBC",
+  "len": 3,
+  "what": "lda :lut_RomRamMapping,x -> jsr _R0C_125"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B0D6",
+  "len": 3,
+  "what": "lda :Data,y -> jsr _R0C_128"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B102",
+  "len": 3,
+  "what": "lda :AltMessageLut,x -> jsr _R0C_129"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B169",
+  "len": 3,
+  "what": "lda lut_MagicBattleMessages,x -> jsr _R0C_130"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B192",
+  "len": 4,
+  "what": "and ($9A),y + next -> jsr _S0C_B192"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B1B3",
+  "len": 4,
+  "what": "lda ($9A),y + next -> jsr _S0C_B1B3"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B1D6",
+  "len": 5,
+  "what": "lda ($9A),y + next -> jsr _S0C_B1D6"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B1DC",
+  "len": 5,
+  "what": "lda ($9A),y + next -> jsr _S0C_B1DC"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B203",
+  "len": 4,
+  "what": "lda ($9A),y + next -> jsr _S0C_B203"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B22D",
+  "len": 4,
+  "what": "lda ($9A),y + next -> jsr _S0C_B22D"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B232",
+  "len": 4,
+  "what": "lda ($9A),y + next -> jsr _S0C_B232"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B23E",
+  "len": 3,
+  "what": "lda ($9A),y + next -> jsr _S0C_B23E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B2A8",
+  "len": 4,
+  "what": "lda ($9C),y + next -> jsr _S0C_B2A8"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B2C2",
+  "len": 5,
+  "what": "lda ($9E),y + next -> jsr _S0C_B2C2"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B2CB",
+  "len": 4,
+  "what": "lda ($9A),y + next -> jsr _S0C_B2CB"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B2D5",
+  "len": 4,
+  "what": "lda ($9E),y + next -> jsr _S0C_B2D5"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B2F1",
+  "len": 5,
+  "what": "lda ($9E),y + next -> jsr _S0C_B2F1"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B2FA",
+  "len": 4,
+  "what": "lda ($9A),y + next -> jsr _S0C_B2FA"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B304",
+  "len": 4,
+  "what": "lda ($9E),y + next -> jsr _S0C_B304"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B37B",
+  "len": 4,
+  "what": "lda (btl_magdataptr),y + next -> jsr _S0C_B37B"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B3A1",
+  "len": 5,
+  "what": "lda (btl_magdataptr),y + next -> jsr _S0C_B3A1"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B3A8",
+  "len": 5,
+  "what": "lda (btl_magdataptr),y + next -> jsr _S0C_B3A8"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B3AF",
+  "len": 5,
+  "what": "lda (btl_magdataptr),y + next -> jsr _S0C_B3AF"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B3F1",
+  "len": 4,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B3F1"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B40F",
+  "len": 3,
+  "what": "lda (btl_magdataptr),y + next -> jsr _S0C_B40F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B432",
+  "len": 4,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B432"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B4C7",
+  "len": 4,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B4C7"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B4CB",
+  "len": 4,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B4CB"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B4D0",
+  "len": 4,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B4D0"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B4F9",
+  "len": 4,
+  "what": "lda ($9A),y + next -> jsr _S0C_B4F9"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B509",
+  "len": 5,
+  "what": "lda (btl_magdataptr),y + next -> jsr _S0C_B509"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B5C3",
+  "len": 4,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B5C3"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B5ED",
+  "len": 3,
+  "what": "lda lut_IBCharStatsPtrTable_alt,x -> jsr _R0C_159"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B5F2",
+  "len": 3,
+  "what": "lda lut_IBCharStatsPtrTable_alt+1,x -> jsr _R0C_160"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B5F7",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable_alt,x -> jsr _R0C_161"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B5FC",
+  "len": 3,
+  "what": "lda lut_CharStatsPtrTable_alt+1,x -> jsr _R0C_162"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B618",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B618"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B61F",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B61F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B626",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B626"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B62C",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B62C"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B633",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B633"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B639",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B639"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B640",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B640"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B647",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B647"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B64E",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B64E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B655",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B655"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B65C",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B65C"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B663",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B663"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6A6",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B6A6"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6AD",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B6AD"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6B4",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B6B4"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6BB",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B6BB"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6C2",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B6C2"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6D0",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B6D0"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6D6",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B6D6"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6DC",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B6DC"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6E2",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B6E2"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6E7",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B6E7"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6ED",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B6ED"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6F4",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B6F4"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B6FA",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B6FA"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B705",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B705"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B70B",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B70B"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B712",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B712"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B717",
+  "len": 5,
+  "what": "lda (btl_entityptr_obrom),y + next -> jsr _S0C_B717"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B71D",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B71D"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B723",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B723"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B738",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B738"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B73F",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B73F"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B746",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B746"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B74C",
+  "len": 5,
+  "what": "lda (btl_entityptr_ibram),y + next -> jsr _S0C_B74C"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B7D2",
+  "len": 3,
+  "what": "lda :jumptable_MagicEffect,x -> jsr _R0C_198"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B7D7",
+  "len": 3,
+  "what": "lda :jumptable_MagicEffect+1,x -> jsr _R0C_199"
+ },
+ {
+  "bank": "0C",
+  "addr": "$B804",
+  "len": 3,
+  "what": "jmp (btltmp+6) -> jmp _J0C_200"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BC58",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BC5E",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BC8B",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BC90",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BCB4",
+  "len": 3,
+  "what": "lda lut_ExplosionCoords_9Small,x -> jsr _R0C_201"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BCC0",
+  "len": 3,
+  "what": "lda lut_ExplosionCoords_9Small+1,x -> jsr _R0C_202"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BCD8",
+  "len": 3,
+  "what": "lda lut_EraseEnemyPPUAddress_9Small,x -> jsr _R0C_203"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BCDD",
+  "len": 3,
+  "what": "lda lut_EraseEnemyPPUAddress_9Small+1,x -> jsr _R0C_204"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD02",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD05",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD32",
+  "len": 3,
+  "what": "lda :lut_ExplosionCoords_4Large,x -> jsr _R0C_205"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD3E",
+  "len": 3,
+  "what": "lda :lut_ExplosionCoords_4Large+1,x -> jsr _R0C_206"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD56",
+  "len": 3,
+  "what": "lda lut_EraseEnemyPPUAddress_4Large,x -> jsr _R0C_207"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD5B",
+  "len": 3,
+  "what": "lda lut_EraseEnemyPPUAddress_4Large+1,x -> jsr _R0C_208"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD91",
+  "len": 3,
+  "what": "lda :lut_ExplosionCoords_6Small,x -> jsr _R0C_209"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BD9D",
+  "len": 3,
+  "what": "lda :lut_ExplosionCoords_6Small+1,x -> jsr _R0C_210"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BDBF",
+  "len": 3,
+  "what": "lda lut_EraseEnemyPPUAddress_Mix_Small,x -> jsr _R0C_211"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BDC4",
+  "len": 3,
+  "what": "lda lut_EraseEnemyPPUAddress_Mix_Small+1,x -> jsr _R0C_212"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BE15",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BE62",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BEBF",
+  "len": 3,
+  "what": "lda data_BattleSoundEffects,x -> jsr _R0C_213"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BEC8",
+  "len": 3,
+  "what": "lda data_BattleSoundEffects+1,x -> jsr _R0C_214"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BEEB",
+  "len": 4,
+  "what": "prev + lda (btltmp+10),y -> jsr _S0C_BEEB"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BEEF",
+  "len": 3,
+  "what": "sta sq2_sfx -> dp"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BEF5",
+  "len": 4,
+  "what": "lda (btltmp+10),y + next -> jsr _S0C_BEF5"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BEFA",
+  "len": 4,
+  "what": "lda (btltmp+10),y + next -> jsr _S0C_BEFA"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF0C",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF30",
+  "len": 4,
+  "what": "lda (btlsfxsq2_ptr),y + next -> jsr _S0C_BF30"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF36",
+  "len": 5,
+  "what": "lda (btlsfxsq2_ptr),y + next -> jsr _S0C_BF36"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF3C",
+  "len": 5,
+  "what": "lda (btlsfxsq2_ptr),y + next -> jsr _S0C_BF3C"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF42",
+  "len": 5,
+  "what": "lda (btlsfxsq2_ptr),y + next -> jsr _S0C_BF42"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF48",
+  "len": 5,
+  "what": "lda (btlsfxsq2_ptr),y + next -> jsr _S0C_BF48"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF68",
+  "len": 4,
+  "what": "lda (btlsfxnse_ptr),y + next -> jsr _S0C_BF68"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF6E",
+  "len": 5,
+  "what": "lda (btlsfxnse_ptr),y + next -> jsr _S0C_BF6E"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF74",
+  "len": 5,
+  "what": "lda (btlsfxnse_ptr),y + next -> jsr _S0C_BF74"
+ },
+ {
+  "bank": "0C",
+  "addr": "$BF7B",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0D",
+  "addr": "$9DB0",
+  "len": 3,
+  "what": "lda :lut_Direction,y -> jsr _R0D_000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A40F",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A414",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A41B",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A423",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A426",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A452",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A457",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A45E",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A468",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A46B",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A487",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A48C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A491",
+  "len": 3,
+  "what": "lda lut_TheEnd_AttrTable,x -> jsr _R0D_001"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A494",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A4E6",
+  "len": 4,
+  "what": "lda (theend_src),y + next -> jsr _S0D_A4E6"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A50F",
+  "len": 4,
+  "what": "lda (theend_src),y + next -> jsr _S0D_A50F"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A540",
+  "len": 3,
+  "what": "lda :lut_FillGradient,x -> jsr _R0D_004"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A552",
+  "len": 3,
+  "what": "lda lut_TheEndPixelPosition_X,x -> jsr _R0D_005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A556",
+  "len": 3,
+  "what": "adc lut_TheEndPixelPosition_Ylo,y -> jsr _R0D_006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A55D",
+  "len": 3,
+  "what": "lda lut_TheEndPixelPosition_Yhi,y -> jsr _R0D_007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A56D",
+  "len": 3,
+  "what": "lda lut_TheEndPixelMasks,x -> jsr _R0D_008"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A572",
+  "len": 4,
+  "what": "and ($66),y + next -> jsr _S0D_A572"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A579",
+  "len": 3,
+  "what": "lda lut_TheEndPixelMasks,x -> jsr _R0D_008"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A57C",
+  "len": 4,
+  "what": "ora ($66),y + next -> jsr _S0D_A57C"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A582",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A587",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A58A",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A5F6",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A5FB",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A5FE",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A64C",
+  "len": 3,
+  "what": "lda lut_TheEndPixelPosition_X,x -> jsr _R0D_005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A650",
+  "len": 3,
+  "what": "adc lut_TheEndPixelPosition_Ylo,y -> jsr _R0D_006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A657",
+  "len": 3,
+  "what": "lda lut_TheEndPixelPosition_Yhi,y -> jsr _R0D_007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A667",
+  "len": 3,
+  "what": "lda lut_TheEndPixelMasks,x -> jsr _R0D_008"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A66C",
+  "len": 4,
+  "what": "ora ($66),y + next -> jsr _S0D_A66C"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A670",
+  "len": 3,
+  "what": "ldx $2002 -> jsr LDX_2002"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A675",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A67A",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$A67D",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE14",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE17",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE39",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE3E",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE43",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE4A",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0D_AE4A"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE5C",
+  "len": 5,
+  "what": "lda ($12),y + next -> jsr _S0D_AE5C"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE79",
+  "len": 3,
+  "what": "lda lut_PuzzleStart,x -> jsr _R0D_019"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AE8B",
+  "len": 3,
+  "what": "lda lut_BridgeBGPal,x -> jsr _R0D_020"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AEA6",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AEAE",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AEB3",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AEB8",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AEBB",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AED6",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AF2E",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AF33",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AF38",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AF3D",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AF83",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AF8E",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$AF91",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B013",
+  "len": 3,
+  "what": "sta $4002 -> jsr STA_4002"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B016",
+  "len": 3,
+  "what": "sta $4003 -> jsr STA_4003"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B019",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B01C",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B01F",
+  "len": 3,
+  "what": "sta $400A -> jsr STA_400A"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B022",
+  "len": 3,
+  "what": "sta $400B -> jsr STA_400B"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B025",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B02A",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B02D",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B030",
+  "len": 3,
+  "what": "sta $4008 -> jsr STA_4008"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B033",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B048",
+  "len": 3,
+  "what": "lda :lut_PrimerToChan,x -> jsr _R0D_021"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B050",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0D_B050"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B055",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0D_B055"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B077",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B07E",
+  "len": 3,
+  "what": "sta $4002 -> jsr STA_4002"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B081",
+  "len": 3,
+  "what": "sta $4003 -> jsr STA_4003"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B084",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B087",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B08A",
+  "len": 3,
+  "what": "sta $400A -> jsr STA_400A"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B08D",
+  "len": 3,
+  "what": "sta $400B -> jsr STA_400B"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0A3",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0A6",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0A9",
+  "len": 3,
+  "what": "sta $4008 -> jsr STA_4008"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0BC",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0C1",
+  "len": 3,
+  "what": "sta $4001 -> jsr STA_4001"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0C6",
+  "len": 3,
+  "what": "sta $4002 -> jsr STA_4002"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0CB",
+  "len": 3,
+  "what": "sta $4003 -> jsr STA_4003"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0D9",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0DE",
+  "len": 3,
+  "what": "sta $4001 -> jsr STA_4001"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0F3",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0F8",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B0FD",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B104",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B112",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B117",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B120",
+  "len": 3,
+  "what": "sta $4008 -> jsr STA_4008"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B125",
+  "len": 3,
+  "what": "sta $400A -> jsr STA_400A"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B12A",
+  "len": 3,
+  "what": "sta $400B -> jsr STA_400B"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B13A",
+  "len": 3,
+  "what": "sta $4008 -> jsr STA_4008"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B179",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0D_B179"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B1A5",
+  "len": 4,
+  "what": "lda (mu_scoreptr),y + next -> jsr _S0D_B1A5"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B1F7",
+  "len": 4,
+  "what": "lda (mu_scoreptr),y + next -> jsr _S0D_B1F7"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B1FC",
+  "len": 3,
+  "what": "lda lut_EnvSpeeds,y -> jsr _R0D_027"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B237",
+  "len": 4,
+  "what": "lda (mu_scoreptr),y + next -> jsr _S0D_B237"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B23E",
+  "len": 4,
+  "what": "lda (mu_scoreptr),y + next -> jsr _S0D_B23E"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B288",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0D_B288"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B28D",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0D_B28D"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B29D",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0D_B29D"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B2B3",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0D_B2B3"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B2D3",
+  "len": 3,
+  "what": "adc lut_OctaveOffset,y -> jsr _R0D_034"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B811",
+  "len": 3,
+  "what": "lda lut_Bridge_LastPage -> jsr _R0D_035"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B818",
+  "len": 3,
+  "what": "cmp lut_Ending_LastPage -> jsr _R0D_036"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B859",
+  "len": 3,
+  "what": "cmp lut_Bridge_LastPage -> jsr _R0D_037"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B895",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B89B",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8A4",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8A9",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8AE",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8B1",
+  "len": 3,
+  "what": "lda lut_StorySecondaryAttrib,x -> jsr _R0D_038"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8B4",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8C0",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8D7",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8DC",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8DF",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B8E7",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B95E",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B96B",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B987",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B9AC",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B9B9",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B9D5",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B9E4",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B9E7",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$B9F5",
+  "len": 3,
+  "what": "lda lut_BridgeBGPal,x -> jsr _R0D_020"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA01",
+  "len": 3,
+  "what": "lda lut_EndingBGPal,x -> jsr _R0D_040"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA16",
+  "len": 3,
+  "what": "lda lut_CreditsText,x -> jsr _R0D_041"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA1B",
+  "len": 3,
+  "what": "lda lut_CreditsText+1,x -> jsr _R0D_042"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA23",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA28",
+  "len": 5,
+  "what": "lda (text_ptr),y + next -> jsr _S0D_BA28"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA2E",
+  "len": 5,
+  "what": "lda (text_ptr),y + next -> jsr _S0D_BA2E"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA42",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0D_BA42"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA50",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA58",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA5B",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA63",
+  "len": 3,
+  "what": "lda lut_StoryText,x -> jsr _R0D_046"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA68",
+  "len": 3,
+  "what": "lda lut_StoryText+1,x -> jsr _R0D_047"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA72",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BA75",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BEAA",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BED4",
+  "len": 3,
+  "what": "lda lut_MGDirection_Y,y -> jsr _R0D_048"
+ },
+ {
+  "bank": "0D",
+  "addr": "$BED9",
+  "len": 3,
+  "what": "lda lut_MGDirection_X,y -> jsr _R0D_049"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8483",
+  "len": 3,
+  "what": "bit $2002 -> jsr BIT_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$848B",
+  "len": 3,
+  "what": "lda :lut_Copyright+1,x -> jsr _R0E_000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$848E",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8491",
+  "len": 3,
+  "what": "lda :lut_Copyright,x -> jsr _R0E_001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8494",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8499",
+  "len": 3,
+  "what": "lda :lut_Copyright,x -> jsr _R0E_001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$849E",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$84CC",
+  "len": 3,
+  "what": "sta respondrate -> dp"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8ED6",
+  "len": 3,
+  "what": "cmp lut_DecD6_hi,x -> jsr _R0E_003"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8EE9",
+  "len": 3,
+  "what": "cmp lut_DecD6_md,x -> jsr _R0E_004"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8EF4",
+  "len": 3,
+  "what": "cmp lut_DecD6_lo,x -> jsr _R0E_005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8EFC",
+  "len": 3,
+  "what": "sbc lut_DecD6_lo,x -> jsr _R0E_006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F03",
+  "len": 3,
+  "what": "sbc lut_DecD6_md,x -> jsr _R0E_007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F0A",
+  "len": 3,
+  "what": "sbc lut_DecD6_hi,x -> jsr _R0E_008"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F19",
+  "len": 3,
+  "what": "cmp lut_DecD5_hi,x -> jsr _R0E_009"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F2C",
+  "len": 3,
+  "what": "cmp lut_DecD5_md,x -> jsr _R0E_010"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F37",
+  "len": 3,
+  "what": "cmp lut_DecD5_lo,x -> jsr _R0E_011"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F3F",
+  "len": 3,
+  "what": "sbc lut_DecD5_lo,x -> jsr _R0E_012"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F46",
+  "len": 3,
+  "what": "sbc lut_DecD5_md,x -> jsr _R0E_013"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F4D",
+  "len": 3,
+  "what": "sbc lut_DecD5_hi,x -> jsr _R0E_014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F5C",
+  "len": 3,
+  "what": "cmp lut_DecD4_md,x -> jsr _R0E_015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F6F",
+  "len": 3,
+  "what": "cmp lut_DecD4_lo,x -> jsr _R0E_016"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F77",
+  "len": 3,
+  "what": "sbc lut_DecD4_lo,x -> jsr _R0E_017"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F7E",
+  "len": 3,
+  "what": "sbc lut_DecD4_md,x -> jsr _R0E_018"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8F8D",
+  "len": 3,
+  "what": "cmp lut_DecD3_md,x -> jsr _R0E_019"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8FA0",
+  "len": 3,
+  "what": "cmp lut_DecD3_lo,x -> jsr _R0E_020"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8FA8",
+  "len": 3,
+  "what": "sbc lut_DecD3_lo,x -> jsr _R0E_021"
+ },
+ {
+  "bank": "0E",
+  "addr": "$8FAF",
+  "len": 3,
+  "what": "sbc lut_DecD3_md,x -> jsr _R0E_022"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9046",
+  "len": 4,
+  "what": "lda ($14),y + next -> jsr _S0E_9046"
+ },
+ {
+  "bank": "0E",
+  "addr": "$904B",
+  "len": 4,
+  "what": "lda ($14),y + next -> jsr _S0E_904B"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9050",
+  "len": 4,
+  "what": "lda ($14),y + next -> jsr _S0E_9050"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9055",
+  "len": 4,
+  "what": "lda ($14),y + next -> jsr _S0E_9055"
+ },
+ {
+  "bank": "0E",
+  "addr": "$905F",
+  "len": 3,
+  "what": "lda lut_MapObjTalkJumpTbl+$100,y -> jsr _R0E_027"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9064",
+  "len": 3,
+  "what": "lda lut_MapObjTalkJumpTbl+$101,y -> jsr _R0E_028"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9069",
+  "len": 3,
+  "what": "jmp ($0016) -> jmp _J0E_029"
+ },
+ {
+  "bank": "0E",
+  "addr": "$906C",
+  "len": 3,
+  "what": "lda lut_MapObjTalkJumpTbl,y -> jsr _R0E_030"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9071",
+  "len": 3,
+  "what": "lda lut_MapObjTalkJumpTbl+1,y -> jsr _R0E_031"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9076",
+  "len": 3,
+  "what": "jmp ($0016) -> jmp _J0E_029"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9917",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$991A",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$993D",
+  "len": 3,
+  "what": "lda lut_LineupSlots,x -> jsr _R0E_033"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9984",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9989",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$998C",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$99AC",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$99B1",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$99B6",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$99BB",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$99BE",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C02",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C07",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C0C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C14",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C1D",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C27",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C56",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C5B",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9C74",
+  "len": 3,
+  "what": "lda lut_PtyGenBuf,x -> jsr _R0E_034"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9CB3",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9CC1",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9CFE",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9D52",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9DF6",
+  "len": 3,
+  "what": "lda lut_NameInputRowStart,x -> jsr _R0E_035"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9E00",
+  "len": 3,
+  "what": "lda lut_NameInput+$100,x -> jsr _R0E_036"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9E06",
+  "len": 3,
+  "what": "lda lut_NameInput,x -> jsr _R0E_037"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9E41",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9E59",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9E5E",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9E63",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9E66",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9FB0",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9FB5",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9FBA",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9FC1",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A0F1",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A0F6",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A0FB",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A102",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A105",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A108",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A10B",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A115",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A150",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A1AF",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A1BE",
+  "len": 3,
+  "what": "lda lut_TitleCursor_Y,x -> jsr _R0E_038"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A1CB",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A21F",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A23A",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A23F",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A247",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A24C",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A24F",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A2DA",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A2DF",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A2E4",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A2EB",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A2FD",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A302",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A305",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A332",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A335",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A346",
+  "len": 3,
+  "what": "lda lut_ShopEntryJump,x -> jsr _R0E_039"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A34B",
+  "len": 3,
+  "what": "lda lut_ShopEntryJump+1,x -> jsr _R0E_040"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A354",
+  "len": 3,
+  "what": "jmp ($0010) -> jmp _J0E_041"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A527",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A52C",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A531",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A534",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A55E",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A735",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A74E",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A77E",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A783",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A788",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A78D",
+  "len": 3,
+  "what": "lda lut_ShopAttributes,x -> jsr _R0E_042"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A790",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A79A",
+  "len": 3,
+  "what": "lda lut_ShopkeepAdditive,x -> jsr _R0E_043"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A7D5",
+  "len": 3,
+  "what": "lda lut_ShopData,x -> jsr _R0E_044"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A7DA",
+  "len": 3,
+  "what": "lda lut_ShopData+1,x -> jsr _R0E_045"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A7E1",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0E_A7E1"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A928",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0E_A928"
+ },
+ {
+  "bank": "0E",
+  "addr": "$A92D",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0E_A92D"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA28",
+  "len": 3,
+  "what": "lda lut_ShopStrings,x -> jsr _R0E_049"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA2D",
+  "len": 3,
+  "what": "lda lut_ShopStrings+1,x -> jsr _R0E_050"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA42",
+  "len": 3,
+  "what": "lda lut_ShopBox_X,x -> jsr _R0E_051"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA47",
+  "len": 3,
+  "what": "lda lut_ShopBox_Y,x -> jsr _R0E_052"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA4C",
+  "len": 3,
+  "what": "lda lut_ShopBox_Wd,x -> jsr _R0E_053"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA51",
+  "len": 3,
+  "what": "lda lut_ShopBox_Ht,x -> jsr _R0E_054"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AAE7",
+  "len": 3,
+  "what": "lda lut_MagicPermisPtr,x -> jsr _R0E_055"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AAEC",
+  "len": 3,
+  "what": "lda lut_MagicPermisPtr+1,x -> jsr _R0E_056"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AB03",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0E_AB03"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AB09",
+  "len": 3,
+  "what": "lda lut_BIT,x -> jsr _R0E_058"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ABC1",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ABC6",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ABCB",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ABCE",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AD86",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AD8B",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AD90",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AD95",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AD9F",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ADA4",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ADA9",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ADAD",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ADB9",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ADBC",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ADC4",
+  "len": 3,
+  "what": "lda lutMenuPalettes,x -> jsr _R0E_059"
+ },
+ {
+  "bank": "0E",
+  "addr": "$ADCF",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AE04",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AE99",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B0E4",
+  "len": 5,
+  "what": "WARP: tsx + 6 / txs (support.s)"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B0EB",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B0EE",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B11F",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B16A",
+  "len": 3,
+  "what": "lda :ItemJumpTable,x -> jsr _R0E_060"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B16F",
+  "len": 3,
+  "what": "lda :ItemJumpTable+1,x -> jsr _R0E_061"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B174",
+  "len": 3,
+  "what": "jmp ($0010) -> jmp _J0E_041"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B3F0",
+  "len": 3,
+  "what": "lda :lut,x -> jsr _R0E_063"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B402",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B445",
+  "len": 3,
+  "what": "lda :lut_str_pointertable,x -> jsr _R0E_064"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B44A",
+  "len": 3,
+  "what": "lda :lut_str_pointertable+1,x -> jsr _R0E_065"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B4AF",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B510",
+  "len": 3,
+  "what": "lda :lutStatusBoxes,x -> jsr _R0E_066"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B515",
+  "len": 3,
+  "what": "lda :lutStatusBoxes+1,x -> jsr _R0E_067"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B51A",
+  "len": 3,
+  "what": "lda :lutStatusBoxes+2,x -> jsr _R0E_068"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B51F",
+  "len": 3,
+  "what": "lda :lutStatusBoxes+3,x -> jsr _R0E_069"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B57F",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B584",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B589",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B58C",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B662",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B667",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B66C",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B66F",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B788",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B792",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B797",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B79C",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B79F",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B7AD",
+  "len": 3,
+  "what": "lda lut_MainMenuSubCursor,x -> jsr _R0E_070"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B7B2",
+  "len": 3,
+  "what": "lda lut_MainMenuSubCursor+1,x -> jsr _R0E_071"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B7BC",
+  "len": 3,
+  "what": "lda lut_MainMenuCursor_Y,y -> jsr _R0E_072"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B7CC",
+  "len": 3,
+  "what": "lda lut_ItemMenuCursor,x -> jsr _R0E_073"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B7D1",
+  "len": 3,
+  "what": "lda lut_ItemMenuCursor+1,x -> jsr _R0E_074"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8A5",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8AA",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8AF",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8B4",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8C8",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8CD",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8D0",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8D3",
+  "len": 3,
+  "what": "sty $2007 -> jsr STY_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8D7",
+  "len": 3,
+  "what": "sty $2007 -> jsr STY_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8DD",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8E4",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8E7",
+  "len": 3,
+  "what": "sty $2007 -> jsr STY_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8EB",
+  "len": 3,
+  "what": "sty $2007 -> jsr STY_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8F8",
+  "len": 3,
+  "what": "lda lut_MainItemBoxes,x -> jsr _R0E_075"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B8FD",
+  "len": 3,
+  "what": "lda lut_MainItemBoxes+1,x -> jsr _R0E_076"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B902",
+  "len": 3,
+  "what": "lda lut_MainItemBoxes+2,x -> jsr _R0E_077"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B907",
+  "len": 3,
+  "what": "lda lut_MainItemBoxes+3,x -> jsr _R0E_078"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B93A",
+  "len": 3,
+  "what": "lda lut_MenuText,x -> jsr _R0E_079"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B93F",
+  "len": 3,
+  "what": "lda lut_MenuText+1,x -> jsr _R0E_080"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B95D",
+  "len": 3,
+  "what": "lda lut_MenuText,x -> jsr _R0E_079"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B962",
+  "len": 3,
+  "what": "lda lut_MenuText+1,x -> jsr _R0E_080"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B96F",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0E_B96F"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BACE",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BC1E",
+  "len": 3,
+  "what": "lda lut_ClassEquipBit,x -> jsr _R0E_084"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BC23",
+  "len": 3,
+  "what": "lda lut_ClassEquipBit+1,x -> jsr _R0E_085"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BC30",
+  "len": 3,
+  "what": "lda lut_WeaponPermissions,x -> jsr _R0E_086"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BC37",
+  "len": 3,
+  "what": "lda lut_WeaponPermissions+1,x -> jsr _R0E_087"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BC6B",
+  "len": 3,
+  "what": "lda lut_ArmorPermissions,x -> jsr _R0E_088"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BC72",
+  "len": 3,
+  "what": "lda lut_ArmorPermissions+1,x -> jsr _R0E_089"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BC81",
+  "len": 3,
+  "what": "lda lut_ArmorTypes,x -> jsr _R0E_090"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BCA1",
+  "len": 3,
+  "what": "lda lut_ArmorTypes,x -> jsr _R0E_090"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BCFE",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BD06",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BD0B",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BD0E",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE55",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE5A",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE61",
+  "len": 3,
+  "what": "lda :lut_EquipBoxes,x -> jsr _R0E_092"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE66",
+  "len": 3,
+  "what": "lda :lut_EquipBoxes+1,x -> jsr _R0E_093"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE6B",
+  "len": 3,
+  "what": "lda :lut_EquipBoxes+2,x -> jsr _R0E_094"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE70",
+  "len": 3,
+  "what": "lda :lut_EquipBoxes+3,x -> jsr _R0E_095"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BEAE",
+  "len": 3,
+  "what": "lda lut_EquipMenuCurs,x -> jsr _R0E_096"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BEB9",
+  "len": 3,
+  "what": "lda lut_EquipMenuCurs,x -> jsr _R0E_096"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BEBE",
+  "len": 3,
+  "what": "lda lut_EquipMenuCurs+1,x -> jsr _R0E_098"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BEE8",
+  "len": 3,
+  "what": "lda :lut_CursorX,x -> jsr _R0E_099"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF01",
+  "len": 3,
+  "what": "lda :lut_Attr,x -> jsr _R0E_100"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF04",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF07",
+  "len": 3,
+  "what": "lda :lut_Attr+1,x -> jsr _R0E_101"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF0A",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF0D",
+  "len": 3,
+  "what": "lda :lut_Attr+2,x -> jsr _R0E_102"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF10",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF13",
+  "len": 3,
+  "what": "lda :lut_Attr+3,x -> jsr _R0E_103"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF16",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF1B",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF1E",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF2E",
+  "len": 3,
+  "what": "bit $2002 -> jsr BIT_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF33",
+  "len": 3,
+  "what": "sty $2006 -> jsr STY_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF36",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF41",
+  "len": 3,
+  "what": "bit $2002 -> jsr BIT_2002"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF46",
+  "len": 3,
+  "what": "sty $2006 -> jsr STY_2006"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BF49",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C014",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C017",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C022",
+  "len": 3,
+  "what": "game start: ldx #$FF / txs (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C031",
+  "len": 3,
+  "what": "lda lut_InitUnsramFirstPage,x -> jsr _R0F_000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C03C",
+  "len": 3,
+  "what": "lda lut_InitGameFlags,x -> jsr _R0F_001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C0D1",
+  "len": 3,
+  "what": "EnterOverworldLoop: ldx #$FF / txs (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C0DC",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C11B",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C130",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C135",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C13A",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C184",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C1A0",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C1CB",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C1CE",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C1EC",
+  "len": 3,
+  "what": "lda lut_EntrTele_X,x -> jsr _R0F_002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C1F6",
+  "len": 3,
+  "what": "lda lut_EntrTele_Y,x -> jsr _R0F_003"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C200",
+  "len": 3,
+  "what": "lda lut_EntrTele_Map,x -> jsr _R0F_004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C206",
+  "len": 3,
+  "what": "lda lut_Tilesets,x -> jsr _R0F_005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C326",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0F_C326"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C348",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C34F",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C352",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C35D",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C368",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C46B",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C46E",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C471",
+  "len": 3,
+  "what": "sta $4008 -> jsr STA_4008"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C474",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C479",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C4B5",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_C4B5"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C56B",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0F_C56B"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C645",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C6AA",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0F_C6AA"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C6D3",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_C6D3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C6FF",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C702",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C705",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C744",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C753",
+  "len": 3,
+  "what": "lda lut_BattleRates -> jsr _R0F_011"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C78B",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+1,y -> jsr _R0F_012"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C794",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+2,y -> jsr _R0F_013"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C79A",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+3,y -> jsr _R0F_014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7A0",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+4,y -> jsr _R0F_015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7A6",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+5,y -> jsr _R0F_016"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7AC",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+6,y -> jsr _R0F_017"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7B2",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+7,y -> jsr _R0F_018"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7B8",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+8,y -> jsr _R0F_019"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7BE",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+9,y -> jsr _R0F_020"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7C4",
+  "len": 3,
+  "what": "lda lut_ClassStartingStats+$A,y -> jsr _R0F_021"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7E4",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7E9",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7EE",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C7F3",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C81A",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C81F",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C824",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C827",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C8BB",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C928",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C92B",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C96F",
+  "len": 3,
+  "what": "lda lut_NormTele_X,x -> jsr _R0F_022"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C979",
+  "len": 3,
+  "what": "lda lut_NormTele_Y,x -> jsr _R0F_023"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C983",
+  "len": 3,
+  "what": "lda lut_NormTele_Map,x -> jsr _R0F_024"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C989",
+  "len": 3,
+  "what": "lda lut_Tilesets,x -> jsr _R0F_005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C9B1",
+  "len": 3,
+  "what": "lda lut_ExitTele_X,x -> jsr _R0F_026"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C9B9",
+  "len": 3,
+  "what": "lda lut_ExitTele_Y,x -> jsr _R0F_027"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CA0B",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CA13",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CA97",
+  "len": 3,
+  "what": "jmp ($0010) -> jmp _J0F_028"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CBB2",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_CBB2"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CBD3",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_CBD3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CC3D",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_CC3D"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CC69",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_CC69"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CC76",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0F_CC76"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CC82",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CC88",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CCA5",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CCB0",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CCBB",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CEEA",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CEEF",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CEF4",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CEFA",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF00",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF05",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF0C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF12",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF18",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF20",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF25",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF2A",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF48",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF4B",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF57",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF5A",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF5D",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CF96",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CFBB",
+  "len": 3,
+  "what": "lda lut_BattleRates+1,x -> jsr _R0F_034"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CFCB",
+  "len": 2,
+  "what": "AssertNasirCRC: skip the anti-tamper checksum"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CFD2",
+  "len": 3,
+  "what": "ldx $BA18 -> jsr _R0F_035"
+ },
+ {
+  "bank": "0F",
+  "addr": "$CFDA",
+  "len": 3,
+  "what": "adc ($10),y + next -> jsr _S0F_CFDA"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D0E9",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D12F",
+  "len": 3,
+  "what": "lda lut_SMPtrTbl,x -> jsr _R0F_037"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D134",
+  "len": 3,
+  "what": "lda lut_SMPtrTbl+1,x -> jsr _R0F_038"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D172",
+  "len": 4,
+  "what": "lda ($16),y + next -> jsr _S0F_D172"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D177",
+  "len": 4,
+  "what": "lda ($16),y + next -> jsr _S0F_D177"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D188",
+  "len": 4,
+  "what": "lda ($10),y + next -> jsr _S0F_D188"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D1A1",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_D1A1"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D1EC",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_D1EC"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D220",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_D220"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D28C",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_D28C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D2B7",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_D2B7"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D325",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D32A",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D32F",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D335",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D33B",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D346",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D34D",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D35D",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D362",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D36C",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D372",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D37D",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D384",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D396",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D39B",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3A0",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3A5",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3AB",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3B1",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3BB",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3C2",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3CE",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3D6",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3DE",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3E4",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3EE",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D3F8",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D47D",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D483",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D489",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D48C",
+  "len": 3,
+  "what": "lda $2007 -> jsr LDA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D48F",
+  "len": 3,
+  "what": "lda $2007 -> jsr LDA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D49F",
+  "len": 3,
+  "what": "sty $2006 -> jsr STY_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D4A5",
+  "len": 3,
+  "what": "sty $2006 -> jsr STY_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D4A8",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D6A6",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D6A9",
+  "len": 22,
+  "what": "DialogueBox_Frame: record the dialogue split for the render (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D6C1",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D6C9",
+  "len": 3,
+  "what": "stx $4004 -> jsr STX_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D6CC",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D6D3",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D6D8",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D723",
+  "len": 3,
+  "what": "ScreenWipe_Finalize: end the wipe band (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D728",
+  "len": 3,
+  "what": "sta $4002 -> jsr STA_4002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D72B",
+  "len": 3,
+  "what": "sta $4003 -> jsr STA_4003"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D731",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D748",
+  "len": 36,
+  "what": "ScreenWipeFrame: record the wipe band for the render (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D77D",
+  "len": 3,
+  "what": "sta $4002 -> jsr STA_4002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D784",
+  "len": 3,
+  "what": "sta $4003 -> jsr STA_4003"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D79D",
+  "len": 4,
+  "what": "StartScreenWipe: note the start of a wipe for the render (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D7AC",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D7B1",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D7B6",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D7BB",
+  "len": 3,
+  "what": "sta $4001 -> jsr STA_4001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D7C9",
+  "len": 24,
+  "what": "controller read: the runtime controller byte (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D850",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D855",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D85A",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D862",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D867",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D86C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D878",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D883",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D88B",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D890",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D895",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D898",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D89B",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D8A7",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D8C0",
+  "len": 3,
+  "what": "lda lut_MapmanPalettes,x -> jsr _R0F_047"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D8C6",
+  "len": 3,
+  "what": "lda lut_MapmanPalettes+1,x -> jsr _R0F_048"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D8CF",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D8F0",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D8F5",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D8FD",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D902",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D90F",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D912",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D918",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D91F",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D924",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D92A",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D932",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D937",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D93C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D93F",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D942",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D97A",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D98A",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D98F",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D994",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D997",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D9A6",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D9AF",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA6A",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA6D",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA70",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA73",
+  "len": 3,
+  "what": "sta $4008 -> jsr STA_4008"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA78",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA7D",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA80",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA85",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DA88",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DACB",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DAD0",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DAD3",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DAD6",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DAE5",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DAE8",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DAEF",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DAF7",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB12",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB22",
+  "len": 3,
+  "what": "sty $2001 -> jsr STY_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB2C",
+  "len": 3,
+  "what": "sta $4000 -> jsr STA_4000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB2F",
+  "len": 3,
+  "what": "sta $4008 -> jsr STA_4008"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB32",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB3F",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB44",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB4D",
+  "len": 3,
+  "what": "sta $4004 -> jsr STA_4004"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB52",
+  "len": 3,
+  "what": "sta $4005 -> jsr STA_4005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB57",
+  "len": 3,
+  "what": "sta $4006 -> jsr STA_4006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB5C",
+  "len": 3,
+  "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB71",
+  "len": 3,
+  "what": "lda lut_DialoguePtrTbl,x -> jsr _R0F_049"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB76",
+  "len": 3,
+  "what": "lda lut_DialoguePtrTbl+1,x -> jsr _R0F_050"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB7E",
+  "len": 3,
+  "what": "lda lut_DialoguePtrTbl+$100,x -> jsr _R0F_051"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB83",
+  "len": 3,
+  "what": "lda lut_DialoguePtrTbl+$101,x -> jsr _R0F_052"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DB9C",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0F_DB9C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DBAE",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DBCC",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DBD7",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC27",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl,x -> jsr _R0F_054"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC2C",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+1,x -> jsr _R0F_055"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC32",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+$100,x -> jsr _R0F_056"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC37",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+$101,x -> jsr _R0F_057"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC80",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC8E",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC95",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DC9E",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DCA7",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DCC5",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DCCA",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DCCF",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DCD4",
+  "len": 4,
+  "what": "lda (image_ptr),y + next -> jsr _S0F_DCD4"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DCDB",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DD7F",
+  "len": 3,
+  "what": "lda lut_Treasure,x -> jsr _R0F_059"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE2B",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE2E",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE47",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0F_DE47"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE55",
+  "len": 3,
+  "what": "ldx $2002 -> jsr LDX_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE5A",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE5F",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE6D",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DE75",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DED0",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0F_DED0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFBB",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFC0",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFC5",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFCA",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFCD",
+  "len": 3,
+  "what": "stx $2007 -> jsr STX_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFD2",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFD7",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFDC",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFE1",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFE4",
+  "len": 3,
+  "what": "sty $2007 -> jsr STY_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$DFF0",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0F_DFF0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E008",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl,x -> jsr _R0F_054"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E00D",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+1,x -> jsr _R0F_055"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E013",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+$100,x -> jsr _R0F_056"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E018",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+$101,x -> jsr _R0F_057"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E023",
+  "len": 4,
+  "what": "lda (text_ptr),y + next -> jsr _S0F_E023"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E08B",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E090",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E093",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0A8",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0AD",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0B2",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0B9",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0BE",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0C6",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0DA",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0DF",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0E4",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0EB",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0F0",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0F8",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E0FF",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E104",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E109",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E110",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E115",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E11D",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E134",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E139",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E13C",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E161",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E166",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E169",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E172",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E177",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E17C",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E183",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E19C",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E1A1",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E1A4",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E1DD",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E1E6",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E217",
+  "len": 3,
+  "what": "sta $400C -> jsr STA_400C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E21C",
+  "len": 3,
+  "what": "sta $400E -> jsr STA_400E"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E221",
+  "len": 3,
+  "what": "sta $400F -> jsr STA_400F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E327",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E327"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E330",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E330"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E336",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E336"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E33F",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E33F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E345",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E345"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E34E",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E34E"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E354",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E354"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E35D",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_E35D"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E645",
+  "len": 3,
+  "what": "lda ($10),y + next -> jsr _S0F_E645"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E824",
+  "len": 5,
+  "what": "lda ($1C),y + next -> jsr _S0F_E824"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E84D",
+  "len": 4,
+  "what": "lda ($1C),y + next -> jsr _S0F_E84D"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E856",
+  "len": 4,
+  "what": "lda ($1C),y + next -> jsr _S0F_E856"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E89E",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E8A1",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E8CD",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E8D0",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E95A",
+  "len": 3,
+  "what": "ldy $2002 -> jsr LDY_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E95D",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E962",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E967",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_E967"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E99E",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E9A3",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E9A8",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E9D8",
+  "len": 3,
+  "what": "lda ($14),y + next -> jsr _S0F_E9D8"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E9DB",
+  "len": 3,
+  "what": "lda lut_MapObjGfx,x -> jsr _R0F_082"
+ },
+ {
+  "bank": "0F",
+  "addr": "$E9F0",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_E9F0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EA2F",
+  "len": 3,
+  "what": "lda lut_BtlBackdrops,x -> jsr _R0F_084"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EA3C",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_EA3C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EA62",
+  "len": 4,
+  "what": "lda ($14),y + next -> jsr _S0F_EA62"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EABE",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EAC3",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EAC8",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EAE6",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EAEB",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EAF0",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EB5B",
+  "len": 3,
+  "what": "lda lut_BackdropPal,x -> jsr _R0F_087"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EB61",
+  "len": 3,
+  "what": "lda lut_BackdropPal+1,x -> jsr _R0F_088"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EB67",
+  "len": 3,
+  "what": "lda lut_BackdropPal+2,x -> jsr _R0F_089"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EB6D",
+  "len": 3,
+  "what": "lda lut_BackdropPal+3,x -> jsr _R0F_090"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EB83",
+  "len": 3,
+  "what": "lda lut_BtlBackdrops,x -> jsr _R0F_084"
+ },
+ {
+  "bank": "0F",
+  "addr": "$ECC8",
+  "len": 4,
+  "what": "lda ($12),y + next -> jsr _S0F_ECC8"
+ },
+ {
+  "bank": "0F",
+  "addr": "$ECCD",
+  "len": 4,
+  "what": "lda ($12),y + next -> jsr _S0F_ECCD"
+ },
+ {
+  "bank": "0F",
+  "addr": "$ED37",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl,x -> jsr _R0F_054"
+ },
+ {
+  "bank": "0F",
+  "addr": "$ED3C",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+1,x -> jsr _R0F_055"
+ },
+ {
+  "bank": "0F",
+  "addr": "$ED43",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_ED43"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EDEE",
+  "len": 5,
+  "what": "sbc ($10),y + next -> jsr _S0F_EDEE"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EDF8",
+  "len": 5,
+  "what": "sbc ($10),y + next -> jsr _S0F_EDF8"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EE13",
+  "len": 5,
+  "what": "adc ($10),y + next -> jsr _S0F_EE13"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EE77",
+  "len": 5,
+  "what": "adc ($10),y + next -> jsr _S0F_EE77"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EE81",
+  "len": 5,
+  "what": "adc ($10),y + next -> jsr _S0F_EE81"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EE9C",
+  "len": 5,
+  "what": "sbc ($10),y + next -> jsr _S0F_EE9C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EEA6",
+  "len": 5,
+  "what": "adc ($10),y + next -> jsr _S0F_EEA6"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EEAF",
+  "len": 5,
+  "what": "ora ($10),y + next -> jsr _S0F_EEAF"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EF75",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl,x -> jsr _R0F_054"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EF7A",
+  "len": 3,
+  "what": "lda lut_ItemNamePtrTbl+1,x -> jsr _R0F_055"
+ },
+ {
+  "bank": "0F",
+  "addr": "$EF81",
+  "len": 5,
+  "what": "lda ($10),y + next -> jsr _S0F_EF81"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F235",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F23A",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F24D",
+  "len": 5,
+  "what": "lda (btltmp+4),y + next -> jsr _S0F_F24D"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F25E",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F261",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F264",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F26E",
+  "len": 3,
+  "what": "lda $2007 -> jsr LDA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F275",
+  "len": 3,
+  "what": "lda $2007 -> jsr LDA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F28A",
+  "len": 3,
+  "what": "jmp (btltmp+6) -> jmp _J0F_109"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F292",
+  "len": 3,
+  "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F29A",
+  "len": 3,
+  "what": "lda btlformation -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F2BC",
+  "len": 5,
+  "what": "lda (btltmp+10),y + next -> jsr _S0F_F2BC"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F2C7",
+  "len": 3,
+  "what": "sta menustall -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F2CD",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F2DB",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F2E6",
+  "len": 3,
+  "what": "sta box_x -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F2F2",
+  "len": 3,
+  "what": "sta box_x -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F320",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F374",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F393",
+  "len": 3,
+  "what": "lda $2007 -> jsr LDA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F396",
+  "len": 3,
+  "what": "lda $2007 -> jsr LDA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3A8",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3BF",
+  "len": 3,
+  "what": "stx $2006 -> jsr STX_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3C2",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3C6",
+  "len": 3,
+  "what": "sta box_x -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3C9",
+  "len": 3,
+  "what": "stx box_y -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3D1",
+  "len": 3,
+  "what": "stx box_wd -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3D5",
+  "len": 3,
+  "what": "stx box_ht -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3E2",
+  "len": 3,
+  "what": "sta box_y -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3E5",
+  "len": 3,
+  "what": "stx box_wd -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3E8",
+  "len": 3,
+  "what": "sty box_ht -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3F3",
+  "len": 3,
+  "what": "sta soft2000 -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3F6",
+  "len": 3,
+  "what": "sta unk_FE -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3F9",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F3FC",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F44D",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F455",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F478",
+  "len": 3,
+  "what": "lda lut_BattlePalettes,x -> jsr _R0F_111"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F488",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F48D",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F490",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F493",
+  "len": 3,
+  "what": "lda music_track -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F49B",
+  "len": 3,
+  "what": "sta music_track -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F4A4",
+  "len": 3,
+  "what": "sta soft2000 -> dp"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F4EA",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F4EF",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F4F4",
+  "len": 5,
+  "what": "lda ($88),y + next -> jsr _S0F_F4F4"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F5FD",
+  "len": 5,
+  "what": "lda (btldraw_blockptrstart),y + next -> jsr _S0F_F5FD"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F613",
+  "len": 4,
+  "what": "lda (btldraw_blockptrstart),y + next -> jsr _S0F_F613"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F7BB",
+  "len": 3,
+  "what": "lda ($88),y + next -> jsr _S0F_F7BB"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F813",
+  "len": 3,
+  "what": "lda ($88),y + next -> jsr _S0F_F813"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F84F",
+  "len": 4,
+  "what": "lda ($88),y + next -> jsr _S0F_F84F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F867",
+  "len": 4,
+  "what": "lda ($88),y + next -> jsr _S0F_F867"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F87F",
+  "len": 4,
+  "what": "lda ($88),y + next -> jsr _S0F_F87F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FA67",
+  "len": 5,
+  "what": "lda (btldraw_src),y + next -> jsr _S0F_FA67"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FA83",
+  "len": 4,
+  "what": "lda ($90,x) + next -> jsr _S0F_FA83"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FB32",
+  "len": 4,
+  "what": "lda (btldraw_src),y + next -> jsr _S0F_FB32"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FB39",
+  "len": 4,
+  "what": "lda (btldraw_src),y + next -> jsr _S0F_FB39"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FB3D",
+  "len": 4,
+  "what": "lda (btldraw_subsrc),y + next -> jsr _S0F_FB3D"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FB42",
+  "len": 4,
+  "what": "lda (btldraw_subsrc),y + next -> jsr _S0F_FB42"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC05",
+  "len": 3,
+  "what": "lda ($90),y + next -> jsr _S0F_FC05"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC1C",
+  "len": 4,
+  "what": "lda ($96),y + next -> jsr _S0F_FC1C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC21",
+  "len": 4,
+  "what": "lda ($96),y + next -> jsr _S0F_FC21"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC3C",
+  "len": 3,
+  "what": "lda (btldraw_src),y + next -> jsr _S0F_FC3C"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC62",
+  "len": 5,
+  "what": "lda (btldraw_subsrc),y + next -> jsr _S0F_FC62"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC83",
+  "len": 3,
+  "what": "lda data_EnemyNames,x -> jsr _R0F_131"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC88",
+  "len": 3,
+  "what": "lda data_EnemyNames+1,x -> jsr _R0F_132"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FC96",
+  "len": 4,
+  "what": "lda (btldraw_subsrc),y + next -> jsr _S0F_FC96"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE06",
+  "len": 3,
+  "what": "sta $9FFF -> jsr STA_MMC1_REG0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE0A",
+  "len": 3,
+  "what": "sta $9FFF -> jsr STA_MMC1_REG0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE0E",
+  "len": 3,
+  "what": "sta $9FFF -> jsr STA_MMC1_REG0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE12",
+  "len": 3,
+  "what": "sta $9FFF -> jsr STA_MMC1_REG0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE16",
+  "len": 3,
+  "what": "sta $9FFF -> jsr STA_MMC1_REG0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE1A",
+  "len": 3,
+  "what": "sta $FFF9 -> jsr STA_MMC1_REG3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE1E",
+  "len": 3,
+  "what": "sta $FFF9 -> jsr STA_MMC1_REG3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE22",
+  "len": 3,
+  "what": "sta $FFF9 -> jsr STA_MMC1_REG3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE26",
+  "len": 3,
+  "what": "sta $FFF9 -> jsr STA_MMC1_REG3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE2A",
+  "len": 3,
+  "what": "sta $FFF9 -> jsr STA_MMC1_REG3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE2E",
+  "len": 1,
+  "what": "reset: sei (the NES task runs with interrupts enabled)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE31",
+  "len": 3,
+  "what": "sta $2000 -> jsr STA_2000"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE3A",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE3E",
+  "len": 10,
+  "what": "reset: the two VBlank waits (no PPUSTATUS VBlank flag to wait on)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE4A",
+  "len": 3,
+  "what": "sta $9FFF -> jsr STA_MMC1_REG0"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE4D",
+  "len": 3,
+  "what": "sta $BFFF -> jsr STA_MMC1_REG1"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE50",
+  "len": 3,
+  "what": "sta $DFFF -> jsr STA_MMC1_REG2"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE53",
+  "len": 3,
+  "what": "sta $FFF9 -> jsr STA_MMC1_REG3"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE5B",
+  "len": 3,
+  "what": "sta $BFFF -> jsr STA_MMC1_REG1"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE5E",
+  "len": 3,
+  "what": "sta $BFFF -> jsr STA_MMC1_REG1"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE61",
+  "len": 3,
+  "what": "sta $BFFF -> jsr STA_MMC1_REG1"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE64",
+  "len": 3,
+  "what": "sta $BFFF -> jsr STA_MMC1_REG1"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE67",
+  "len": 3,
+  "what": "sta $BFFF -> jsr STA_MMC1_REG1"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE6A",
+  "len": 3,
+  "what": "sta $DFFF -> jsr STA_MMC1_REG2"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE6D",
+  "len": 3,
+  "what": "sta $DFFF -> jsr STA_MMC1_REG2"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE70",
+  "len": 3,
+  "what": "sta $DFFF -> jsr STA_MMC1_REG2"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE73",
+  "len": 3,
+  "what": "sta $DFFF -> jsr STA_MMC1_REG2"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE76",
+  "len": 3,
+  "what": "sta $DFFF -> jsr STA_MMC1_REG2"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE7E",
+  "len": 3,
+  "what": "sta $4016 -> jsr STA_4016"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE81",
+  "len": 3,
+  "what": "sta $4015 -> jsr STA_4015"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE84",
+  "len": 3,
+  "what": "sta $4010 -> jsr STA_4010"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE89",
+  "len": 3,
+  "what": "sta $4017 -> jsr STA_4017"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE8D",
+  "len": 1,
+  "what": "reset: txs (the runtime owns the stack)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE8E",
+  "len": 3,
+  "what": "reset: stx $0100 (the NES stack page is the runtime's)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FE9C",
+  "len": 12,
+  "what": "NMI: the work moves to WaitForVBlank_GS (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEA8",
+  "len": 19,
+  "what": "WaitForVBlank: yield until the next frame (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEC0",
+  "len": 3,
+  "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEC3",
+  "len": 3,
+  "what": "lda $2002 -> jsr LDA_2002"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEC8",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FECD",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FED4",
+  "len": 3,
+  "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEDC",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEE1",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEE4",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FEE7",
+  "len": 3,
+  "what": "sta $2006 -> jsr STA_2006"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FF78",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0F",
+  "addr": "$FF7B",
+  "len": 3,
+  "what": "sta $2005 -> jsr STA_2005"
+ }
+]

@@ -77,6 +77,19 @@ PPU_SetupLines ENT
             plb
             rtl
 
+; Turn the background on or off for what PPU_DrawScreenRange / PPU_DrawScreen draw next: with it off, the
+; lines are drawn blank (the backdrop, color 0), e.g. for a game that turns the background off for part of
+; the screen.  A render starts with the latched PPUMASK's background bit.  D = the runtime's direct page.
+;
+; A = 0: off, non-zero: on
+PPU_SetBackground ENT
+            phb
+            phk
+            plb
+            jsr   EnableBackground
+            plb
+            rtl
+
 ; Draw the whole screen, in the bands PPU_SetupLines set up: the background and the sprites
 PPU_DrawScreen ENT
             phb

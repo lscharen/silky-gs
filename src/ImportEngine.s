@@ -8,6 +8,7 @@ NES_SetScroll           EXT
 PPU_DrawScreenRange     EXT
 PPU_SetupLines          EXT
 PPU_DrawScreen          EXT
+PPU_SetBackground       EXT
 PPU_ReloadCHR           EXT
 PPU_AddSprite           EXT
 _ppuctrl               EXT
