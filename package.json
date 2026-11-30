@@ -21,7 +21,7 @@
     "cr": "%npm_package_config_crossrunner%",
     "test": "vitest run --config vitest.config.mjs",
     "run": "npm run build-image && copy /Y scripts\\run.gs2 emu\\run.gs2 >NUL && copy /Y dist\\GSOS.2mg emu\\GSOS-run.2mg >NUL && %npm_package_config_gssquared% emu\\run.gs2 -ds7d1=emu\\GSOS-run.2mg -ds7d2=emu\\Target.2mg",
-    "build:all": "npm run build:smb && npm run build:bf && npm run build:wump && npm run build:lo && npm run build:ic && npm run build:eb && npm run build:dk && npm run build:mb && npm run build:zelda && npm run build:contra && npm run build:duckhunt",
+    "build:all": "npm run build:smb && npm run build:bf && npm run build:wump && npm run build:lo && npm run build:ic && npm run build:eb && npm run build:dk && npm run build:mb && npm run build:zelda && npm run build:contra && npm run build:duckhunt && npm run build:tetris",
     "build:smb": "node ./src/games/smb/build.js",
     "build:bf": "node ./src/games/bf/build.js",
     "build:contra": "node ./src/games/contra/build.js",
