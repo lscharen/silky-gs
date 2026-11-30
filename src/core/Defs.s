@@ -239,7 +239,7 @@ APU_STATS          equ 0
 ; In vertical mirroring mode, two adjacent lines combines to make each logical line cover 512 bytes.  In horizontal
 ; mirroring mode, the line are independent and span 256 bytes.
 
-; See TemplateLite.Macs.s for the row layout.  All offsets are relative to a row's even page (P0). The odd
+; See core/blitter/BuildLite.s for the row layout.  All offsets are relative to a row's even page (P0). The odd
 ; page (P1) is at +$100 and uses the same offsets for its PEA run and exit jumps.
 _INT_OFFSET    equ  $00                   ; code to enable interrupts before the line
 _ENTRY_OFFSET  equ  $11                   ; normal entry point for each line
@@ -258,6 +258,11 @@ _O_JMP_OFFSET  equ  $FA                   ; odd exit JMP to the next line (opera
 
 _LINE_SPAN  equ  512                     ; always 512 bytes between adjacent rows
 _LINES_PER_BANK equ 120
+
+; The start of each blitter bank, below the rows (core/blitter/BuildLite.s writes the code)
+_BANK_RETURN    equ $0000                 ; jml blt_return_lite: the exit patched into the last drawn line
+_BANK_ENTRY     equ $0004                 ; The entry from the other bank's last row (ends before JOY_DATA)
+_FIRST_ROW      equ $0100                 ; P0 of the bank's first row (lite_base_1 / lite_base_2)
 
 ; The joystick (core/blitter/JoyProbes.s).  Times are in VBL_VERT_REG steps: 2 scanlines, 127 us.
 JOY_FRAME_STEPS  equ 131                  ; Steps per frame (VBL_VERT_REG runs $7D - $FF)

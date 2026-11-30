@@ -28,6 +28,7 @@ _ShadowOnL              EXT
 JoyInstallProbesL       EXT
 JoyScanService          EXT
 JoyScanDisarmL          EXT
+blt_return_lite         EXT                ; The blitter's exit (core/blitter/BlitterLite.s), for BuildLite.s
 JoyConfigureL           EXT
 JoyGetPadL              EXT
 JoyClassifyL            EXT

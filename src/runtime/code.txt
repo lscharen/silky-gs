@@ -24,3 +24,5 @@
 ../core/Graphics.s
 ../core/Math.s
 ../core/Memory.s
+# Writes the blitter banks' code at start-up
+../core/blitter/BuildLite.s

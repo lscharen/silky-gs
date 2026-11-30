@@ -23,4 +23,4 @@ assembleGame(path.join(__dirname, 'src'), 'Master.s');
 
 const app = path.join(__dirname, 'src', 'ContraGS');
 console.log('Compacting ContraGS');
-compactFile(app, app, ['PPURAM', 'CHRDATA']);
+compactFile(app, app, ['PPU1', 'PPU2', 'PPURAM', 'CHRDATA']);

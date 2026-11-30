@@ -220,7 +220,7 @@ function compactGame(gameDir, linkFile, bankSegments) {
 
 /**
  * Build an NROM game: precompute tiledata.bin, assemble it, then compact the load file with the
- * PPU memory (PPURAM) and tiledata (CHRDATA) segments as whole banks.
+ * blitter banks (PPU1, PPU2), PPU memory (PPURAM) and tiledata (CHRDATA) segments as whole banks.
  *
  *   gameDir    - the game's directory (holds PPU.s, Main.s, TileData.s)
  *   linkFile   - Merlin32 link file, relative to gameDir (e.g. 'Master.s')
@@ -228,7 +228,7 @@ function compactGame(gameDir, linkFile, bankSegments) {
 function buildNromGame(gameDir, linkFile) {
   generateTileData(gameDir);
   assembleGame(gameDir, linkFile);
-  compactGame(gameDir, linkFile, ['PPURAM', 'CHRDATA']);
+  compactGame(gameDir, linkFile, ['PPU1', 'PPU2', 'PPURAM', 'CHRDATA']);
 }
 
 module.exports = { buildNromGame, assembleGame, compactGame, generateTileData, loadChrFromPPU, parseDataSource };

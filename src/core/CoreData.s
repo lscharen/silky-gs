@@ -11,7 +11,7 @@ BTableLow   ds    2*240
 ; Tables of BRA instructions that are patched in to exit the code field, indexed by 2 x the column
 ; within the page (0 - 63) of the left-most word on the screen.  The BRA replaces that word's PEA
 ; opcode and branches to whichever exit_even / exit_odd JMP is in range.  Both pages of a row use
-; the same offsets, so the same table works in either page.  See TemplateLite.Macs.s.
+; the same offsets, so the same table works in either page.  See core/blitter/BuildLite.s.
 CodeFieldEvenBRA
             dfb   $80,$09     ; col 0: $E4 -> $EF
             dfb   $80,$0C     ; col 1: $E1 -> $EF
