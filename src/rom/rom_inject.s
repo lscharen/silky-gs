@@ -192,9 +192,10 @@ STA_MMC1_REG3
 ; space (which makes sense, since that's where game state is maintained), or into the common
 ; routines in the shared Bank 7 ROM space.
 ;
-; Since bank 0 can be put into the working bank, only Banks 1 through 7 need to be updated.
+; Up to 16 banks (bits 0-3 of the PRG register).  Since bank 0 can be put into the working bank, only
+; the other banks need to be updated.
 ; For Zelda, this is just under 350 instructions, which is a manageable number.
-            and   #$07
+            and   #$0F
             clc
             adc   #^ROMBase
             sta   mapper_bank       ; This is the IIgs memory bank, not the NES data bank
@@ -215,7 +216,7 @@ SET_MMC1_REG3
             php
             pha
 
-            and   #$07
+            and   #$0F
             clc
             adc   #^ROMBase
             sta   mapper_bank
@@ -230,7 +231,7 @@ SET_MMC1_REG3
 ; Optimized MMC1 bank switch if the accumulator has the bank. Does not
 ; preserve P or A registers
 SET_MMC1_REG3_FAST
-            and   #$07
+            and   #$0F
             clc
             adc   #^ROMBase
             sta   mapper_bank
