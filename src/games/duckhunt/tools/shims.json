@@ -1,0 +1,460 @@
+[
+ {
+  "addr": "$C001",
+  "len": 1,
+  "what": "reset: sei (the NES task runs with interrupts enabled)"
+ },
+ {
+  "addr": "$C002",
+  "len": 5,
+  "what": "reset: VBlank wait (no PPUSTATUS VBlank flag to wait on)"
+ },
+ {
+  "addr": "$C009",
+  "len": 3,
+  "what": "stx PPU_CTRL -> jsr STX_2000"
+ },
+ {
+  "addr": "$C00C",
+  "len": 3,
+  "what": "stx PPU_MASK -> jsr STX_2001"
+ },
+ {
+  "addr": "$C010",
+  "len": 1,
+  "what": "reset: txs (the runtime owns the stack)"
+ },
+ {
+  "addr": "$C01E",
+  "len": 9,
+  "what": "reset: clear the NES RAM"
+ },
+ {
+  "addr": "$C037",
+  "len": 3,
+  "what": "sta PPU_SCROLL -> jsr STA_2005"
+ },
+ {
+  "addr": "$C03A",
+  "len": 3,
+  "what": "sta PPU_SCROLL -> jsr STA_2005"
+ },
+ {
+  "addr": "$C043",
+  "len": 3,
+  "what": "sta APU_SND_CHN -> jsr STA_4015"
+ },
+ {
+  "addr": "$C04B",
+  "len": 3,
+  "what": "sta PPU_CTRL -> jsr STA_2000"
+ },
+ {
+  "addr": "$C080",
+  "len": 6,
+  "what": "main loop: run the RNG and yield until the NMI"
+ },
+ {
+  "addr": "$C08E",
+  "len": 3,
+  "what": "sta OAM_ADDR -> jsr STA_2003"
+ },
+ {
+  "addr": "$C093",
+  "len": 3,
+  "what": "sta OAM_DMA -> jsr STA_4014"
+ },
+ {
+  "addr": "$C0B2",
+  "len": 1,
+  "what": "NMI: rti -> rtl"
+ },
+ {
+  "addr": "$C0ED",
+  "len": 3,
+  "what": "sta PPU_MASK -> jsr STA_2001"
+ },
+ {
+  "addr": "$C103",
+  "len": 3,
+  "what": "sta PPU_MASK -> jsr STA_2001"
+ },
+ {
+  "addr": "$C286",
+  "len": 3,
+  "what": "stx JOYPAD1 -> jsr STX_4016"
+ },
+ {
+  "addr": "$C28A",
+  "len": 3,
+  "what": "stx JOYPAD1 -> jsr STX_4016"
+ },
+ {
+  "addr": "$C291",
+  "len": 17,
+  "what": "controller read: the runtime's controller bytes"
+ },
+ {
+  "addr": "$C2CF",
+  "len": 3,
+  "what": "sta PPU_CTRL -> jsr STA_2000"
+ },
+ {
+  "addr": "$C2D4",
+  "len": 3,
+  "what": "ldx PPU_STATUS -> jsr LDX_2002"
+ },
+ {
+  "addr": "$C2DB",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C2E1",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C2ED",
+  "len": 3,
+  "what": "sta PPU_DATA -> jsr STA_2007"
+ },
+ {
+  "addr": "$C303",
+  "len": 3,
+  "what": "lda PPU_STATUS -> jsr LDA_2002"
+ },
+ {
+  "addr": "$C30A",
+  "len": 3,
+  "what": "sta PPU_CTRL -> jsr STA_2000"
+ },
+ {
+  "addr": "$C31A",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C31F",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C328",
+  "len": 3,
+  "what": "sta PPU_DATA -> jsr STA_2007"
+ },
+ {
+  "addr": "$C335",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C33A",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C341",
+  "len": 3,
+  "what": "sta PPU_DATA -> jsr STA_2007"
+ },
+ {
+  "addr": "$C379",
+  "len": 3,
+  "what": "jmp (_var_0014_indexed) -> jmp JMP__var_0014_indexed_IND",
+  "jmp": true
+ },
+ {
+  "addr": "$C37C",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C382",
+  "len": 3,
+  "what": "sta PPU_ADDR -> jsr STA_2006"
+ },
+ {
+  "addr": "$C392",
+  "len": 3,
+  "what": "sta PPU_CTRL -> jsr STA_2000"
+ },
+ {
+  "addr": "$C3A6",
+  "len": 3,
+  "what": "sta PPU_DATA -> jsr STA_2007"
+ },
+ {
+  "addr": "$C3B8",
+  "len": 3,
+  "what": "ldx PPU_STATUS -> jsr LDX_2002"
+ },
+ {
+  "addr": "$C3C4",
+  "len": 3,
+  "what": "sta PPU_SCROLL -> jsr STA_2005"
+ },
+ {
+  "addr": "$C3C9",
+  "len": 3,
+  "what": "sta PPU_SCROLL -> jsr STA_2005"
+ },
+ {
+  "addr": "$C526",
+  "len": 3,
+  "what": "lda _var_00c3_indexed,y -> jsr LDA__var_00c3_indexed_Y"
+ },
+ {
+  "addr": "$C530",
+  "len": 3,
+  "what": "lda ScoreC,y -> jsr LDA_ScoreC_Y"
+ },
+ {
+  "addr": "$C53A",
+  "len": 3,
+  "what": "lda ScoreB,y -> jsr LDA_ScoreB_Y"
+ },
+ {
+  "addr": "$C544",
+  "len": 3,
+  "what": "lda ScoreA,y -> jsr LDA_ScoreA_Y"
+ },
+ {
+  "addr": "$C550",
+  "len": 3,
+  "what": "lda _var_00c3_indexed,y -> jsr LDA__var_00c3_indexed_Y"
+ },
+ {
+  "addr": "$C580",
+  "len": 3,
+  "what": "lda _var_00c3_indexed,y -> jsr LDA__var_00c3_indexed_Y"
+ },
+ {
+  "addr": "$C5DC",
+  "len": 4,
+  "what": "wait for the NMI: yield"
+ },
+ {
+  "addr": "$C5EA",
+  "len": 3,
+  "what": "sta PPU_MASK -> jsr STA_2001"
+ },
+ {
+  "addr": "$D131",
+  "len": 3,
+  "what": "Zapper trigger read"
+ },
+ {
+  "addr": "$D1D1",
+  "len": 7,
+  "what": "Zapper light sense loop 1: the pixel under the mouse pointer"
+ },
+ {
+  "addr": "$D20B",
+  "len": 3,
+  "what": "sta PPU_MASK -> jsr STA_2001"
+ },
+ {
+  "addr": "$D226",
+  "len": 7,
+  "what": "Zapper light sense loop 2: the pixel under the mouse pointer"
+ },
+ {
+  "addr": "$D765",
+  "len": 3,
+  "what": "sta _var_0050_indexed,y -> jsr STA__var_0050_indexed_Y"
+ },
+ {
+  "addr": "$F378",
+  "len": 10,
+  "what": "the APU writes through the ($F4) pointer"
+ },
+ {
+  "addr": "$F3CC",
+  "len": 3,
+  "what": "sta APU_DMC_RAW -> jsr STA_4011"
+ },
+ {
+  "addr": "$F3D2",
+  "len": 3,
+  "what": "sta APU_PL1_SWEEP -> jsr STA_4001"
+ },
+ {
+  "addr": "$F3D5",
+  "len": 3,
+  "what": "sta APU_PL2_SWEEP -> jsr STA_4005"
+ },
+ {
+  "addr": "$F44A",
+  "len": 3,
+  "what": "sty APU_PL1_VOL -> jsr STY_4000"
+ },
+ {
+  "addr": "$F477",
+  "len": 3,
+  "what": "sty APU_PL2_VOL -> jsr STY_4004"
+ },
+ {
+  "addr": "$F4B4",
+  "len": 3,
+  "what": "sta APU_TRI_LINEAR -> jsr STA_4008"
+ },
+ {
+  "addr": "$F4CA",
+  "len": 3,
+  "what": "sty APU_TRI_LINEAR -> jsr STY_4008"
+ },
+ {
+  "addr": "$F50C",
+  "len": 3,
+  "what": "sta APU_NOISE_VOL -> jsr STA_400C"
+ },
+ {
+  "addr": "$F512",
+  "len": 3,
+  "what": "sta APU_NOISE_LO -> jsr STA_400E"
+ },
+ {
+  "addr": "$F518",
+  "len": 3,
+  "what": "sta APU_NOISE_HI -> jsr STA_400F"
+ },
+ {
+  "addr": "$F527",
+  "len": 3,
+  "what": "jmp (_var_0610) -> jmp JMP__var_0610_IND",
+  "jmp": true
+ },
+ {
+  "addr": "$F541",
+  "len": 3,
+  "what": "jmp (_var_0612) -> jmp JMP__var_0612_IND",
+  "jmp": true
+ },
+ {
+  "addr": "$F558",
+  "len": 3,
+  "what": "sta APU_PL1_LO,x -> jsr STA_4002_X"
+ },
+ {
+  "addr": "$F560",
+  "len": 3,
+  "what": "sta APU_PL1_HI,x -> jsr STA_4003_X"
+ },
+ {
+  "addr": "$F56E",
+  "len": 3,
+  "what": "sta APU_FRAME -> jsr STA_4017"
+ },
+ {
+  "addr": "$F5A8",
+  "len": 3,
+  "what": "sta APU_DMC_LEN -> jsr STA_4013"
+ },
+ {
+  "addr": "$F5AB",
+  "len": 3,
+  "what": "stx APU_DMC_START -> jsr STX_4012"
+ },
+ {
+  "addr": "$F5AE",
+  "len": 3,
+  "what": "sty APU_DMC_FREQ -> jsr STY_4010"
+ },
+ {
+  "addr": "$F5B3",
+  "len": 3,
+  "what": "sta APU_SND_CHN -> jsr STA_4015"
+ },
+ {
+  "addr": "$F5F7",
+  "len": 3,
+  "what": "sta APU_TRI_LO -> jsr STA_400A"
+ },
+ {
+  "addr": "$F607",
+  "len": 3,
+  "what": "sta APU_TRI_LO -> jsr STA_400A"
+ },
+ {
+  "addr": "$F60E",
+  "len": 3,
+  "what": "sta APU_TRI_HI -> jsr STA_400B"
+ },
+ {
+  "addr": "$F61B",
+  "len": 3,
+  "what": "sta APU_TRI_LINEAR -> jsr STA_4008"
+ },
+ {
+  "addr": "$F66B",
+  "len": 3,
+  "what": "sta APU_PL2_VOL -> jsr STA_4004"
+ },
+ {
+  "addr": "$F67E",
+  "len": 3,
+  "what": "sta APU_PL1_VOL -> jsr STA_4000"
+ },
+ {
+  "addr": "$F68C",
+  "len": 3,
+  "what": "sta APU_TRI_LINEAR -> jsr STA_4008"
+ },
+ {
+  "addr": "$F68F",
+  "len": 3,
+  "what": "sta APU_DMC_RAW -> jsr STA_4011"
+ },
+ {
+  "addr": "$F698",
+  "len": 3,
+  "what": "sta APU_PL1_VOL -> jsr STA_4000"
+ },
+ {
+  "addr": "$F69B",
+  "len": 3,
+  "what": "sta APU_PL2_VOL -> jsr STA_4004"
+ },
+ {
+  "addr": "$F69E",
+  "len": 3,
+  "what": "sta APU_NOISE_VOL -> jsr STA_400C"
+ },
+ {
+  "addr": "$F6B9",
+  "len": 3,
+  "what": "sta APU_NOISE_LO -> jsr STA_400E"
+ },
+ {
+  "addr": "$F6F5",
+  "len": 3,
+  "what": "sta APU_DMC_RAW -> jsr STA_4011"
+ },
+ {
+  "addr": "$F714",
+  "len": 3,
+  "what": "sta APU_NOISE_LO -> jsr STA_400E"
+ },
+ {
+  "addr": "$F71A",
+  "len": 3,
+  "what": "sta APU_NOISE_VOL -> jsr STA_400C"
+ },
+ {
+  "addr": "$F727",
+  "len": 3,
+  "what": "sta APU_NOISE_VOL -> jsr STA_400C"
+ },
+ {
+  "addr": "$F7AA",
+  "len": 3,
+  "what": "sta APU_PL1_VOL -> jsr STA_4000"
+ },
+ {
+  "addr": "$F81D",
+  "len": 3,
+  "what": "sta APU_NOISE_VOL -> jsr STA_400C"
+ }
+]
