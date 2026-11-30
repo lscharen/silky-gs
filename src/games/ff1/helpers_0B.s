@@ -4,39 +4,7 @@
 
             mx    %11
 
-_I0B_000
-            lda   lvlup_chstats+1
-            bmi   _I0B_000H
-            bit   #$FE
-            beq   _I0B_000Z
-_I0B_000O
-            lda   (lvlup_chstats),y
-            rts
-_I0B_000H   bit   #$40
-            bne   _I0B_000O
-            phk
-            plb
-            lda   (lvlup_chstats),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_000Z   stx   $0801
-            php
-            tya
-            clc
-            adc   lvlup_chstats
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_000    MMC1_LDA_IND_Y lvlup_chstats
 
 _S0B_9968
             jsr   _I0B_000                          ; 9968 LDA (lvlup_chstats), Y
@@ -104,91 +72,16 @@ _S0B_998A
             clc                                     ; 998C CLC
             rts
 
-_I0B_006
-            lda   $81
-            bmi   _I0B_006H
-            bit   #$FE
-            beq   _I0B_006Z
-_I0B_006O
-            lda   ($80),y
-            rts
-_I0B_006H   bit   #$40
-            bne   _I0B_006O
-            phk
-            plb
-            lda   ($80),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_006Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $80
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_006    MMC1_LDA_IND_Y $80
 
 _S0B_999B
             jsr   _I0B_006                          ; 999B LDA ($80), Y
             sec                                     ; 999D SEC
             rts
 
-_R0B_007
-            phk
-            plb
-            lda   lut_RespondDelay,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_007    LDA_LONG_Y lut_RespondDelay             ; lda lut_RespondDelay,y
 
-_I0B_008
-            lda   btlptr+1
-            bmi   _I0B_008H
-            bit   #$FE
-            beq   _I0B_008Z
-_I0B_008O
-            lda   (btlptr),y
-            rts
-_I0B_008H   bit   #$40
-            bne   _I0B_008O
-            phk
-            plb
-            lda   (btlptr),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_008Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btlptr
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_008    MMC1_LDA_IND_Y btlptr
 
 _S0B_9A43
             jsr   _I0B_008                          ; 9A43 LDA (btlptr), Y           ; get this spell ID
@@ -218,70 +111,16 @@ _S0B_9A88T  sta   $0800                             ; taken: return to $9A96
             plp
             rts
 
-_R0B_010
-            phk
-            plb
-            lda   lut_AilmentObToIb,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_010    LDA_LONG_Y lut_AilmentObToIb            ; lda lut_AilmentObToIb,y
 
-_R0B_011
-            phk
-            plb
-            lda   lut_AilmentIbToOb,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_011    LDA_LONG_Y lut_AilmentIbToOb            ; lda lut_AilmentIbToOb,y
 
 _S0B_9B8A
             jsr   _I0B_000                          ; 9B8A LDA (lvlup_chstats), Y
             cmp   #50-1                             ; 9B8C CMP #50 - 1                 ; (-1 because it's 0 based)
             rts
 
-_I0B_013
-            lda   lvlup_exptoadv+1
-            bmi   _I0B_013H
-            bit   #$FE
-            beq   _I0B_013Z
-_I0B_013O
-            lda   (lvlup_exptoadv),y
-            rts
-_I0B_013H   bit   #$40
-            bne   _I0B_013O
-            phk
-            plb
-            lda   (lvlup_exptoadv),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_013Z   stx   $0801
-            php
-            tya
-            clc
-            adc   lvlup_exptoadv
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_013    MMC1_LDA_IND_Y lvlup_exptoadv
 
 _I0B_014
             sta   $0800
@@ -326,91 +165,15 @@ _S0B_9B9C
             jsr   _I0B_014                          ; 9B9E SBC (lvlup_curexp), Y
             rts
 
-_R0B_015
-            phk
-            plb
-            lda   lut_CharStatsPtrTable,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_015    LDA_LONG_Y lut_CharStatsPtrTable        ; lda lut_CharStatsPtrTable,y
 
-_R0B_016
-            phk
-            plb
-            lda   lut_CharStatsPtrTable+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_016    LDA_LONG_Y lut_CharStatsPtrTable+1      ; lda lut_CharStatsPtrTable+1,y
 
-_R0B_017
-            phk
-            plb
-            lda   lut_CharMagicPtrTable,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_017    LDA_LONG_Y lut_CharMagicPtrTable        ; lda lut_CharMagicPtrTable,y
 
-_R0B_018
-            phk
-            plb
-            lda   lut_CharMagicPtrTable+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_018    LDA_LONG_Y lut_CharMagicPtrTable+1      ; lda lut_CharMagicPtrTable+1,y
 
-_I0B_019
-            lda   $87
-            bmi   _I0B_019H
-            bit   #$FE
-            beq   _I0B_019Z
-_I0B_019O
-            lda   ($86),y
-            rts
-_I0B_019H   bit   #$40
-            bne   _I0B_019O
-            phk
-            plb
-            lda   ($86),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_019Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $86
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_019    MMC1_LDA_IND_Y $86
 
 _S0B_9BCD
             jsr   _I0B_019                          ; 9BCD LDA ($86), Y
@@ -475,31 +238,9 @@ _S0B_9C29
             asl                                     ; 9C2B ASL A
             rts
 
-_R0B_024
-            phk
-            plb
-            lda   lut_LevelUpDataPtrs,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_024    LDA_LONG_Y lut_LevelUpDataPtrs          ; lda lut_LevelUpDataPtrs,y
 
-_R0B_025
-            phk
-            plb
-            lda   lut_LevelUpDataPtrs+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_025    LDA_LONG_Y lut_LevelUpDataPtrs+1        ; lda lut_LevelUpDataPtrs+1,y
 
 _S0B_9C4A
             sty   $0802
@@ -516,109 +257,23 @@ _S0B_9C52
             clc                                     ; 9C54 CLC
             rts
 
-_R0B_028
-            phk
-            plb
-            adc   lut_LvlUpHitRateBonus,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_028    ADC_LONG_X lut_LvlUpHitRateBonus        ; adc lut_LvlUpHitRateBonus,x
 
 _S0B_9C5F
             jsr   _I0B_000                          ; 9C5F LDA (lvlup_chstats), Y
             clc                                     ; 9C61 CLC
             rts
 
-_R0B_030
-            phk
-            plb
-            adc   lut_LvlUpMagDefBonus,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_030    ADC_LONG_X lut_LvlUpMagDefBonus         ; adc lut_LvlUpMagDefBonus,x
 
-_I0B_031
-            lda   $83
-            bmi   _I0B_031H
-            bit   #$FE
-            beq   _I0B_031Z
-_I0B_031O
-            lda   ($82),y
-            rts
-_I0B_031H   bit   #$40
-            bne   _I0B_031O
-            phk
-            plb
-            lda   ($82),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_031Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $82
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_031    MMC1_LDA_IND_Y $82
 
 _S0B_9C75
             jsr   _I0B_031                          ; 9C75 LDA (@lvlupptr), Y              ; get leveldata[1] byte (MP gains)
             ldy   #ch_maxmp-ch_magicdata            ; 9C77 LDY #ch_maxmp - ch_magicdata    ; set Y to index map MP
             rts
 
-_I0B_032
-            lda   lvlup_chmagic+1
-            bmi   _I0B_032H
-            bit   #$FE
-            beq   _I0B_032Z
-_I0B_032O
-            lda   (lvlup_chmagic),y
-            rts
-_I0B_032H   bit   #$40
-            bne   _I0B_032O
-            phk
-            plb
-            lda   (lvlup_chmagic),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_032Z   stx   $0801
-            php
-            tya
-            clc
-            adc   lvlup_chmagic
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_032    MMC1_LDA_IND_Y lvlup_chmagic
 
 _S0B_9C7D
             jsr   _I0B_032                          ; 9C7D LDA (lvlup_chmagic), Y        ; increase max MP for this level by 1
@@ -785,65 +440,11 @@ _S0B_9EC1
             jsr   _I0B_047                          ; 9EC3 CMP ($82), Y            ; simply do the CMP
             rts
 
-_R0B_050
-            phk
-            plb
-            ldx   lut_EOBText,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_050    LDX_LONG_Y lut_EOBText                  ; ldx lut_EOBText,y
 
-_R0B_051
-            phk
-            plb
-            lda   lut_EOBText+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_051    LDA_LONG_Y lut_EOBText+1                ; lda lut_EOBText+1,y
 
-_I0B_052
-            lda   $8B
-            bmi   _I0B_052H
-            bit   #$FE
-            beq   _I0B_052Z
-_I0B_052O
-            lda   ($8A),y
-            rts
-_I0B_052H   bit   #$40
-            bne   _I0B_052O
-            phk
-            plb
-            lda   ($8A),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_052Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $8A
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_052    MMC1_LDA_IND_Y $8A
 
 _S0B_9FD4
             ldy   #<oam_x                           ; 9FD4 LDY #<oam_x              ; swap X coordinates for the tiles
@@ -860,65 +461,11 @@ _S0B_A007
             ora   #$40                              ; A009 ORA #$40                ; set the 'flip-X' bit
             rts
 
-_R0B_055
-            phk
-            plb
-            lda   $A122,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_055    LDA_LONG_Y ChaosDeath+$D0               ; lda $A122,y
 
-_R0B_056
-            phk
-            plb
-            lda   lut_EnemyCountByBattleType,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_056    LDA_LONG_X lut_EnemyCountByBattleType   ; lda lut_EnemyCountByBattleType,x
 
-_I0B_057
-            lda   btltmp+10+1
-            bmi   _I0B_057H
-            bit   #$FE
-            beq   _I0B_057Z
-_I0B_057O
-            lda   (btltmp+10),y
-            rts
-_I0B_057H   bit   #$40
-            bne   _I0B_057O
-            phk
-            plb
-            lda   (btltmp+10),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_057Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btltmp+10
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_057    MMC1_LDA_IND_Y btltmp+10
 
 _S0B_A20D
             jsr   _I0B_057                          ; A20D LDA (btltmp+10), Y      ; Get the quantity for this enemy
@@ -930,222 +477,38 @@ _S0B_A212
             lsr                                     ; A214 LSR A
             rts
 
-_R0B_059
-            phk
-            plb
-            lda   lut_FiendTSAPtrs,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_059    LDA_LONG_X lut_FiendTSAPtrs             ; lda lut_FiendTSAPtrs,x
 
-_R0B_060
-            phk
-            plb
-            lda   lut_FiendTSAPtrs+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_060    LDA_LONG_X lut_FiendTSAPtrs+1           ; lda lut_FiendTSAPtrs+1,x
 
-_R0B_061
-            phk
-            plb
-            lda   $A2D5,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_061    LDA_LONG_Y ApplyPalette_FiendChaos+$11  ; lda $A2D5,y
 
-_I0B_062
-            lda   btltmp+4+1
-            bmi   _I0B_062H
-            bit   #$FE
-            beq   _I0B_062Z
-_I0B_062O
-            lda   (btltmp+4),y
-            rts
-_I0B_062H   bit   #$40
-            bne   _I0B_062O
-            phk
-            plb
-            lda   (btltmp+4),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0B_062Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btltmp+4
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0B_062    MMC1_LDA_IND_Y btltmp+4
 
 _S0B_A2CA
             jsr   _I0B_062                          ; A2CA LDA (btltmp+4), Y
             sta   btltmp_attr,x                     ; A2CC STA btltmp_attr, X    ; copy the attribute byte over
             rts
 
-_R0B_063
-            phk
-            plb
-            lda   lut_DrawFormation_NonFiend,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_063    LDA_LONG_X lut_DrawFormation_NonFiend   ; lda lut_DrawFormation_NonFiend,x
 
-_R0B_064
-            phk
-            plb
-            lda   lut_DrawFormation_NonFiend+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_064    LDA_LONG_X lut_DrawFormation_NonFiend+1 ; lda lut_DrawFormation_NonFiend+1,x
 
-_J0B_065
-            php
-            pha
-            lda   $9C
-            stal  _J0B_065P+1
-            lda   $9D
-            stal  _J0B_065P+2
-            pla
-            plp
-_J0B_065P   jmp   $0000                             ; (btltmp+$C)
+_J0B_065    JMP_ABS_IND $9C                         ; jmp (btltmp+$C)
 
-_R0B_066
-            phk
-            plb
-            lda   $A4DB,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_066    LDA_LONG_X DrawFormation_9Small+$8F     ; lda $A4DB,x
 
-_R0B_067
-            phk
-            plb
-            lda   $A4C9,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_067    LDA_LONG_X DrawFormation_9Small+$7D     ; lda $A4C9,x
 
-_R0B_069
-            phk
-            plb
-            lda   $A588,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_069    LDA_LONG_X DrawFormation_4Large+$A4     ; lda $A588,x
 
-_R0B_071
-            phk
-            plb
-            lda   $A6C9,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_071    LDA_LONG_Y DrawFormation_Mix+$0139      ; lda $A6C9,y
 
-_R0B_075
-            phk
-            plb
-            lda   $A6D1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_075    LDA_LONG_Y DrawFormation_Mix+$0141      ; lda $A6D1,y
 
-_R0B_079
-            phk
-            plb
-            lda   $A6E5,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_079    LDA_LONG_X DrawFormation_Mix+$0155      ; lda $A6E5,x
 
-_R0B_081
-            phk
-            plb
-            lda   $A6D9,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_081    LDA_LONG_X DrawFormation_Mix+$0149      ; lda $A6D9,x
 
-_R0B_082
-            phk
-            plb
-            lda   $A6DA,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R0B_082    LDA_LONG_X DrawFormation_Mix+$014A      ; lda $A6DA,x
 

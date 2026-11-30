@@ -91,39 +91,7 @@ _R0F_005
             plp
             rts
 
-_I0F_006
-            lda   $11
-            bmi   _I0F_006H
-            bit   #$FE
-            beq   _I0F_006Z
-_I0F_006O
-            lda   ($10),y
-            rts
-_I0F_006H   bit   #$40
-            bne   _I0F_006O
-            phk
-            plb
-            lda   ($10),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_006Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $10
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_006    MMC1_LDA_IND_Y $10
 
 _S0F_C326
             jsr   _I0F_006                          ; C326 LDA (tmp), Y        ; copy over a byte
@@ -358,16 +326,7 @@ _R0F_027
             plp
             rts
 
-_J0F_028
-            php
-            pha
-            lda   $10
-            stal  _J0F_028P+1
-            lda   $11
-            stal  _J0F_028P+2
-            pla
-            plp
-_J0F_028P   jmp   $0000                             ; ($0010)
+_J0F_028    JMP_ABS_IND $10                         ; jmp ($0010)
 
 _S0F_CBB2
             jsr   _I0F_006                          ; CBB2 LDA (tmp), Y          ; get the tile from the map
@@ -489,39 +448,7 @@ _R0F_038
             plp
             rts
 
-_I0F_039
-            lda   $17
-            bmi   _I0F_039H
-            bit   #$FE
-            beq   _I0F_039Z
-_I0F_039O
-            lda   ($16),y
-            rts
-_I0F_039H   bit   #$40
-            bne   _I0F_039O
-            phk
-            plb
-            lda   ($16),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_039Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $16
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_039    MMC1_LDA_IND_Y $16
 
 _S0F_D172
             jsr   _I0F_039                          ; D172 LDA (tmp+6), Y   ;  load low byte of row pointer
@@ -659,39 +586,7 @@ _R0F_052
             plp
             rts
 
-_I0F_053
-            lda   text_ptr+1
-            bmi   _I0F_053H
-            bit   #$FE
-            beq   _I0F_053Z
-_I0F_053O
-            lda   (text_ptr),y
-            rts
-_I0F_053H   bit   #$40
-            bne   _I0F_053O
-            phk
-            plb
-            lda   (text_ptr),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_053Z   stx   $0801
-            php
-            tya
-            clc
-            adc   text_ptr
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_053    MMC1_LDA_IND_Y text_ptr
 
 _S0F_DB9C
             jsr   _I0F_053                          ; DB9C LDA (text_ptr), Y            ; get the next byte in the string
@@ -759,39 +654,7 @@ _R0F_057
             plp
             rts
 
-_I0F_058
-            lda   image_ptr+1
-            bmi   _I0F_058H
-            bit   #$FE
-            beq   _I0F_058Z
-_I0F_058O
-            lda   (image_ptr),y
-            rts
-_I0F_058H   bit   #$40
-            bne   _I0F_058O
-            phk
-            plb
-            lda   (image_ptr),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_058Z   stx   $0801
-            php
-            tya
-            clc
-            adc   image_ptr
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_058    MMC1_LDA_IND_Y image_ptr
 
 _S0F_DCD4
             jsr   _I0F_058                          ; DCD4 LDA (image_ptr), Y  ; get a tile from the image
@@ -894,39 +757,7 @@ _S0F_E645
             asl                                     ; E647 ASL A                  ; double the tile number (2 bytes of properties per tile)
             rts
 
-_I0F_077
-            lda   $1D
-            bmi   _I0F_077H
-            bit   #$FE
-            beq   _I0F_077Z
-_I0F_077O
-            lda   ($1C),y
-            rts
-_I0F_077H   bit   #$40
-            bne   _I0F_077O
-            phk
-            plb
-            lda   ($1C),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_077Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $1C
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_077    MMC1_LDA_IND_Y $1C
 
 _S0F_E824
             jsr   _I0F_077                          ; E824 LDA (tmp+12), Y          ; read the object ID from source buffer
@@ -956,39 +787,7 @@ _S0F_E967
             jsr   STA_2007                          ; E969 STA $2007         ; and write it to CHR-RAM
             rts
 
-_I0F_081
-            lda   $15
-            bmi   _I0F_081H
-            bit   #$FE
-            beq   _I0F_081Z
-_I0F_081O
-            lda   ($14),y
-            rts
-_I0F_081H   bit   #$40
-            bne   _I0F_081O
-            phk
-            plb
-            lda   ($14),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_081Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $14
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_081    MMC1_LDA_IND_Y $14
 
 _S0F_E9D8
             jsr   _I0F_081                          ; E9D8 LDA (tmp+4), Y       ; get object ID
@@ -1088,39 +887,7 @@ _R0F_090
             plp
             rts
 
-_I0F_092
-            lda   $13
-            bmi   _I0F_092H
-            bit   #$FE
-            beq   _I0F_092Z
-_I0F_092O
-            lda   ($12),y
-            rts
-_I0F_092H   bit   #$40
-            bne   _I0F_092O
-            phk
-            plb
-            lda   ($12),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_092Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $12
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_092    MMC1_LDA_IND_Y $12
 
 _S0F_ECC8
             jsr   _I0F_092                          ; ECC8 LDA (tmp+2), Y ; get low byte of price
@@ -1258,89 +1025,16 @@ _S0F_EF81
             sta   str_buf+$20,y                     ; EF83 STA str_buf+$20, Y   ; and put in str_buf+$20.  Cannot use str_buf as it is,
             rts
 
-_I0F_108
-            lda   btltmp+4+1
-            bmi   _I0F_108H
-            bit   #$FE
-            beq   _I0F_108Z
-_I0F_108O
-            lda   (btltmp+4),y
-            rts
-_I0F_108H   bit   #$40
-            bne   _I0F_108O
-            phk
-            plb
-            lda   (btltmp+4),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_108Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btltmp+4
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_108    MMC1_LDA_IND_Y btltmp+4
 
 _S0F_F24D
             jsr   _I0F_108                          ; F24D LDA (btltmp+4), Y         ; copy source data to PPU
             jsr   STA_2007                          ; F24F STA $2007
             rts
 
-_J0F_109
-            php
-            pha
-            lda   $96
-            stal  _J0F_109P+1
-            lda   $97
-            stal  _J0F_109P+2
-            pla
-            plp
-_J0F_109P   jmp   $0000                             ; (btltmp+6)
+_J0F_109    JMP_ABS_IND $96                         ; jmp (btltmp+6)
 
-_I0F_110
-            lda   btltmp+10+1
-            bmi   _I0F_110H
-            bit   #$FE
-            beq   _I0F_110Z
-_I0F_110O
-            lda   (btltmp+10),y
-            rts
-_I0F_110H   bit   #$40
-            bne   _I0F_110O
-            phk
-            plb
-            lda   (btltmp+10),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_110Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btltmp+10
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_110    MMC1_LDA_IND_Y btltmp+10
 
 _S0F_F2BC
             jsr   _I0F_110                          ; F2BC LDA (btltmp+10), Y      ; copy a byte from the LUT in ROM
@@ -1360,78 +1054,14 @@ _R0F_111
             plp
             rts
 
-_I0F_112
-            lda   $89
-            bmi   _I0F_112H
-            bit   #$FE
-            beq   _I0F_112Z
-_I0F_112O
-            lda   ($88),y
-            rts
-_I0F_112H   bit   #$40
-            bne   _I0F_112O
-            phk
-            plb
-            lda   ($88),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_112Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $88
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_112    MMC1_LDA_IND_Y $88
 
 _S0F_F4F4
             jsr   _I0F_112                          ; F4F4 LDA ($88), Y      ; read $19 bytes from source pointer
             jsr   STA_2007                          ; F4F6 STA $2007         ;  and draw them
             rts
 
-_I0F_113
-            lda   btldraw_blockptrstart+1
-            bmi   _I0F_113H
-            bit   #$FE
-            beq   _I0F_113Z
-_I0F_113O
-            lda   (btldraw_blockptrstart),y
-            rts
-_I0F_113H   bit   #$40
-            bne   _I0F_113O
-            phk
-            plb
-            lda   (btldraw_blockptrstart),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_113Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btldraw_blockptrstart
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_113    MMC1_LDA_IND_Y btldraw_blockptrstart
 
 _S0F_F5FD
             jsr   _I0F_113                          ; F5FD : LDA (btldraw_blockptrstart), Y  ;  from the $8C pointer
@@ -1504,78 +1134,14 @@ _S0F_F87FT  sta   $0800                             ; taken: return to $F890
             plp
             rts
 
-_I0F_120
-            lda   btldraw_src+1
-            bmi   _I0F_120H
-            bit   #$FE
-            beq   _I0F_120Z
-_I0F_120O
-            lda   (btldraw_src),y
-            rts
-_I0F_120H   bit   #$40
-            bne   _I0F_120O
-            phk
-            plb
-            lda   (btldraw_src),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_120Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btldraw_src
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_120    MMC1_LDA_IND_Y btldraw_src
 
 _S0F_FA67
             jsr   _I0F_120                          ; FA67 : LDA (btldraw_src), Y  ;   (presumably so we can swap out banks without fear
             sta   btl_stringbuf,y                   ; FA69 STA btl_stringbuf, Y  ;    of swapping out our source data)
             rts
 
-_I0F_121
-            lda   $91
-            bmi   _I0F_121H
-            bit   #$FE
-            beq   _I0F_121Z
-_I0F_121O
-            lda   ($90),y
-            rts
-_I0F_121H   bit   #$40
-            bne   _I0F_121O
-            phk
-            plb
-            lda   ($90),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_121Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $90
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_121    MMC1_LDA_IND_Y $90
 
 _S0F_FA83
             sty   $0802
@@ -1606,39 +1172,7 @@ _S0F_FB39
             sta   btldraw_subsrc+1                  ; FB3B STA btldraw_subsrc+1
             rts
 
-_I0F_124
-            lda   btldraw_subsrc+1
-            bmi   _I0F_124H
-            bit   #$FE
-            beq   _I0F_124Z
-_I0F_124O
-            lda   (btldraw_subsrc),y
-            rts
-_I0F_124H   bit   #$40
-            bne   _I0F_124O
-            phk
-            plb
-            lda   (btldraw_subsrc),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_124Z   stx   $0801
-            php
-            tya
-            clc
-            adc   btldraw_subsrc
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_124    MMC1_LDA_IND_Y btldraw_subsrc
 
 _S0F_FB3D
             jsr   _I0F_124                          ; FB3D LDA (btldraw_subsrc), Y     ; get the number to print, stuff it in $96,97
@@ -1655,39 +1189,7 @@ _S0F_FC05
             asl                                     ; FC07 ASL A               ; multiply by 2 (2 bytes per pointer)
             rts
 
-_I0F_127
-            lda   $97
-            bmi   _I0F_127H
-            bit   #$FE
-            beq   _I0F_127Z
-_I0F_127O
-            lda   ($96),y
-            rts
-_I0F_127H   bit   #$40
-            bne   _I0F_127O
-            phk
-            plb
-            lda   ($96),y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_I0F_127Z   stx   $0801
-            php
-            tya
-            clc
-            adc   $96
-            tax
-            plp
-            lda   $00,x
-            php
-            ldx   $0801
-            plp
-            rts
+_I0F_127    MMC1_LDA_IND_Y $96
 
 _S0F_FC1C
             jsr   _I0F_127                          ; FC1C LDA ($96), Y

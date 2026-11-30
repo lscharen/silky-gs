@@ -619,3 +619,8 @@ MLUT4       db    $FF,$F0,$0F,$00
             db    $F0,$F0,$00,$00
             db    $0F,$00,$0F,$00
             db    $00,$00,$00,$00
+
+; Color emphasis (ApplyEmphasis, ppu_palette.s): a channel (0-15) as it is, then darkened by 3/4 (rounded)
+EMPH_TAB
+        db   $0,$1,$2,$3,$4,$5,$6,$7,$8,$9,$A,$B,$C,$D,$E,$F
+        db   $0,$1,$2,$2,$3,$4,$5,$5,$6,$7,$8,$8,$9,$A,$B,$B
