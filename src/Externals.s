@@ -2,6 +2,8 @@ ExtIn                EXT
 ROMBase              EXT
 
 ; Addresses in the blitter banks
+lite_bank_1          EXT
+lite_bank_2          EXT
 lite_start_page_1    EXT
 lite_start_page_2    EXT
 lite_base_1          EXT

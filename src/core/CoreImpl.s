@@ -182,8 +182,10 @@ EngineReset
                   ora       #$0001
                   sta       CMPL_BANK
 
-; One-time patching of the blitter code banks (interrupt windows and the optional even-line mode)
+; Write the blitter's code into its banks (they are empty in the load file), then the one-time
+; patching of the code (interrupt windows and the optional even-line mode)
 
+                  jsr       _BuildLiteBlitter
                   jsr       _InitLiteBlitter
 
 ; Done initializing the engine

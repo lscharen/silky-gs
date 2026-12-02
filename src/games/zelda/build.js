@@ -40,4 +40,4 @@ assembleGame(path.join(__dirname, 'src'), 'Master.s');
 
 const app = path.join(__dirname, 'src', 'ZeldaGS');
 console.log('Compacting ZeldaGS');
-compactFile(app, app, ['PPURAM', 'CHRDATA']);
+compactFile(app, app, ['PPU1', 'PPU2', 'PPURAM', 'CHRDATA']);
