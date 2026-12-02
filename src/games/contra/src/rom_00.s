@@ -6,14 +6,19 @@ ROMBase ENT
             use   equates.inc
             ds    $5000-*
             put   Config.s
+ROMShared                                   ; The code all the banks share (rom/rom_banks.s)
             put   ../../../rom/rom_inject.s
             put   helpers.s
+ROMSharedEnd
             ds    \,$00
 y_exclude ENT
             ds    256
 tile_exclude ENT
             ds    256
             put   ../../../ppu/ppu_reg_vars.s ; PPU state: not replicated, and after rom_inject so that is at the same address in every bank
+ROM_BANK_COUNT equ 8
+            put   ../../../rom/rom_banks.s    ; Copies the shared code to the other banks at start-up
+            mx    %11
             ds    $8000-*
 ; Contra US Disassembly - v1.4
 ; https://github.com/vermiceli/nes-contra-us

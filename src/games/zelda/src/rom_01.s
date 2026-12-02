@@ -31,8 +31,13 @@ SetMirrorMode  EXT
 ; Pad up to $5000
             ds    $5000-*
 
+; The support code is copied from bank 0 at start-up (rom/rom_banks.s): the dum has its labels, not its bytes
+            dum   $5000
             put   ../../../rom/rom_inject.s
             put   helpers.s
+ROMSharedEnd
+            dend
+            ds    ROMSharedEnd-*
 
             ds \,$00
 
@@ -6758,10 +6763,13 @@ SwitchBank_Local1
 ; every bank -- see the ORG $8000 comment above.
             ds    $C000-*
 
-; Embedded copy of Bank07's fixed $C000-$FFFF code, so JSR/JMP into
+; The labels of Bank07's fixed $C000-$FFFF code, so JSR/JMP into
 ; Bank07-exported routines resolve within this same physical bank.
 ; Z07_EMBED_BANK tells rom_07_fixed.s which bank-grouped EXT block to
 ; skip (this bank's own group, since it's defined locally here).
 Z07_EMBED_BANK equ 1
+            dum   $C000                     ; (copied from bank 0 at start-up, like the support code)
             put   rom_07_fixed.s
+            dend
+            ds    65536-*
 

@@ -83,6 +83,8 @@ sound_cmd_ptr_tbl EXT
 sound_master_ptr_tbl EXT
 sprite_medal_x_offset EXT
 sprite_ptr_tbl_0 EXT
+sprite_ptr_tbl_0_m1 EXT
+sprite_ptr_tbl_0_m2 EXT
 sprite_ptr_tbl_1 EXT
 wait EXT
             FIN
@@ -201,11 +203,18 @@ load_demo_input_table EXT
 
             DO    {C07_EMBED_BANK#6}
 bullet_initial_pos_ptr_tbl EXT
+bullet_initial_pos_ptr_tbl_p1 EXT
 bullet_velocity_ptr_tbl EXT
+bullet_velocity_ptr_tbl_p1 EXT
 check_player_fire EXT
 f_bullet_indoor_delay_cutoff_tbl EXT
 f_bullet_indoor_pos_adj_ptr_tbl EXT
+f_bullet_indoor_pos_adj_ptr_tbl_p1 EXT
+f_bullet_indoor_pos_adj_ptr_tbl_p2 EXT
+f_bullet_indoor_pos_adj_ptr_tbl_p3 EXT
 f_bullet_initialization_tbl EXT
+f_bullet_initialization_tbl_p1 EXT
+f_bullet_initialization_tbl_p2 EXT
 f_bullet_outdoor_x_swirl_amt_tbl EXT
 f_bullet_outdoor_y_swirl_amt_tbl EXT
 graphic_data_0c EXT
@@ -215,41 +224,34 @@ graphic_data_15 EXT
 graphic_data_16 EXT
 l_bullet_indoor_sprite_code_tbl EXT
 l_bullet_indoor_x_cutoff_tbl EXT
+l_bullet_indoor_x_cutoff_tbl_m1 EXT
 l_bullet_sprite_code_tbl EXT
+l_bullet_sprite_code_tbl_p1 EXT
 laser_bullet_delay_tbl EXT
 player_aim_dir_ptr_tbl EXT
 player_bullet_routine_ptr_tbl EXT
+player_bullet_routine_ptr_tbl_p1 EXT
 run_player_bullet_routines EXT
 s_bullet_num_index_modifier_tbl EXT
 s_bullet_pos_mod_tbl EXT
+s_bullet_pos_mod_tbl_p1 EXT
 s_bullet_x_vel_ptr_tbl EXT
+s_bullet_x_vel_ptr_tbl_p1 EXT
 s_bullet_y_vel_ptr_tbl EXT
+s_bullet_y_vel_ptr_tbl_p1 EXT
 short_text_pointer_table EXT
+short_text_pointer_table_p1 EXT
 weapon_bullet_sprite_code_tbl EXT
 weapon_sound_tbl EXT
+weapon_sound_tbl_m1 EXT
             FIN
 
 _I0_00 MMC1_LDA_IND_Y $08
 _I0_01 MMC1_LDA_IND_Y $0a
 _I0_02 MMC1_LDA_IND_Y $10
 _I0_03 MMC1_LDA_IND_Y $04
-_Z0_00
-            phx
-            tyx
-            lda   PLAYER_STATE,x
-            plx
-            ora   #$00
-            rts
-_J1_0
-            php
-            pha
-            lda   $e4
-            stal  _J1_0P+1
-            lda   $e5
-            stal  _J1_0P+2
-            pla
-            plp
-_J1_0P     jmp   $0000
+_Z0_00 LDA_ABS_Y PLAYER_STATE
+_J1_0 JMP_ABS_IND $e4
 _I1_00 MMC1_LDA_IND_Y $e4
 _I1_01 MMC1_LDA_IND_Y $e0
 _I1_02
@@ -282,1185 +284,117 @@ _I1_02V     db    0
 _I1_03 MMC1_LDA_IND_Y SOUND_TABLE_PTR
 _I1_04 MMC1_LDA_IND_Y $e8
 _I1_05 MMC1_LDA_IND_Y $08
-_R1_000
-            phk
-            plb
-            lda pulse_volume_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
+_R1_000 LDA_LONG_Y pulse_volume_ptr_tbl
+_R1_001 LDA_LONG_Y pulse_volume_ptr_tbl+1
+_R1_002 LDA_LONG_X sound_cmd_ptr_tbl
+_R1_003 LDA_LONG_X sound_cmd_ptr_tbl+1
+_R1_004 LDA_LONG_X percussion_tbl
+_R1_005 LDA_LONG_X note_period_tbl
+_R1_006 LDA_LONG_X note_period_tbl+1
+_R1_007 LDA_LONG_X channel_init_ptr_tbl
+_R1_008 LDA_LONG_X channel_init_ptr_tbl+1
+_R1_009     asl                         ; (no table to read, so no bank to set)
             rts
-_R1_001
-            phk
-            plb
-            lda pulse_volume_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_002
-            phk
-            plb
-            lda sound_cmd_ptr_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_003
-            phk
-            plb
-            lda sound_cmd_ptr_tbl+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_004
-            phk
-            plb
-            lda percussion_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_005
-            phk
-            plb
-            lda note_period_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_006
-            phk
-            plb
-            lda note_period_tbl+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_007
-            phk
-            plb
-            lda channel_init_ptr_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_008
-            phk
-            plb
-            lda channel_init_ptr_tbl+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_009
-            phk
-            plb
-            asl a
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_00a
-            phk
-            plb
-            lda sound_master_ptr_tbl
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_00b
-            phk
-            plb
-            lda sound_master_ptr_tbl+1
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_00c
-            phk
-            plb
-            lda dpcm_sample_data_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_00d
-            phk
-            plb
-            lda dpcm_sample_data_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_00e
-            phk
-            plb
-            lda dpcm_sample_data_tbl+2,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_00f
-            phk
-            plb
-            lda dpcm_sample_data_tbl+3,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_010
-            phk
-            plb
-            lda sprite_ptr_tbl_0-2,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_011
-            phk
-            plb
-            lda sprite_ptr_tbl_0-1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_012
-            phk
-            plb
-            lda sprite_ptr_tbl_1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_013
-            phk
-            plb
-            lda sprite_ptr_tbl_1+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_014
-            phk
-            plb
-            lda hud_sprites,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R1_015
-            phk
-            plb
-            lda sprite_medal_x_offset,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_Z1_00
-            phx
-            tyx
-            lda   P1_GAME_OVER_STATUS,x
-            plx
-            ora   #$00
-            rts
-_Z1_01
-            phx
-            tyx
-            lda   P1_NUM_LIVES,x
-            plx
-            ora   #$00
-            rts
+_R1_00a LDA_LONG sound_master_ptr_tbl
+_R1_00b LDA_LONG sound_master_ptr_tbl+1
+_R1_00c LDA_LONG_Y dpcm_sample_data_tbl
+_R1_00d LDA_LONG_Y dpcm_sample_data_tbl+1
+_R1_00e LDA_LONG_Y dpcm_sample_data_tbl+2
+_R1_00f LDA_LONG_Y dpcm_sample_data_tbl+3
+_R1_010 LDA_LONG_Y sprite_ptr_tbl_0_m2
+_R1_011 LDA_LONG_Y sprite_ptr_tbl_0_m1
+_R1_012 LDA_LONG_Y sprite_ptr_tbl_1
+_R1_013 LDA_LONG_Y sprite_ptr_tbl_1+1
+_R1_014 LDA_LONG_Y hud_sprites
+_R1_015 LDA_LONG_Y sprite_medal_x_offset
+_Z1_00 LDA_ABS_Y P1_GAME_OVER_STATUS
+_Z1_01 LDA_ABS_Y P1_NUM_LIVES
 _I2_00 MMC1_LDA_IND_Y $01
 _I2_01 MMC1_LDA_IND_Y $08
 _I2_02 MMC1_LDA_IND_Y $0a
-_R2_000
-            phk
-            plb
-            lda sprite_attr_start_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_001
-            phk
-            plb
-            eor player_effect_xor_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_002
-            phk
-            plb
-            lda player_small_seq_sprite_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_003
-            phk
-            plb
-            lda player_frame_sprite_type_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_004
-            phk
-            plb
-            lda player_frame_sprite_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_005
-            phk
-            plb
-            lda player_frame_sprite_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_006
-            phk
-            plb
-            lda player_death_sprite_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_007
-            phk
-            plb
-            lda player_death_sprite_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_008
-            phk
-            plb
-            lda player_curled_sprite_code_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_009
-            phk
-            plb
-            lda player_water_firing_sprite_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_00a
-            phk
-            plb
-            lda player_water_firing_sprite_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_00b
-            phk
-            plb
-            lda player_water_sprite_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_00c
-            phk
-            plb
-            lda player_water_sprite_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_00d
-            phk
-            plb
-            lda level_enemy_screen_ptr_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_00e
-            phk
-            plb
-            lda level_enemy_screen_ptr_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_00f
-            phk
-            plb
-            lda level_soldier_generation_timer,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_010
-            phk
-            plb
-            lda gen_soldier_initial_x_pos,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_011
-            phk
-            plb
-            lda soldier_level_attributes_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_012
-            phk
-            plb
-            lda soldier_level_attributes_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R2_013
-            phk
-            plb
-            lda gen_soldier_initial_attr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_Z2_00
-            phx
-            tyx
-            lda   P1_GAME_OVER_STATUS,x
-            plx
-            ora   #$00
-            rts
-_R3_000
-            phk
-            plb
-            lda level_end_level_delay_timer_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R3_001
-            phk
-            plb
-            lda indoor_lvl_end_input_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R3_002
-            phk
-            plb
-            sbc indoor_lvl_elevator_pos_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R3_003
-            phk
-            plb
-            lda indoor_lvl_elevator_attr_tbl,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R3_004
-            phk
-            plb
-            cmp x_pos_bg_priority_trigger_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R2_000 LDA_LONG_X sprite_attr_start_tbl
+_R2_001 EOR_LONG_X player_effect_xor_tbl
+_R2_002 LDA_LONG_Y player_small_seq_sprite_tbl
+_R2_003 LDA_LONG_Y player_frame_sprite_type_tbl
+_R2_004 LDA_LONG_Y player_frame_sprite_ptr_tbl
+_R2_005 LDA_LONG_Y player_frame_sprite_ptr_tbl+1
+_R2_006 LDA_LONG_Y player_death_sprite_tbl
+_R2_007 LDA_LONG_Y player_death_sprite_tbl+1
+_R2_008 LDA_LONG_Y player_curled_sprite_code_tbl
+_R2_009 LDA_LONG_Y player_water_firing_sprite_tbl
+_R2_00a LDA_LONG_Y player_water_firing_sprite_tbl+1
+_R2_00b LDA_LONG_Y player_water_sprite_tbl
+_R2_00c LDA_LONG_Y player_water_sprite_tbl+1
+_R2_00d LDA_LONG_Y level_enemy_screen_ptr_ptr_tbl
+_R2_00e LDA_LONG_Y level_enemy_screen_ptr_ptr_tbl+1
+_R2_00f LDA_LONG_Y level_soldier_generation_timer
+_R2_010 LDA_LONG_Y gen_soldier_initial_x_pos
+_R2_011 LDA_LONG_Y soldier_level_attributes_ptr_tbl
+_R2_012 LDA_LONG_Y soldier_level_attributes_ptr_tbl+1
+_R2_013 LDA_LONG_Y gen_soldier_initial_attr_tbl
+_Z2_00 LDA_ABS_Y P1_GAME_OVER_STATUS
+_R3_000 LDA_LONG_Y level_end_level_delay_timer_tbl
+_R3_001 LDA_LONG_X indoor_lvl_end_input_tbl
+_R3_002 SBC_LONG_X indoor_lvl_elevator_pos_tbl
+_R3_003 LDA_LONG_X indoor_lvl_elevator_attr_tbl
+_R3_004 MMC1_CMP_LONG_Y x_pos_bg_priority_trigger_tbl
 _I4_00 MMC1_LDA_IND_Y $00
-_R4_000
-            phk
-            plb
-            lda screen_melt_ppu_add_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_001
-            phk
-            plb
-            lda screen_melt_ppu_add_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_002
-            phk
-            plb
-            lda end_scene_sprite_anim_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_003
-            phk
-            plb
-            lda end_scene_sprite_anim_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_004
-            phk
-            plb
-            lda end_scene_sprite_anim_tbl+2,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_005
-            phk
-            plb
-            lda helicopter_sprite_anim_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_006
-            phk
-            plb
-            lda ending_sequence_explosion_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_007
-            phk
-            plb
-            lda destroyed_island_tile_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_008
-            phk
-            plb
-            lda ending_credits_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R4_009
-            phk
-            plb
-            lda ending_credits_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
+_R4_000 LDA_LONG_Y screen_melt_ppu_add_tbl+1
+_R4_001 LDA_LONG_Y screen_melt_ppu_add_tbl
+_R4_002 LDA_LONG_Y end_scene_sprite_anim_tbl
+_R4_003 LDA_LONG_Y end_scene_sprite_anim_tbl+1
+_R4_004 LDA_LONG_Y end_scene_sprite_anim_tbl+2
+_R4_005 LDA_LONG_Y helicopter_sprite_anim_tbl
+_R4_006 LDA_LONG_Y ending_sequence_explosion_tbl
+_R4_007 LDA_LONG_Y destroyed_island_tile_tbl
+_R4_008 LDA_LONG_Y ending_credits_ptr_tbl
+_R4_009 LDA_LONG_Y ending_credits_ptr_tbl+1
 _I5_00 MMC1_LDA_IND_Y $08
-_R5_000
-            phk
-            plb
-            lda demo_input_pointer_table,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R5_001
-            phk
-            plb
-            lda demo_input_pointer_table+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_J6_0
-            php
-            pha
-            lda   $08
-            stal  _J6_0P+1
-            lda   $09
-            stal  _J6_0P+2
-            pla
-            plp
-_J6_0P     jmp   $0000
+_R5_000 LDA_LONG_Y demo_input_pointer_table
+_R5_001 LDA_LONG_Y demo_input_pointer_table+1
+_J6_0 JMP_ABS_IND $08
 _I6_00 MMC1_LDA_IND_Y $0e
 _I6_01 MMC1_LDA_IND_Y $01
 _I6_02 MMC1_LDA_IND_Y $04
 _I6_03 MMC1_LDA_IND_Y $06
 _I6_04 MMC1_LDA_IND_Y $0a
 _I6_05 MMC1_LDA_IND_Y $08
-_R6_000
-            phk
-            plb
-            lda laser_bullet_delay_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_001
-            phk
-            plb
-            lda weapon_sound_tbl-1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_002
-            phk
-            plb
-            lda weapon_bullet_sprite_code_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_003
-            phk
-            plb
-            lda bullet_initial_pos_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_004
-            phk
-            plb
-            lda bullet_initial_pos_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_005
-            phk
-            plb
-            lda bullet_velocity_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_006
-            phk
-            plb
-            lda bullet_velocity_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_007
-            phk
-            plb
-            lda f_bullet_initialization_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_008
-            phk
-            plb
-            lda f_bullet_initialization_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_009
-            phk
-            plb
-            lda f_bullet_initialization_tbl+2,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_00a
-            phk
-            plb
-            lda s_bullet_y_vel_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_00b
-            phk
-            plb
-            lda s_bullet_y_vel_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_00c
-            phk
-            plb
-            lda s_bullet_x_vel_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_00d
-            phk
-            plb
-            lda s_bullet_x_vel_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_00e
-            phk
-            plb
-            lda player_aim_dir_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_00f
-            phk
-            plb
-            adc s_bullet_num_index_modifier_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_010
-            phk
-            plb
-            lda player_bullet_routine_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_011
-            phk
-            plb
-            lda player_bullet_routine_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_012
-            phk
-            plb
-            lda l_bullet_sprite_code_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_013
-            phk
-            plb
-            lda l_bullet_sprite_code_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_014
-            phk
-            plb
-            lda f_bullet_outdoor_x_swirl_amt_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_015
-            phk
-            plb
-            lda f_bullet_outdoor_y_swirl_amt_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_016
-            phk
-            plb
-            cmp f_bullet_indoor_delay_cutoff_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_017
-            phk
-            plb
-            lda f_bullet_indoor_pos_adj_ptr_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_018
-            phk
-            plb
-            lda f_bullet_indoor_pos_adj_ptr_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_019
-            phk
-            plb
-            lda f_bullet_indoor_pos_adj_ptr_tbl+2,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_01a
-            phk
-            plb
-            lda f_bullet_indoor_pos_adj_ptr_tbl+3,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_01b
-            phk
-            plb
-            lda s_bullet_pos_mod_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_01c
-            phk
-            plb
-            lda s_bullet_pos_mod_tbl+1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_01d
-            phk
-            plb
-            cmp l_bullet_indoor_x_cutoff_tbl-1,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R6_01e
-            phk
-            plb
-            lda l_bullet_indoor_sprite_code_tbl,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_Z6_00
-            php
-            phx
-            tyx
-            sta   PLAYER_M_WEAPON_FIRE_TIME,x
-            plx
-            plp
-            rts
-_Z6_01
-            php
-            phx
-            tyx
-            sta   PLAYER_RECOIL_TIMER,x
-            plx
-            plp
-            rts
-_J7_0
-            php
-            pha
-            lda   $02
-            stal  _J7_0P+1
-            lda   $03
-            stal  _J7_0P+2
-            pla
-            plp
-_J7_0P     jmp   $0000
-_J7_1
-            php
-            pha
-            lda   $04
-            stal  _J7_1P+1
-            lda   $05
-            stal  _J7_1P+2
-            pla
-            plp
-_J7_1P     jmp   $0000
-_I7_00
-            php
-            pha
-            lda   $01
-            beq   _I7_00Z
-            pla
-            sta   ($00),y
-            plp
-            rts
-_I7_00Z
-            phx
-            tya
-            clc
-            adc   $00
-            tax
-            lda   2,s
-            sta   $00,x
-            plx
-            pla
-            plp
-            rts
+_R6_000 LDA_LONG_Y laser_bullet_delay_tbl
+_R6_001 LDA_LONG_Y weapon_sound_tbl_m1
+_R6_002 LDA_LONG_Y weapon_bullet_sprite_code_tbl
+_R6_003 LDA_LONG_Y bullet_initial_pos_ptr_tbl
+_R6_004 LDA_LONG_Y bullet_initial_pos_ptr_tbl_p1
+_R6_005 LDA_LONG_Y bullet_velocity_ptr_tbl
+_R6_006 LDA_LONG_Y bullet_velocity_ptr_tbl_p1
+_R6_007 LDA_LONG_Y f_bullet_initialization_tbl
+_R6_008 LDA_LONG_Y f_bullet_initialization_tbl_p1
+_R6_009 LDA_LONG_Y f_bullet_initialization_tbl_p2
+_R6_00a LDA_LONG_Y s_bullet_y_vel_ptr_tbl
+_R6_00b LDA_LONG_Y s_bullet_y_vel_ptr_tbl_p1
+_R6_00c LDA_LONG_Y s_bullet_x_vel_ptr_tbl
+_R6_00d LDA_LONG_Y s_bullet_x_vel_ptr_tbl_p1
+_R6_00e LDA_LONG_Y player_aim_dir_ptr_tbl
+_R6_00f ADC_LONG_Y s_bullet_num_index_modifier_tbl
+_R6_010 LDA_LONG_Y player_bullet_routine_ptr_tbl
+_R6_011 LDA_LONG_Y player_bullet_routine_ptr_tbl_p1
+_R6_012 LDA_LONG_Y l_bullet_sprite_code_tbl
+_R6_013 LDA_LONG_Y l_bullet_sprite_code_tbl_p1
+_R6_014 LDA_LONG_Y f_bullet_outdoor_x_swirl_amt_tbl
+_R6_015 LDA_LONG_Y f_bullet_outdoor_y_swirl_amt_tbl
+_R6_016 MMC1_CMP_LONG_Y f_bullet_indoor_delay_cutoff_tbl
+_R6_017 LDA_LONG_Y f_bullet_indoor_pos_adj_ptr_tbl
+_R6_018 LDA_LONG_Y f_bullet_indoor_pos_adj_ptr_tbl_p1
+_R6_019 LDA_LONG_Y f_bullet_indoor_pos_adj_ptr_tbl_p2
+_R6_01a LDA_LONG_Y f_bullet_indoor_pos_adj_ptr_tbl_p3
+_R6_01b LDA_LONG_Y s_bullet_pos_mod_tbl
+_R6_01c LDA_LONG_Y s_bullet_pos_mod_tbl_p1
+_R6_01d MMC1_CMP_LONG_Y l_bullet_indoor_x_cutoff_tbl_m1
+_R6_01e LDA_LONG_Y l_bullet_indoor_sprite_code_tbl
+_Z6_00 STA_ABS_Y PLAYER_M_WEAPON_FIRE_TIME
+_Z6_01 STA_ABS_Y PLAYER_RECOIL_TIMER
+_J7_0 JMP_ABS_IND $02
+_J7_1 JMP_ABS_IND $04
+_I7_00 STA_IND_Y $00
 _I7_01 MMC1_LDA_IND_Y $0e
 _I7_02 MMC1_LDA_IND_Y $16
 _I7_03 MMC1_LDA_IND_Y LEVEL_SUPERTILE_PALETTE_DATA
@@ -1502,162 +436,21 @@ _I7_0c MMC1_LDA_IND_Y $0a
 _I7_0d MMC1_LDA_IND_Y $08
 _I7_0e MMC1_LDA_IND_Y $8c
 _I7_0f MMC1_LDA_IND_Y $0c
-_R7_000
-            phk
-            plb
-            lda short_text_pointer_table,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R7_001
-            phk
-            plb
-            lda short_text_pointer_table+1,x
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_R7_002
-            phk
-            plb
-            lda level_headers,y
-            php
-            pha
-            lda   #^ROMBase
-            pha
-            plb
-            pla
-            plp
-            rts
-_Z7_00
-            phx
-            tyx
-            cmp   EXTRA_LIFE_SCORE_HIGH,x
-            php
-            pha
-            lda   3,s
-            tax
-            lda   2,s
-            sta   3,s
-            pla
-            plp
-            plp
-            rts
-_Z7_01
-            phx
-            tyx
-            cmp   EXTRA_LIFE_SCORE_LOW,x
-            php
-            pha
-            lda   3,s
-            tax
-            lda   2,s
-            sta   3,s
-            pla
-            plp
-            plp
-            rts
-_Z7_02
-            phx
-            tyx
-            lda   EXTRA_LIFE_SCORE_HIGH,x
-            plx
-            ora   #$00
-            rts
-_Z7_03
-            phx
-            tyx
-            adc   EXTRA_LIFE_SCORE_LOW,x
-            plx
-            ora   #$00
-            rts
-_Z7_04
-            php
-            phx
-            tyx
-            sta   EXTRA_LIFE_SCORE_LOW,x
-            plx
-            plp
-            rts
-_Z7_05
-            phx
-            tyx
-            adc   EXTRA_LIFE_SCORE_HIGH,x
-            plx
-            ora   #$00
-            rts
-_Z7_06
-            php
-            phx
-            tyx
-            sta   EXTRA_LIFE_SCORE_HIGH,x
-            plx
-            plp
-            rts
-_Z7_07
-            phx
-            tyx
-            lda   $08,x
-            plx
-            ora   #$00
-            rts
-_Z7_08
-            phx
-            tyx
-            lda   LEVEL_PALETTE_INDEX,x
-            plx
-            ora   #$00
-            rts
-_Z7_09
-            phx
-            tyx
-            adc   LEVEL_PALETTE_INDEX,x
-            plx
-            ora   #$00
-            rts
-_Z7_0a
-            phx
-            tyx
-            lda   LEVEL_PALETTE_CYCLE_INDEXES,x
-            plx
-            ora   #$00
-            rts
-_Z7_0b
-            phx
-            tyx
-            lda   P1_NUM_LIVES,x
-            plx
-            ora   #$00
-            rts
-_Z7_0c
-            phx
-            tyx
-            lda   PLAYER_STATE,x
-            plx
-            ora   #$00
-            rts
-_Z7_0d
-            php
-            phx
-            tyx
-            sta   P1_NUM_LIVES,x
-            plx
-            plp
-            rts
-_Z7_0e
-            php
-            phx
-            tyx
-            sta   LEVEL_SCREEN_SUPERTILES_PTR,x
-            plx
-            plp
-            rts
+_R7_000 LDA_LONG_X short_text_pointer_table
+_R7_001 LDA_LONG_X short_text_pointer_table_p1
+_R7_002 LDA_LONG_Y level_headers
+_Z7_00 MMC1_CMP_ABS_Y EXTRA_LIFE_SCORE_HIGH
+_Z7_01 MMC1_CMP_ABS_Y EXTRA_LIFE_SCORE_LOW
+_Z7_02 LDA_ABS_Y EXTRA_LIFE_SCORE_HIGH
+_Z7_03 ADC_ABS_Y EXTRA_LIFE_SCORE_LOW
+_Z7_04 STA_ABS_Y EXTRA_LIFE_SCORE_LOW
+_Z7_05 ADC_ABS_Y EXTRA_LIFE_SCORE_HIGH
+_Z7_06 STA_ABS_Y EXTRA_LIFE_SCORE_HIGH
+_Z7_07 LDA_ABS_Y $08
+_Z7_08 LDA_ABS_Y LEVEL_PALETTE_INDEX
+_Z7_09 ADC_ABS_Y LEVEL_PALETTE_INDEX
+_Z7_0a LDA_ABS_Y LEVEL_PALETTE_CYCLE_INDEXES
+_Z7_0b LDA_ABS_Y P1_NUM_LIVES
+_Z7_0c LDA_ABS_Y PLAYER_STATE
+_Z7_0d STA_ABS_Y P1_NUM_LIVES
+_Z7_0e STA_ABS_Y LEVEL_SCREEN_SUPERTILES_PTR

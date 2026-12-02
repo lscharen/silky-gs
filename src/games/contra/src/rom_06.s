@@ -7,8 +7,13 @@ ROMBase EXT
             ds    $5000-*
             put   Config.s
             put   ../../../ppu/ppu_reg_vars_ext.s
+; The support code is copied from bank 0 at start-up (rom/rom_banks.s): the dum has its labels, not its bytes
+            dum   $5000
             put   ../../../rom/rom_inject.s
             put   helpers.s
+ROMSharedEnd
+            dend
+            ds    ROMSharedEnd-*
             ds    $8000-*
 ; Contra US Disassembly - v1.4
 ; https://github.com/vermiceli/nes-contra-us
@@ -873,7 +878,9 @@ graphic_data_16 ENT
 
 ; pointer table for all the strings, and palette data (#$02 bytes * #$19 strings = #$32 bytes)
 short_text_pointer_table ENT
-            dw    text_1_player    ; CPU address $b2e1 - 1 PLAYER
+            db    #<text_1_player    ; CPU address $b2e1 - 1 PLAYER
+short_text_pointer_table_p1 ENT
+            db    #>text_1_player
             dw    text_1_player    ; CPU address $b2e1 - 1 PLAYER
             dw    text_2_players    ; CPU address $b2ec - 2 PLAYERS
             dw    text_play_select    ; CPU address $b2d3 - PLAY SELECT
@@ -1396,6 +1403,7 @@ create_enemy_bullet ENT
             lda $0b    ; load player aim direction PLAYER_AIM_DIR from @fire_weapon_routine
             sta PLAYER_BULLET_AIM_DIR,x    ; set the bullet direction based on player direction when firing
             lda #$00    ; a = #$00
+weapon_sound_tbl_m1 ENT    ; (the byte before weapon_sound_tbl)
             rts
 
 ; table for weapon sounds (#$04 bytes)
@@ -1461,7 +1469,9 @@ init_bullet_sprite_pos ENT
 
 ; pointer table for initial bullet offsets (#$04 * #$02 = #$08 bytes)
 bullet_initial_pos_ptr_tbl ENT
-            dw    bullet_initial_pos_00    ; outdoor CPU address $b5fa
+            db    #<bullet_initial_pos_00    ; outdoor CPU address $b5fa
+bullet_initial_pos_ptr_tbl_p1 ENT
+            db    #>bullet_initial_pos_00
             dw    bullet_initial_pos_01    ; outdoor - jumping CPU address $b60e
             dw    bullet_initial_pos_02    ; indoor CPU address $b626
             dw    bullet_initial_pos_03    ; indoor jumping CPU address $b63a
@@ -1622,7 +1632,9 @@ set_bullet_velocity ENT
 
 ; pointer table for player bullet velocity (#$06 * #$02 = #$0c bytes)
 bullet_velocity_ptr_tbl ENT
-            dw    bullet_velocity_normal    ; Standard, M - Normal CPU address $b6e9
+            db    #<bullet_velocity_normal    ; Standard, M - Normal CPU address $b6e9
+bullet_velocity_ptr_tbl_p1 ENT
+            db    #>bullet_velocity_normal
             dw    bullet_velocity_rapid    ; Standard, M - Rapid Fire CPU address $b719
             dw    bullet_velocity_rapid    ; L Weapon - Normal CPU address $b719
             dw    bullet_velocity_rapid    ; L Weapon - Rapid Fire CPU address $b719
@@ -1807,7 +1819,11 @@ f_bullet_outdoor_init_center ENT
 ; byte 1 = PLAYER_BULLET_FS_X offset, added to X position to get center X position that F bullet swirls around
 ; byte 2 = PLAYER_BULLET_F_Y offset, added to Y position to get center Y position that F bullet swirls around
 f_bullet_initialization_tbl ENT
-            db    $0c,$00,$f0    ; (facing up) - vertical
+            db    $0c    ; (facing up) - vertical
+f_bullet_initialization_tbl_p1 ENT
+            db    $00
+f_bullet_initialization_tbl_p2 ENT
+            db    $f0
             db    $0e,$0b,$f5    ; (up-right) - angled
             db    $00,$10,$00    ; (right) - flat
             db    $02,$0b,$0b    ; (down-right) - angled
@@ -1887,12 +1903,16 @@ s_bullet_num_index_modifier_tbl ENT
 
 ; pointer table for S bullet Y velocity lookup (#$02 * #$02 = #$04 bytes)
 s_bullet_y_vel_ptr_tbl ENT
-            dw    s_bullet_y_vel_normal_tbl    ; CPU address $b8aa (no rapid fire)
+            db    #<s_bullet_y_vel_normal_tbl    ; CPU address $b8aa (no rapid fire)
+s_bullet_y_vel_ptr_tbl_p1 ENT
+            db    #>s_bullet_y_vel_normal_tbl
             dw    s_bullet_y_vel_rapid_fire_tbl    ; CPU address $b8fa (rapid fire)
 
 ; pointer table for S bullet X velocity lookup (#$02 * #$02 = #$04 bytes)
 s_bullet_x_vel_ptr_tbl ENT
-            dw    s_bullet_x_vel_normal_tbl    ; CPU address $b8ba
+            db    #<s_bullet_x_vel_normal_tbl    ; CPU address $b8ba
+s_bullet_x_vel_ptr_tbl_p1 ENT
+            db    #>s_bullet_x_vel_normal_tbl
             dw    s_bullet_x_vel_rapid_fire_tbl    ; CPU address $b90a
 
 ; bullet Y velocity when no rapid fire (#$08 * #$02 = #$10 bytes)
@@ -2045,7 +2065,9 @@ run_player_bullet_routine ENT
 
 ; pointer table for player bullet routines (#$0c * #$02 = #$18 bytes)
 player_bullet_routine_ptr_tbl ENT
-            dw    player_bullet_routine_00_ptr_tbl    ; CPU address $b960 (dead code, not used, placeholder since PLAYER_BULLET_SLOT starts at #$01)
+            db    #<player_bullet_routine_00_ptr_tbl    ; CPU address $b960 (dead code, not used, placeholder since PLAYER_BULLET_SLOT starts at #$01)
+player_bullet_routine_ptr_tbl_p1 ENT
+            db    #>player_bullet_routine_00_ptr_tbl
             dw    player_bullet_routine_01_ptr_tbl    ; CPU address $b9a4 (default bullet)
             dw    player_bullet_routine_02_ptr_tbl    ; CPU address $b9aa (M bullet)
             dw    player_bullet_routine_03_ptr_tbl    ; CPU address $b9b0 (F bullet)
@@ -2163,7 +2185,9 @@ player_l_bullet_exit ENT
 ; byte 0 is the sprite_code
 ; byte 1 is the sprite attribute for flipping sprite_code
 l_bullet_sprite_code_tbl ENT
-            db    $23,$00    ; (facing up) - vertical
+            db    $23    ; (facing up) - vertical
+l_bullet_sprite_code_tbl_p1 ENT
+            db    $00
             db    $25,$80    ; (up-right) - angled
             db    $24,$00    ; (right) - flat
             db    $25,$00    ; (down-right) - angled
@@ -2313,8 +2337,13 @@ f_bullet_outdoor_x_swirl_amt_tbl ENT
 
 ; pointer table for F indoor bullet X and Y adjustment based on PLAYER_BULLET_DIST (#$06 * #$02 = #$0c bytes)
 f_bullet_indoor_pos_adj_ptr_tbl ENT
-            dw    f_bullet_indoor_x_adj_tbl_00    ; CPU address $bb2a (farthest from player)
-            dw    f_bullet_indoor_y_adj_tbl_00    ; CPU address $bb26
+            db    #<f_bullet_indoor_x_adj_tbl_00    ; CPU address $bb2a (farthest from player)
+f_bullet_indoor_pos_adj_ptr_tbl_p1 ENT
+            db    #>f_bullet_indoor_x_adj_tbl_00
+f_bullet_indoor_pos_adj_ptr_tbl_p2 ENT
+            db    #<f_bullet_indoor_y_adj_tbl_00    ; CPU address $bb26
+f_bullet_indoor_pos_adj_ptr_tbl_p3 ENT
+            db    #>f_bullet_indoor_y_adj_tbl_00
             dw    f_bullet_indoor_x_adj_tbl_01    ; CPU address $bb16
             dw    f_bullet_indoor_y_adj_tbl_01    ; CPU address $bb12
             dw    f_bullet_indoor_x_adj_tbl_02    ; CPU address $bb02
@@ -2604,7 +2633,9 @@ update_s_bullet_indoor_pos ENT
 ; byte 0 - x spread fractional velocity - amount to add to PLAYER_BULLET_S_ADJ_ACCUM every frame (overflows into PLAYER_BULLET_S_INDOOR_ADJ)
 ; byte 1 - x spread velocity fast - amount to add to PLAYER_BULLET_S_INDOOR_ADJ every frame
 s_bullet_pos_mod_tbl ENT
-            db    $00,$00    ; S bullet 0 - no rapid fire
+            db    $00    ; S bullet 0 - no rapid fire
+s_bullet_pos_mod_tbl_p1 ENT
+            db    $00
             db    $20,$00    ; S bullet 1 - no rapid fire
             db    $e0,$ff    ; S bullet 2 - no rapid fire
             db    $40,$00    ; S bullet 3 - no rapid fire
@@ -2636,6 +2667,7 @@ set_indoor_l_bullet_sprite ENT
 
 :continue
             sta PLAYER_BULLET_SPRITE_ATTR,x    ; store the L bullet sprite attribute if any reflection needed
+l_bullet_indoor_x_cutoff_tbl_m1 ENT    ; (the byte before l_bullet_indoor_x_cutoff_tbl)
             rts    ; index #$00 of l_bullet_indoor_sprite_code_tbl is never read, so this is safe as rts
 
 ; table for indoor L bullet x cutoff to specify angle to make the L bullet (#$08 bytes)
@@ -2664,4 +2696,7 @@ dec_bullet_delay_possibly_adv_routine ENT
 bank_6_unused_space ENT
 
             ds    $C000-*,$FF
+            dum   $C000                     ; (copied from bank 0 at start-up, like the support code)
             put   rom_07_fixed.s
+            dend
+            ds    65536-*

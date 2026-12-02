@@ -19,14 +19,21 @@
             put   Config.s
             put   pal_defs.s                  ; Palette ids (generated from palettes/)
 
+ReplicateROMBanks EXT
+
             mx    %00
 
             phk
             plb
 
+; Copy the code all the ROM banks share from bank 0 to the others (rom/rom_banks.s)
+
+            pha                           ; Keep the memory manager user ID (passed in A by GS/OS)
+            jsl   ReplicateROMBanks
+
 ; Call startup immediately after entering the application with the cartridge configuration
 
-            tax                           ; X = memory manager user ID (passed in A by GS/OS)
+            plx                           ; X = memory manager user ID
             lda   #HORIZONTAL_MIRRORING    ; A = cartridge nametable mirroring at power on
             jsr   NES_StartUp
 

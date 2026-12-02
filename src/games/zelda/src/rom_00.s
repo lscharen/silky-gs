@@ -10,8 +10,10 @@ ROMBase ENT
 ; Pad up to $5000
             ds    $5000-*
 
+ROMShared                                   ; The code all the banks share (rom/rom_banks.s)
             put   ../../../rom/rom_inject.s
             put   helpers.s
+ROMSharedEnd
 
 ; These tables are not replicated.  They should remain in the ROMBase bank. They *MUST* come after the
 ; rom_inject and helpers files and be page-aligned.
@@ -36,6 +38,10 @@ tile_exclude ENT                  ; Table of excluded tiles
             ds $9E,$00
 
             put   ../../../ppu/ppu_reg_vars.s ; The PPU state (not replicated: the other banks reach it with DBR = this bank)
+
+ROM_BANK_COUNT equ 8
+            put   ../../../rom/rom_banks.s    ; Copies the shared code to the other banks at start-up
+            mx    %11
 
 ; Create stubs to handle converting self-references into long addressing so it works when the ROM code is
 ; in another IIgs memory bank.  Our memory model keeps the PBR in a fixed bank so that any access to RAM

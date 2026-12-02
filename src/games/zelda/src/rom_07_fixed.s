@@ -6642,4 +6642,8 @@ _TableJump
 IsrVector
             dw    IsrNmi
             dw    IsrReset
+; The engine reads the vectors from bank 0 only.  The other banks have this file in a dum section, and
+; Merlin32 rejects one that ends at $10000.
+            DO    {Z07_EMBED_BANK=0}
             dw    $FFF0
+            FIN

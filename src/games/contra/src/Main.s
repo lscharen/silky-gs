@@ -19,12 +19,19 @@
             put   Config.s
             put   pal_defs.s                  ; Palette ids (generated from palettes/)
 
+ReplicateROMBanks EXT
+
             mx    %00
 
             phk
             plb
 
-            tax
+; Copy the code all the ROM banks share from bank 0 to the others (rom/rom_banks.s)
+
+            pha                           ; Keep the memory manager user ID (passed in A by GS/OS)
+            jsl   ReplicateROMBanks
+
+            plx                           ; X = memory manager user ID
             lda   #VERTICAL_MIRRORING
             jsr   NES_StartUp
 

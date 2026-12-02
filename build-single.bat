@@ -18,7 +18,7 @@ REM                               disk made by scripts\make-boot-disk.bat) with 
 REM                               /System/Start, which GS/OS launches at boot (its saves and settings
 REM                               go next to it, in 1/)
 REM
-REM ContraGS is the largest, at about 530KB, and the boot files take about 210KB; the builds take the
+REM ContraGS is the largest, at about 360KB, and the boot files take about 210KB; the builds take the
 REM zeros out of the files, so every game fits on an 800KB disk, boot files included.
 
 set CADIUS="%~1"

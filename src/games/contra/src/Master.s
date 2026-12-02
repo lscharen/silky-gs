@@ -1,5 +1,7 @@
 ; Contra (US) on the Apple IIgs.  Eight UxROM banks, each a full 32KB image:
-; the bank's own $8000-$BFFF plus the fixed $C000-$FFFF (rom_07_fixed.s).
+; the bank's own $8000-$BFFF plus the fixed $C000-$FFFF (rom_07_fixed.s), which
+; only bank 0 loads: ReplicateROMBanks (rom/rom_banks.s) copies it and the
+; support code at $5000 into the other banks at start-up.
 ; ROM_00-ROM_07 stay contiguous so mapper_bank = ^ROMBase + bank number.
 
             TYP   $B3
