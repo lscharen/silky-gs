@@ -10566,4 +10566,9 @@ nes_footer_maker_code
 ; these are stored at known locations so the NES can point the instruction
 ; pointer at known locations for triggering interrupts.
             ds    $FFFA-*,$FF
-            dw    nmi_start, reset_vector, irq
+; The engine reads the vectors from bank 0 only.  The other banks have this file in a dum section, and
+; Merlin32 rejects one that ends at $10000.
+            dw    nmi_start, reset_vector
+            DO    {C07_EMBED_BANK=0}
+            dw    irq
+            FIN

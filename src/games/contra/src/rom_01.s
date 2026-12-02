@@ -7,8 +7,13 @@ ROMBase EXT
             ds    $5000-*
             put   Config.s
             put   ../../../ppu/ppu_reg_vars_ext.s
+; The support code is copied from bank 0 at start-up (rom/rom_banks.s): the dum has its labels, not its bytes
+            dum   $5000
             put   ../../../rom/rom_inject.s
             put   helpers.s
+ROMSharedEnd
+            dend
+            ds    ROMSharedEnd-*
             ds    $8000-*
 ; Contra US Disassembly - v1.4
 ; https://github.com/vermiceli/nes-contra-us
@@ -4663,7 +4668,9 @@ adv_OAMDMA_addr ENT
             txa    ; move current write offset to a
             clc    ; clear carry in preparation for addition
             adc #$c4    ; add #$c4 to current write offset
+sprite_ptr_tbl_0_m2 ENT    ; (2 bytes before sprite_ptr_tbl_0: the sprite codes start at 1)
             tax    ; move new offset back to x
+sprite_ptr_tbl_0_m1 ENT
             rts
 
 ; enormous pointer table for sprites (#$cf * #$02 = #$19e bytes)
@@ -6563,4 +6570,7 @@ sprite_cf ENT
 bank_1_unused_space ENT
 
             ds    $C000-*,$FF
+            dum   $C000                     ; (copied from bank 0 at start-up, like the support code)
             put   rom_07_fixed.s
+            dend
+            ds    65536-*

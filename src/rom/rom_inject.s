@@ -199,12 +199,13 @@ STA_MMC1_REG3
             adc   #^ROMBase
             sta   mapper_bank       ; This is the IIgs memory bank, not the NES data bank
 
-; Trampoline to pass control to the other bank.  This rom_inject file must be replicated in
-; every bank at the same address so that a long jump into the new mapper_bank will still
-; hit the same code.
+; Pass control to the other bank: an rtl to the same address there (it pulls the address - 1, then the bank).
+; This file must be replicated in every bank at the same address, so that it hits the same code.  Nothing
+; here may refer to the bank it is in: the copies are made at start-up (rom_banks.s).
 
-            stal  :patch+3          ; needs to actually write to the executing bank (K), not the NES data bank.
-:patch      jml   :done
+            pha                     ; the bank
+            pea   :done-1
+            rtl
 
 :done
             MMC1_RTN
@@ -218,8 +219,9 @@ SET_MMC1_REG3
             clc
             adc   #^ROMBase
             sta   mapper_bank
-            stal  :patch+3
-:patch      jml   :done
+            pha
+            pea   :done-1
+            rtl
 :done
             pla
             plp
@@ -232,8 +234,9 @@ SET_MMC1_REG3_FAST
             clc
             adc   #^ROMBase
             sta   mapper_bank
-            stal  :patch+3
-:patch      jml   :done
+            pha
+            pea   :done-1
+            rtl
 :done
             rts
 
@@ -243,8 +246,8 @@ SET_MMC1_REG3_FAST
 ; byte at $07EE is what `lda BANK_NUMBER` reads: a data read of $8000 would hit
 ; bank 0, because DBR stays on ROMBase.
 ;
-; This code is copied into every PRG bank at the same address.  The jml lands on
-; :uxdone in the new bank, and rts returns to the caller there.
+; This code is copied into every PRG bank at the same address.  SET_MMC1_REG3's
+; rtl lands in the new bank, and rts returns to the caller there.
 STA_UXROM_BANK
             sta   $07EE
             jmp   SET_MMC1_REG3
@@ -1195,6 +1198,40 @@ ADC_LONG_X  mac
             adcl ]1,x
             rts
             <<<
+EOR_LONG_X  mac
+            eorl ]1,x
+            rts
+            <<<
+SBC_LONG_X  mac
+            sbcl ]1,x
+            rts
+            <<<
+
+; Compares that don't patch their own code, for the code all the ROM banks share (rom_banks.s), where
+; CMP_LONG_Y and CMP_ABS_Y would patch the base bank's copy.  All the flags are the compare's and A, X and Y
+; are kept; the high byte of A is not.
+CMP_RESTORE_X mac                     ; the flags of the compare, X from the stack
+            php
+            xba                     ; A is kept in the high byte
+            pla                     ; P
+            plx
+            pha
+            xba
+            plp
+            rts
+            <<<
+MMC1_CMP_LONG_Y mac
+            phx
+            tyx
+            cmpl ]1,x
+            CMP_RESTORE_X
+            <<<
+MMC1_CMP_ABS_Y mac
+            phx
+            tyx
+            cmp  ]1,x
+            CMP_RESTORE_X
+            <<<
 
 LDA_ABS_Y   mac
             phx
@@ -1309,23 +1346,25 @@ LDA_IND_Y   mac
             beq  zp
             lda  (]1),y
             rts
-zp          phx
+zp          php             ; the add changes C and V, an lda doesn't
+            phx
             tya
             clc
             adc  ]1
             tax
-            lda  ]1,x
+            lda  $00,x      ; X is the whole zero page address
             plx
-            ora  #$00
-;            pha
-;            pla
+            plp
+            ora  #$00       ; N/Z from the value
             rts
             <<<
 
 STA_IND_Y   mac
             php
+            pha
             lda  ]1+1
             beq  zp
+            pla
             sta  (]1),y
             plp
             rts
@@ -1334,8 +1373,10 @@ zp          phx
             clc
             adc  ]1
             tax
-            sta  ]1,x
+            lda  2,s        ; the value to store (under X)
+            sta  $00,x      ; X is the whole zero page address
             plx
+            pla
             plp
             rts
             <<<

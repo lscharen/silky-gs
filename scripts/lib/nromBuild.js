@@ -25,6 +25,7 @@ const { execFileSync } = require('child_process');
 const { convertRomTile2 } = require('./nesTileConvert.js');
 const { compactFile } = require('../omf-compact.js');
 const { checkXBank, report: reportXBank } = require('../check-xbank.js');
+const { checkSharedRom, report: reportSharedRom } = require('../check-shared-rom.js');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
 const PACKAGE_JSON = require(path.join(PROJECT_ROOT, 'package.json'));
@@ -184,6 +185,7 @@ function stageEngineFiles(gameDir) {
  * Assemble a game: stage its engine-side files for src/Engine.s (stageEngineFiles), expand the mput
  * blocks in Main.s and src/Engine.s and assemble the Merlin32 link file, then check the engine
  * segments for 16-bit references into another bank (scripts/check-xbank.js; any is an error).
+ * A multi-bank game's shared ROM code is checked by scripts/check-shared-rom.js.
  * Shared by every game, NROM or not.
  *
  *   gameDir     - the directory that holds Main.s and the link file
@@ -198,6 +200,10 @@ function assembleGame(gameDir, linkFile) {
   const xbank = checkXBank(gameDir, linkFile);
   reportXBank(xbank, linkFile);
   if (xbank.errors.length) throw new Error(`${linkFile}: ${xbank.errors.length} 16-bit reference(s) into another bank`);
+
+  const shared = checkSharedRom(gameDir, linkFile);
+  reportSharedRom(shared, linkFile);
+  if (shared.errors.length) throw new Error(`${linkFile}: ${shared.errors.length} error(s) in the code the ROM banks share`);
 }
 
 /**

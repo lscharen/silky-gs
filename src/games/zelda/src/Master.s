@@ -4,10 +4,11 @@
 ; each their own Merlin32 bank-relative segment (KND #$1100). Bank 07 (the
 ; MMC1-fixed NES $C000-$FFFF window) is NOT its own segment -- it has no
 ; unique content of its own on real hardware either (Z.cfg: ROM_07 starts at
-; $C000), so rom_07_fixed.s is `put` into every one of banks 00-06 instead,
-; making each of those 7 physical 65816 banks a full 32KB (NES $8000-$FFFF)
-; image: that bank's own $8000-$BFFF content, plus the common $C000-$FFFF
-; content, exactly like the original hardware's memory map.
+; $C000).  Only bank 00 loads it (rom_07_fixed.s) and the support code at
+; $5000; the other banks load just their own $8000-$BFFF code and stubs, and
+; ReplicateROMBanks (rom/rom_banks.s) copies the shared code into them at
+; start-up.  Each bank is then a full 32KB (NES $8000-$FFFF) image, exactly
+; like the original hardware's memory map.
 ;
 ; ROM_00-ROM_06 MUST stay contiguous (no other segment interspersed) so the
 ; OMF loader assigns them consecutive physical banks -- SwitchBank's runtime
