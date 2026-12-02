@@ -266,4 +266,5 @@ dhLastY       dw  0
             put    ../../core/Graphics.s
             put    ../../core/Math.s
             put    ../../core/Memory.s
+            put    ../../core/blitter/BuildLite.s
 ; AUTOINC:END
