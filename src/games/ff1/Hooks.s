@@ -32,10 +32,11 @@ EVT_LOOP_END mac
 ; Before each render: apply a palette change detected since the last frame (generated from palettes/)
 PRE_RENDER   mac
              jsl  ApplyPaletteChange
+             jsl  PalCycApply             ; (after it: the fades write the CLUT over the fixed colors)
              <<<
 
 POST_RENDER  mac
-;
+             jsl  PalCycPost              ; (after a fade out: the CLUT back once the screen is blank)
              <<<
 
 ; Callback before each sprite is set up and drawn (drawSprites, ppu.s): X = OAM index, ]1 = the
@@ -50,13 +51,19 @@ SPRITE_CLIP equ 0
 
 ; Callback after the configuration has been applied.  X = config_block_start, Y = config_game_start
 CONFIG_APPLY_HOOK mac
-;
+             jsl  FF1_ApplyConfig
              <<<
 
-; Game-specific configuration values (none): CONFIG_GAME_DEFAULTS lays out their defaults at their IDs in
-; the game's block (see rom/rom_config_setup.s, which also has the built-in values, menus and ApplyConfig)
+; Game-specific configuration values (the GAME menu, Main.s).  Each has an ID, its byte offset in the
+; game's block, and CONFIG_GAME_DEFAULTS lays out the defaults at those offsets (see
+; rom/rom_config_setup.s, which also has the built-in values, menus and ApplyConfig).  Add new values after
+; the last one.  0 is each one's default, as in a preferences file from before it existed.
+CFG_GAME_SKIPWIPE equ 0                 ; (word) non-zero: no map transition wipe (nor its sound)
+CFG_GAME_SKIPBOX  equ 2                 ; (word) non-zero: the dialogue box opens and closes at once
+
 CONFIG_GAME_DEFAULTS mac
-;
+             dw   0                     ; CFG_GAME_SKIPWIPE
+             dw   0                     ; CFG_GAME_SKIPBOX
              <<<
 
 ; Palette RAM writes: the engine's handlers (ppu/ppu_palette.s) mark the palette dirty for the code

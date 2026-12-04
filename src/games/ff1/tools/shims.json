@@ -769,6 +769,12 @@
  },
  {
   "bank": "0B",
+  "addr": "$9EB9",
+  "len": 2,
+  "what": "MultiByteCmp: the flags mask must keep the 8-bit registers"
+ },
+ {
+  "bank": "0B",
   "addr": "$9EC1",
   "len": 4,
   "what": "lda ($80),y + next -> jsr _S0B_9EC1"
@@ -898,6 +904,12 @@
   "addr": "$A0E1",
   "len": 3,
   "what": "sta $2005 -> jsr STA_2005"
+ },
+ {
+  "bank": "0B",
+  "addr": "$A100",
+  "len": 5,
+  "what": "Chaos death: the delay loop after the VBlank wait"
  },
  {
   "bank": "0B",
@@ -1135,6 +1147,12 @@
  },
  {
   "bank": "0C",
+  "addr": "$932F",
+  "len": 5,
+  "what": "WaitFrames_BattleResult: the delay loop after the VBlank wait"
+ },
+ {
+  "bank": "0C",
   "addr": "$9387",
   "len": 4,
   "what": "lda (btl_ob_charstat_ptr),y + next -> jsr _S0C_9387"
@@ -1291,6 +1309,12 @@
  },
  {
   "bank": "0C",
+  "addr": "$9A31",
+  "len": 3,
+  "what": "battle menu: the cursor one row higher (support.s)"
+ },
+ {
+  "bank": "0C",
   "addr": "$9A3F",
   "len": 3,
   "what": "lda lut_PlayerTargetCursorPos-1,y -> jsr _R0C_020"
@@ -1357,9 +1381,21 @@
  },
  {
   "bank": "0C",
+  "addr": "$9BFD",
+  "len": 3,
+  "what": "battle item menu: the cursor two rows higher (support.s)"
+ },
+ {
+  "bank": "0C",
   "addr": "$9C08",
   "len": 3,
   "what": "lda lut_DrinkCursorPos-1,y -> jsr _R0C_031"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9C0B",
+  "len": 3,
+  "what": "battle drink menu: the cursor two rows higher (support.s)"
  },
  {
   "bank": "0C",
@@ -1372,6 +1408,12 @@
   "addr": "$9C4C",
   "len": 3,
   "what": "lda lut_MagicCursorPos+1,y -> jsr _R0C_033"
+ },
+ {
+  "bank": "0C",
+  "addr": "$9C4F",
+  "len": 3,
+  "what": "battle magic menu: the cursor two rows higher (support.s)"
  },
  {
   "bank": "0C",
@@ -1807,6 +1849,12 @@
  },
  {
   "bank": "0C",
+  "addr": "$AAAA",
+  "len": 3,
+  "what": "battle screen: the status text one row higher (support.s)"
+ },
+ {
+  "bank": "0C",
   "addr": "$AAAD",
   "len": 3,
   "what": "lda $2002 -> jsr LDA_2002"
@@ -1894,6 +1942,18 @@
   "addr": "$AB9F",
   "len": 3,
   "what": "sta $4014 -> jsr STA_4014"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ABCC",
+  "len": 3,
+  "what": "BattleFadeOut: pass the shade to the CLUT fade (support.s)"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ABD2",
+  "len": 3,
+  "what": "BattleFadeOut: the fade is over after the last shade (support.s)"
  },
  {
   "bank": "0C",
@@ -2038,6 +2098,18 @@
   "addr": "$ADE4",
   "len": 3,
   "what": "lda (btl_ib_charstat_ptr),y + next -> jsr _S0C_ADE4"
+ },
+ {
+  "bank": "0C",
+  "addr": "$ADF7",
+  "len": 2,
+  "what": "MathBuf_Compare: the flags mask must keep the 8-bit registers"
+ },
+ {
+  "bank": "0C",
+  "addr": "$AE04",
+  "len": 2,
+  "what": "MathBuf_Compare: the flags mask must keep the 8-bit registers"
  },
  {
   "bank": "0C",
@@ -4057,6 +4129,12 @@
  },
  {
   "bank": "0E",
+  "addr": "$9F47",
+  "len": 2,
+  "what": "name input: the cursor one row higher"
+ },
+ {
+  "bank": "0E",
   "addr": "$9FB0",
   "len": 3,
   "what": "lda $2002 -> jsr LDA_2002"
@@ -4078,6 +4156,18 @@
   "addr": "$9FC1",
   "len": 3,
   "what": "sta $2007 -> jsr STA_2007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9FD7",
+  "len": 2,
+  "what": "name input: the letters box one row shorter"
+ },
+ {
+  "bank": "0E",
+  "addr": "$9FFD",
+  "len": 2,
+  "what": "name input: the letters one row higher"
  },
  {
   "bank": "0E",
@@ -4369,6 +4459,12 @@
  },
  {
   "bank": "0E",
+  "addr": "$A931",
+  "len": 3,
+  "what": "shops: the cursor of the command box one row higher (support.s)"
+ },
+ {
+  "bank": "0E",
   "addr": "$AA28",
   "len": 3,
   "what": "lda lut_ShopStrings,x -> jsr _R0E_049"
@@ -4378,6 +4474,12 @@
   "addr": "$AA2D",
   "len": 3,
   "what": "lda lut_ShopStrings+1,x -> jsr _R0E_050"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA3E",
+  "len": 3,
+  "what": "shops: their text one row higher (support.s)"
  },
  {
   "bank": "0E",
@@ -4402,6 +4504,12 @@
   "addr": "$AA51",
   "len": 3,
   "what": "lda lut_ShopBox_Ht,x -> jsr _R0E_054"
+ },
+ {
+  "bank": "0E",
+  "addr": "$AA54",
+  "len": 4,
+  "what": "shops: the command box and the gold box have one row less (support.s)"
  },
  {
   "bank": "0E",
@@ -4609,6 +4717,12 @@
  },
  {
   "bank": "0E",
+  "addr": "$B4FC",
+  "len": 2,
+  "what": "status screen: the sprite one row higher"
+ },
+ {
+  "bank": "0E",
   "addr": "$B510",
   "len": 3,
   "what": "lda :lutStatusBoxes,x -> jsr _R0E_066"
@@ -4633,6 +4747,48 @@
  },
  {
   "bank": "0E",
+  "addr": "$B527",
+  "len": 4,
+  "what": "status screen: a box one row higher",
+  "data": "01020805"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B52B",
+  "len": 4,
+  "what": "status screen: a box one row higher",
+  "data": "09020e05"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B52F",
+  "len": 4,
+  "what": "status screen: a box one row higher",
+  "data": "17020805"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B533",
+  "len": 4,
+  "what": "status screen: a box one row higher",
+  "data": "04071707"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B537",
+  "len": 4,
+  "what": "status screen: a box one row higher",
+  "data": "010e0e0d"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B53B",
+  "len": 4,
+  "what": "status screen: a box one row higher",
+  "data": "0f0e100d"
+ },
+ {
+  "bank": "0E",
   "addr": "$B57F",
   "len": 3,
   "what": "sta $4004 -> jsr STA_4004"
@@ -4654,6 +4810,12 @@
   "addr": "$B58C",
   "len": 3,
   "what": "sta $4007 -> jsr STA_4007"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B64B",
+  "len": 2,
+  "what": "main menu: the sprites of the lower characters one row higher"
  },
  {
   "bank": "0E",
@@ -4723,9 +4885,21 @@
  },
  {
   "bank": "0E",
+  "addr": "$B7B5",
+  "len": 5,
+  "what": "main menu: the cursor of the lower characters one row higher (support.s)"
+ },
+ {
+  "bank": "0E",
   "addr": "$B7BC",
   "len": 3,
   "what": "lda lut_MainMenuCursor_Y,y -> jsr _R0E_072"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B7BF",
+  "len": 4,
+  "what": "main menu: the cursor one row higher (support.s)"
  },
  {
   "bank": "0E",
@@ -4819,6 +4993,12 @@
  },
  {
   "bank": "0E",
+  "addr": "$B8F2",
+  "len": 3,
+  "what": "item and magic menus: the title and the description (support.s)"
+ },
+ {
+  "bank": "0E",
   "addr": "$B8F8",
   "len": 3,
   "what": "lda lut_MainItemBoxes,x -> jsr _R0E_075"
@@ -4840,6 +5020,12 @@
   "addr": "$B907",
   "len": 3,
   "what": "lda lut_MainItemBoxes+3,x -> jsr _R0E_078"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B916",
+  "len": 2,
+  "what": "main menu: the option text is not one line lower (inc dest_y)"
  },
  {
   "bank": "0E",
@@ -4870,6 +5056,73 @@
   "addr": "$B96F",
   "len": 4,
   "what": "lda ($10),y + next -> jsr _S0E_B96F"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B984",
+  "len": 4,
+  "what": "main menu: the text of a character box one row higher (support.s)"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B9BE",
+  "len": 2,
+  "what": "main menu: the MP one row higher"
+ },
+ {
+  "bank": "0E",
+  "addr": "$B9FC",
+  "len": 2,
+  "what": "main menu: the MP one row higher, back to the first row"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BAA6",
+  "len": 4,
+  "what": "main / item menu: a box",
+  "data": "0b020a0c"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BAAA",
+  "len": 4,
+  "what": "main / item menu: a box",
+  "data": "15020a0c"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BAAE",
+  "len": 4,
+  "what": "main / item menu: a box",
+  "data": "0b0f0a0c"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BAB2",
+  "len": 4,
+  "what": "main / item menu: a box",
+  "data": "150f0a0c"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BABA",
+  "len": 4,
+  "what": "main / item menu: a box",
+  "data": "020f080c"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BABE",
+  "len": 4,
+  "what": "main / item menu: a box",
+  "data": "01020803"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BAC2",
+  "len": 4,
+  "what": "main / item menu: a box",
+  "data": "01161e05"
  },
  {
   "bank": "0E",
@@ -4987,6 +5240,82 @@
  },
  {
   "bank": "0E",
+  "addr": "$BE79",
+  "len": 3,
+  "what": "equip menus: the text one row higher in its box (support.s)"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE7C",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "01020703"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE80",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "08021703"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE84",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "01060803"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE88",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "08061705"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE8C",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "010b0803"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE90",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "080b1705"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE94",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "01100803"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE98",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "08101705"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BE9C",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "01150803"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BEA0",
+  "len": 4,
+  "what": "equip menus: a box",
+  "data": "08151705"
+ },
+ {
+  "bank": "0E",
   "addr": "$BEAE",
   "len": 3,
   "what": "lda lut_EquipMenuCurs,x -> jsr _R0E_096"
@@ -5002,6 +5331,12 @@
   "addr": "$BEBE",
   "len": 3,
   "what": "lda lut_EquipMenuCurs+1,x -> jsr _R0E_098"
+ },
+ {
+  "bank": "0E",
+  "addr": "$BEC1",
+  "len": 5,
+  "what": "equip menus: the cursor (support.s)"
  },
  {
   "bank": "0E",
@@ -5134,6 +5469,12 @@
   "addr": "$C03C",
   "len": 3,
   "what": "lda lut_InitGameFlags,x -> jsr _R0F_001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$C0B1",
+  "len": 3,
+  "what": "new game: an option skips the party generation (support.s)"
  },
  {
   "bank": "0F",
@@ -5995,6 +6336,24 @@
  },
  {
   "bank": "0F",
+  "addr": "$D606",
+  "len": 9,
+  "what": "ShowDialogueBox: the opening sound (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D615",
+  "len": 4,
+  "what": "ShowDialogueBox: the height the box starts at (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D689",
+  "len": 9,
+  "what": "ShowDialogueBox: the closing sound (support.s)"
+ },
+ {
+  "bank": "0F",
   "addr": "$D6A6",
   "len": 3,
   "what": "sta $4014 -> jsr STA_4014"
@@ -6037,6 +6396,18 @@
  },
  {
   "bank": "0F",
+  "addr": "$D6DC",
+  "len": 3,
+  "what": "ScreenWipe_Open: wait for the renderer, or skip the wipe (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D701",
+  "len": 3,
+  "what": "ScreenWipe_Close: or skip the wipe (support.s)"
+ },
+ {
+  "bank": "0F",
   "addr": "$D723",
   "len": 3,
   "what": "ScreenWipe_Finalize: end the wipe band (support.s)"
@@ -6076,12 +6447,6 @@
   "addr": "$D784",
   "len": 3,
   "what": "sta $4003 -> jsr STA_4003"
- },
- {
-  "bank": "0F",
-  "addr": "$D79D",
-  "len": 4,
-  "what": "StartScreenWipe: note the start of a wipe for the render (support.s)"
  },
  {
   "bank": "0F",
@@ -6307,9 +6672,21 @@
  },
  {
   "bank": "0F",
+  "addr": "$D962",
+  "len": 3,
+  "what": "CyclePalettes: pass the fade step to the CLUT fade (support.s)"
+ },
+ {
+  "bank": "0F",
   "addr": "$D97A",
   "len": 3,
   "what": "sta $2001 -> jsr STA_2001"
+ },
+ {
+  "bank": "0F",
+  "addr": "$D97F",
+  "len": 3,
+  "what": "CyclePalettes: the fade is over (support.s)"
  },
  {
   "bank": "0F",
@@ -7291,6 +7668,12 @@
  },
  {
   "bank": "0F",
+  "addr": "$ED01",
+  "len": 4,
+  "what": "equip menus: the rows of the equipment (support.s)"
+ },
+ {
+  "bank": "0F",
   "addr": "$ED37",
   "len": 3,
   "what": "lda lut_ItemNamePtrTbl,x -> jsr _R0F_054"
@@ -7477,6 +7860,30 @@
  },
  {
   "bank": "0F",
+  "addr": "$F300",
+  "len": 2,
+  "what": "battle screen: a status box one row higher"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F305",
+  "len": 2,
+  "what": "battle screen: a status box one row higher"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F30A",
+  "len": 2,
+  "what": "battle screen: a status box one row higher"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F30F",
+  "len": 2,
+  "what": "battle screen: a status box one row higher"
+ },
+ {
+  "bank": "0F",
   "addr": "$F320",
   "len": 3,
   "what": "sta $2007 -> jsr STA_2007"
@@ -7597,6 +8004,12 @@
  },
  {
   "bank": "0F",
+  "addr": "$F465",
+  "len": 6,
+  "what": "BattleScreenShake: the delay loop between its 2 frames"
+ },
+ {
+  "bank": "0F",
   "addr": "$F478",
   "len": 3,
   "what": "lda lut_BattlePalettes,x -> jsr _R0F_111"
@@ -7657,6 +8070,18 @@
  },
  {
   "bank": "0F",
+  "addr": "$F59E",
+  "len": 3,
+  "what": "DrawBattleBox: the box is higher (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F5BA",
+  "len": 3,
+  "what": "DrawBattleBox: the box has one row less (support.s)"
+ },
+ {
+  "bank": "0F",
   "addr": "$F5FD",
   "len": 5,
   "what": "lda (btldraw_blockptrstart),y + next -> jsr _S0F_F5FD"
@@ -7696,6 +8121,18 @@
   "addr": "$F87F",
   "len": 4,
   "what": "lda ($88),y + next -> jsr _S0F_F87F"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F9AE",
+  "len": 3,
+  "what": "DrawBattleString: the text is higher (support.s)"
+ },
+ {
+  "bank": "0F",
+  "addr": "$F9CA",
+  "len": 5,
+  "what": "DrawBattleString: the empty top row is not drawn over the border (support.s)"
  },
  {
   "bank": "0F",

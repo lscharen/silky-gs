@@ -1208,6 +1208,32 @@ EOR_LONG_X  mac
             rts
             <<<
 
+; Compares that don't patch their own code, for the code all the ROM banks share (rom_banks.s), where
+; CMP_LONG_Y and CMP_ABS_Y would patch the base bank's copy.  All the flags are the compare's and A, X and Y
+; are kept; the high byte of A is not.
+CMP_RESTORE_X mac                     ; the flags of the compare, X from the stack
+            php
+            xba                     ; A is kept in the high byte
+            pla                     ; P
+            plx
+            pha
+            xba
+            plp
+            rts
+            <<<
+MMC1_CMP_LONG_Y mac
+            phx
+            tyx
+            cmpl ]1,x
+            CMP_RESTORE_X
+            <<<
+MMC1_CMP_ABS_Y mac
+            phx
+            tyx
+            cmp  ]1,x
+            CMP_RESTORE_X
+            <<<
+
 LDA_ABS_Y   mac
             phx
             tyx

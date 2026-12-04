@@ -10,6 +10,8 @@ ROMBase     ENT
             put   xbank_00.s                  ; The other banks' labels (generated)
             put   Config.s
 
+ROM_BASE_BANK equ 1                               ; bank_0F.s: 1 = with the IRQ vector
+
             ds    $0800                       ; The NES RAM (the zero page and the stack are the NES task's
                                               ; direct page and stack, in bank $00)
             ds    $10                         ; Scratch bytes for the helpers ($0800-$080F)
@@ -22,9 +24,15 @@ tile_exclude ENT                              ; Table of excluded tiles
             ds    $3000-*
 ; The support area: the register hooks, the fixed bank's helpers and the game's support code are at the
 ; same address in every bank (the fixed bank calls them); then this bank's own helpers
+ROMShared                                     ; The code all the banks share (rom/rom_banks.s)
             put   ../../rom/rom_inject.s
             put   helpers_0F.s
             put   support.s
+ROMSharedEnd
+
+ROM_BANK_COUNT equ 16
+            put   ../../rom/rom_banks.s       ; Copies the shared code to the other banks at start-up
+            mx    %11
 
             ds    $6000-*
             ds    $2000                       ; The cartridge RAM ($6000-$7FFF)

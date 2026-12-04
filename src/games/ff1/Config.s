@@ -68,11 +68,15 @@ CONFIG_VIDEO_MENU    equ 1          ; show the VIDEO menu
 CONFIG_VIDEO_FASTBLIT equ 0         ; show the FAST BLIT option (scrolling games only)
 CONFIG_VIDEO_STATUSBAR equ 0        ; show the STATUS BAR option (separately drawn status bar)
 CONFIG_INPUT_2P      equ 0          ; show P1/P2 tabs on the INPUT menu
-CONFIG_GAME_MENU     equ 0          ; append a GAME_CONFIG menu defined by Hooks.s
+CONFIG_GAME_MENU     equ 1          ; append the GAME menu (GAME_CONFIG, Main.s)
 
 ; Decode the DMC samples listed in DMC_SAMPLE_LIST into DOC RAM at start-up (see apu/apu.s).
 ; 0 = decode each sample when the game plays it.
 CACHE_DMC_SAMPLES equ 0
+
+; Debug: 1 = New Game skips the party generation and starts with the party in Main.s (debugPartyTbl).  Set it to
+; 0 for a release.
+DEBUG_PARTY equ 1
 
 ; Turn on some off-screen information
 SHOW_DEBUG_VARS equ 0
@@ -84,7 +88,7 @@ RENDER_VBL_COUNT equ 0
 NO_TILE_EXCLUDE equ 0
 
 ; Define the area of PPU nametable space that will be shown in the IIgs SHR screen
-y_offset_rows equ 3
+y_offset_rows equ 2
 y_height_rows equ 25
 
 y_offset      equ {y_offset_rows*8}

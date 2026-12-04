@@ -19,12 +19,19 @@
             put   Config.s
             put   pal_defs.s                  ; Palette ids (generated from palettes/)
 
+ReplicateROMBanks EXT
+
             mx    %00
 
             phk
             plb
 
-            tax
+; Copy the code all the ROM banks share from bank 0 to the others (rom/rom_banks.s)
+
+            pha                               ; Keep the memory manager user ID (passed in A by GS/OS)
+            jsl   ReplicateROMBanks
+
+            plx                               ; X = memory manager user ID
             lda   #VERTICAL_MIRRORING         ; The reset code sets it again (MMC1 control register)
             jsr   NES_StartUp
 
@@ -40,6 +47,9 @@
             cmp   #USER_SAYS_RESET
             bne   quit
 
+            stz   wipeHold                    ; No wipe or dialogue box from before the reset
+            stz   wipeLen
+            stz   dlgSplitLine
             jsr   NES_WarmBoot
             bra   :start
 
@@ -77,6 +87,208 @@ PREF_FILENAME strl '1/ff1.prefs'
 InitPlayfield
             jmp   SetDefaultPalette
 
+; The ROM's fades, on the CLUT: each slot 1-15 fades from the NES color it stands for (FIXED_NES), by the ROM's
+; rule, and palette RAM keeps the fade's base palette, so there is no remap.  The ROM passes k, the step, and
+; the kind (support.s):
+;
+; * CyclePalettes (shops, menus, map transitions; sprites are off): t = hue + k.  Out, the slot shows its
+;   brightness | t, black from t = $D; in, its brightness | ($C - k) until t >= $C, then its own color.
+;   (PalCycDraw_GS, PalCycEnd_GS)
+; * BattleFadeOut: shade k, brightness b: hue | (b - k) while k <= b, then black.  (BtlShade_GS)
+;
+; When a fade out is over, the slots are black until a render has drawn the screen blank (PalCycPost) or a
+; fade in starts.  PRE_RENDER, after ApplyPaletteChange (jsl).
+            mx    %00
+PalCycApply
+            phb
+            phk
+            plb
+            lda   palCycOn
+            and   #$0007
+            bne   *+5
+            brl   :off
+            sta   palCycT
+            lda   palCycStep
+            and   #$00FF
+            xba
+            ora   palCycT
+            cmp   palCycCur                  ; (the step and direction applied)
+            beq   :done
+            sta   palCycCur
+            sep   #$30
+            mx    %11
+            lda   palCycStep
+            asl
+            asl
+            asl
+            asl
+            sta   palCycK16                  ; k << 4: the shades' brightness steps
+            ldy   #0
+:slot       lda   palCycOn
+            and   #$04
+            beq   :cycle
+            lda   FIXED_NES,y                ; A shade: brightness - k, black past 0
+            and   #$30
+            cmp   palCycK16
+            bcc   :black
+            lda   FIXED_NES,y
+            sec
+            sbc   palCycK16
+            bra   :set
+:cycle      lda   FIXED_NES,y
+            and   #$0F
+            clc
+            adc   palCycStep
+            sta   palCycT                    ; t
+            lda   palCycOn
+            and   #$02
+            bne   :in
+            lda   palCycT
+            cmp   #$0D
+            bcc   :hue
+:black      lda   #$0F                       ; black (out past $C, or a shade past 0)
+            bra   :set
+:in         lda   palCycT
+            cmp   #$0C
+            bcc   :inhue
+            lda   FIXED_NES,y                ; in, back to its color
+            bra   :set
+:inhue      lda   #$0C
+            sec
+            sbc   palCycStep
+:hue        sta   palCycT
+            lda   FIXED_NES,y
+            and   #$30
+            ora   palCycT
+:set        asl
+            tax
+            rep   #$20
+            mx    %01
+            lda   NES_IIGS,x
+            pha
+            tya
+            asl
+            tax
+            pla
+            stal  SHR_PALETTES+2,x
+            sep   #$20
+            mx    %11
+            iny
+            cpy   #15
+            bcc   :slot
+            rep   #$30
+            mx    %00
+:done       plb
+            rtl
+
+:off        lda   palCycCur
+            beq   :done
+            bit   #$0002
+            beq   :out
+            jsr   palCycRestore              ; After a fade in: the CLUT back now
+            bra   :done
+:out        bit   #$0080                     ; After a fade out: black (the ROM's last step is), once; PalCycPost
+            bne   :done                      ; restores the CLUT
+            ora   #$0080
+            sta   palCycCur
+            ldx   #0
+            txa
+:black16    stal  SHR_PALETTES+2,x
+            inx
+            inx
+            cpx   #30
+            bcc   :black16
+            bra   :done
+
+; POST_RENDER (jsl): after a fade out, restore the CLUT once a render has drawn the screen blank.  The ROM
+; turns the screen off before PalCycEnd_GS, so a render that latched it off is the first that doesn't show
+; the faded screen; restoring the CLUT before that render has drawn it would show the old screen in its
+; colors until then.
+            mx    %00
+PalCycPost
+            phb
+            phk
+            plb
+            lda   palCycCur
+            beq   :done
+            lda   palCycOn
+            and   #$0007
+            bne   :done                      ; (still fading)
+            ldal  _ppumask                   ; (latched for this render)
+            and   #NES_PPUMASK_BG+NES_PPUMASK_SPR
+            bne   :done
+            jsr   palCycRestore
+:done       plb
+            rtl
+
+; The fixed colors back in slots 1-15.  DBR = K.
+palCycRestore
+            stz   palCycCur
+            ldx   #0
+:clut       lda   FIXED_CLUT,x
+            stal  SHR_PALETTES+2,x
+            inx
+            inx
+            cpx   #30
+            bcc   :clut
+            rts
+
+palCycOn    ENT                              ; support.s, once a frame of a fade: bit 0 = fading, bit 1 = in
+            dw    0
+palCycStep  ENT                              ; the steps taken (k)
+            dw    0
+palCycCur   dw    0                          ; applied: palCycOn | k << 8 (0 = none)
+palCycT     dw    0
+palCycK16   dw    0
+
+; The GAME menu (CONFIG_GAME_MENU).  The values are the CFG_GAME_* words (Hooks.s), applied by FF1_ApplyConfig.
+GAME_TITLE_STR      str 'GAME'
+GAME_WIPE_STR       str 'AREA TRANSITION'
+GAME_BOX_STR        str 'TEXT BOX ANIM'
+GAME_ON_STR         str 'ON'
+GAME_OFF_STR        str 'OFF'
+
+GAME_CONFIG  dw   GAME_TITLE_STR
+             dw   DRIVERS_CONFIG        ; previous menu item
+             dw   CREDITS_CONFIG        ; next menu item
+
+             dw   2
+             dw   GAME_ITEM_WIPE
+             dw   GAME_ITEM_BOX
+
+GAME_ITEM_WIPE dw RADIO
+             dw   0                     ; previous control
+             dw   GAME_ITEM_BOX         ; next control
+             dw   3,2
+             dw   GAME_WIPE_STR
+             dw   config_game_start+CFG_GAME_SKIPWIPE
+             dw   2
+             dw   0,GAME_ON_STR,0
+             dw   1,GAME_OFF_STR,0
+
+GAME_ITEM_BOX dw  RADIO
+             dw   GAME_ITEM_WIPE
+             dw   0
+             dw   3,7
+             dw   GAME_BOX_STR
+             dw   config_game_start+CFG_GAME_SKIPBOX
+             dw   2
+             dw   0,GAME_ON_STR,0
+             dw   1,GAME_OFF_STR,0
+
+; Apply the GAME menu's values (CONFIG_APPLY_HOOK): Y = config_game_start, 16-bit registers, DBR = this bank
+FF1_ApplyConfig
+            lda:  CFG_GAME_SKIPWIPE,y
+            sta   skipWipe
+            lda:  CFG_GAME_SKIPBOX,y
+            sta   skipBox
+            rtl
+
+skipWipe    ENT                             ; Non-zero: no map transition wipe (WipeOpen_GS / WipeClose_GS)
+            dw    0
+skipBox     ENT                             ; Non-zero: the dialogue box opens and closes at once
+            dw    0
+
             mx    %00
 
 ; The dialogue box.  On the NES it is a raster split: the lines from the top down to the box's bottom show
@@ -105,8 +317,23 @@ dlgTarget   dw    0
 ; band, timed with loops: the band opens from the middle of the screen (entering a map) or closes to it
 ; (leaving one), 2 lines a frame on each side, while the map stays still (and the sprites are cleared).
 ; WipeBand_GS (support.s) records the band; the render screen draws, when it moved, the map's lines that it
-; uncovered and blank lines where it shrank (PPU_SetBackground off).  The first render of a wipe draws the
-; whole screen; the engine redraws everything once it is over.
+; uncovered and blank lines where it shrank (PPU_SetBackground off).  The engine redraws everything once it
+; is over.
+;
+; The game loads the next map between the two wipes, which takes the ROM many VBLs, and the renderer needs
+; time of its own to draw that map into the PEA field.  So the ROM waits for the renderer twice
+; (WipeSync_GS): at the end of the close, until the screen is completely blank, before it starts loading;
+; and before the open, until a render has drawn the new map and its palette into the PEA field, with the screen
+; still blank.  It sets wipeHold and a new wipeSeq; a render that latched them draws a blank screen
+; and then sets wipeDone to the wipeSeq it latched.  (A number, not a flag: a render that started before
+; the request doesn't have the last tile writes.)  While the game loads, with the background off, the screen
+; stays blank.
+wipeHold    ENT                             ; Non-zero: the screen must be blank
+            dw    0
+wipeSeq     ENT                             ; The last WipeSync_GS request (1 byte, wraps)
+            dw    0
+wipeDone    ENT                             ; The last one a render has finished
+            dw    0
 wipeTop     ENT                             ; tmp+4: the band's first NES line + 11
             dw    0
 wipeLen     ENT                             ; tmp+5: its lines (0 = no wipe)
@@ -116,14 +343,17 @@ wipeFrame   ENT                             ; Non-zero: this NES frame made a wi
 wipeLatchTop dw   0                         ; Latched for the render
 wipeLatchLen dw   0
 wipeActive  dw    0                         ; Non-zero: the screen shows the band wipeT - wipeB, blank around it
+                                            ; (all of it if they are equal)
 wipeT       dw    0                         ; (screen lines)
 wipeB       dw    0
 wipeNewT    dw    0
 wipeNewB    dw    0
 wipeFirst   dw    0                         ; (scratch)
-wipeRestart ENT                             ; Non-zero: a wipe started (StartScreenWipe) since the last latch
+wipeRestart ENT                             ; Non-zero: a closing wipe started since the last latch
             dw    0
 wipeLatchRestart dw 0
+wipeLatchHold dw  0
+wipeLatchSeq dw   0
 
 ; The scroll lock (CUSTOM_PPU_SCROLL_LOCK_ADDR, see ppu/ppu_api.s), with interrupts off: latch the dialogue
 ; split and the wipe band for this render; the engine latches the scroll register itself
@@ -143,6 +373,10 @@ FF1_LatchDialog ENT
             lda   wipeRestart
             sta   wipeLatchRestart
             stz   wipeRestart
+            lda   wipeHold
+            sta   wipeLatchHold
+            lda   wipeSeq
+            sta   wipeLatchSeq
             plb
             clc                             ; The scroll is the register's
             rtl
@@ -153,26 +387,52 @@ FF1_RenderScreen ENT
             phb
             phk
             plb
-            lda   wipeLatchLen
-            beq   :nowipe
-            lda   wipeLatchRestart          ; A new wipe: its first band is drawn on a blank screen
+            lda   wipeLatchRestart          ; A closing wipe: whatever is on the screen isn't a wipe's
             beq   *+5
             stz   wipeActive
+            lda   wipeLatchHold
+            bne   :hold
+            lda   wipeLatchLen
+            beq   *+5
             brl   :wipe
 
-; No band: a wipe that just ended or is about to start, with the background off (it closed; the next one
-; will open), leaves a blank screen.  The engine redraws everything at the next render.
-:nowipe     lda   wipeActive
-            ora   wipeLatchRestart
+; No band.  After a wipe closed, the screen stays blank until the next one opens, with the background off.
+; Once the background is on, the wipe is over: the engine redraws everything at the next render.
+            lda   wipeActive
             beq   :nowiped
-            stz   wipeActive
             ldal  _ppumask
             and   #NES_PPUMASK_BG
-            bne   :wover
-            lda   #0
+            beq   :hold
+            stz   wipeActive
+            brl   :done
+
+; The whole screen blank: only the band that is left, when a wipe is on the screen; nothing, when it is blank
+; already (unless something else asked for a refresh, e.g. the configuration screen drew over it).  The ROM
+; may be waiting for this render (WipeSync_GS).
+:hold       lda   wipeActive
+            beq   :hall
+            lda   wipeT
+            cmp   wipeB
+            bne   :hband
+            lda   DirtyBits
+            bit   #DIRTY_BIT_BG0_REFRESH
+            beq   :hdone
+:hall       lda   #0
             ldx   ScreenHeight
-            jsr   :wblank
-:wover      brl   :done
+            bra   :hdraw
+:hband      ldx   wipeB
+:hdraw      jsr   :wblank
+            jsr   :wrestore
+            lda   #1
+            sta   wipeActive
+            stz   wipeT                     ; No band
+            stz   wipeB
+:hdone      lda   wipeLatchSeq
+            sta   wipeDone
+            plb
+            lda   #0                        ; (nothing to refresh: see :hold)
+            sec
+            rtl
 :nowiped
             lda   dlgLatchLine
             bne   :box
@@ -236,11 +496,11 @@ FF1_RenderScreen ENT
 
             lda   wipeActive
             beq   :wfull
-            lda   wipeT                     ; Only a band that moved inside the old one, or around it, is
-            cmp   wipeB                     ; drawn by its edges
-            beq   :wfull
-            lda   wipeNewT
-            cmp   wipeNewB
+            lda   wipeT
+            cmp   wipeB
+            beq   :wopen                    ; The screen is blank: only the band is drawn
+            lda   wipeNewT                  ; Only a band that moved inside the old one, or around it, is
+            cmp   wipeNewB                  ; drawn by its edges
             beq   :wfull
             cmp   wipeB
             bcs   :wfull
@@ -271,10 +531,13 @@ FF1_RenderScreen ENT
             jsr   :wblank
             bra   :wsave
 
-:wfull      lda   #0                        ; The whole screen: blank, then the band
+:wfull      lda   #0                        ; The whole screen: blank lines around the band, and the band
+            ldx   wipeNewT
+            jsr   :wblank
+            lda   wipeNewB
             ldx   ScreenHeight
             jsr   :wblank
-            lda   wipeNewT
+:wopen      lda   wipeNewT
             ldx   wipeNewB
             jsr   :wmap
             lda   #1
@@ -283,9 +546,14 @@ FF1_RenderScreen ENT
             sta   wipeT
             lda   wipeNewB
             sta   wipeB
-            lda   #1                        ; Leave the background on for the rest of the render
-            jsl   PPU_SetBackground
+            jsr   :wrestore
             brl   :done
+
+; The background as the render latched it, for the rest of the render
+:wrestore   ldal  _ppumask
+            and   #NES_PPUMASK_BG
+            jsl   PPU_SetBackground
+            rts
 
 ; A = an NES line - (11 + y_offset) as a screen line, clipped to 0 - ScreenHeight
 :clip       bpl   *+5
@@ -357,4 +625,5 @@ FF1_RenderScreen ENT
             put    ../../core/Graphics.s
             put    ../../core/Math.s
             put    ../../core/Memory.s
+            put    ../../core/blitter/BuildLite.s
 ; AUTOINC:END

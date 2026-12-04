@@ -328,6 +328,14 @@ function transitionsSource(r) {
   for (let row = 0; row < 4; row++) {
     out.push(`            db    ${r.toSlot.slice(row * 16, row * 16 + 16).map((s) => hex2(s)).join(',')}   ; $${row}0-$${row}F`);
   }
+  // For the game's CLUT effects (FF1's palette cycling fades, Main.s): the NES color each slot stands for, and
+  // the IIgs version of every NES color
+  out.push('', '; The NES color of each slot (slots 1-15)', `FIXED_NES   db    ${r.order.map(hex2).join(',')}`);
+  out.push('', '; The IIgs version of each NES color', 'NES_IIGS');
+  const iigs = nesIIgsPalette();
+  for (let row = 0; row < 8; row++) {
+    out.push(`            dw    ${iigs.slice(row * 8, row * 8 + 8).map(hex4).join(',')}   ; ${hex2(row * 8)}-${hex2(row * 8 + 7)}`);
+  }
   out.push('');
   return out;
 }

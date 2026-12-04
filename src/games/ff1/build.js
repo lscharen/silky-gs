@@ -12,8 +12,8 @@
  * 2. Convert the disassembly with the shims (tools/convert.js).
  * 3. Generate the palette management (palettes.s, pal_transitions.s, pal_defs.s): the fixed palette mode,
  *    15 IIgs colors chosen for all of the game's colors (tools/colors.js), scripts/generate-fixed-palette.js.
- * 4. Assemble the game, then take the zeros out of the load file (scripts/omf-compact.js), with the PPU
- *    memory (PPURAM) and tiledata (CHRDATA) segments as whole banks.
+ * 4. Assemble the game, then take the zeros out of the load file (scripts/omf-compact.js), with the
+ *    blitter banks (PPU1, PPU2), PPU memory (PPURAM) and tiledata (CHRDATA) segments as whole banks.
  * 5. Check the assembled banks against the original, but for the shims (tools/verify.js).
  */
 
@@ -40,6 +40,6 @@ generateFixedPalette({
 });
 
 assembleGame(__dirname, 'Master.s');
-compactGame(__dirname, 'Master.s', ['PPURAM', 'CHRDATA']);
+compactGame(__dirname, 'Master.s', ['PPU1', 'PPU2', 'PPURAM', 'CHRDATA']);
 
 if (!verifyRom()) process.exit(1);

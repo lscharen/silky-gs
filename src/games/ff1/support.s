@@ -13,6 +13,13 @@ wipeTop     EXT                               ; Main.s: the map transition wipe'
 wipeLen     EXT
 wipeFrame   EXT
 wipeRestart EXT
+wipeHold    EXT                               ; Main.s: the ROM waits for the renderer (WipeSync_GS)
+wipeSeq     EXT
+wipeDone    EXT
+skipWipe    EXT                               ; Main.s: the GAME menu's options
+skipBox     EXT
+palCycOn    EXT                               ; Main.s: the palette cycling fade (PalCycApply)
+palCycStep  EXT
 
 ; WaitForVBlank ($FEA8): on the NES it enables the NMI and spins; the NMI handler ($FE9C) writes
 ; soft2000 to PPUCTRL, reads PPUSTATUS, drops its RTI frame and returns to WaitForVBlank's caller.  Here
@@ -142,9 +149,23 @@ SwapStatByte_GS
 ; after this).  Record the split instead (FF1_RenderScreen, Main.s, draws it): the first line of the map,
 ; and the box's nametable.  dlgFrame keeps the split for the render at the end of this frame (see
 ; WaitForVBlank_GS).  Returns X = Y = 0, as the loops left them.
+;
+; With the TEXT BOX ANIM option off, the box is either completely open, or gone.
 DialogSplit_GS
-            lda   $1B                         ; tmp+11: the box's height - 8
-            clc
+            ldal  skipBox
+            beq   :anim
+            lda   $1B
+            cmp   #$5E
+            lda   #$60                        ; (keeps C) Open: the full height
+            bcs   :height
+            lda   #0                          ; Closing: no split, from this frame on
+            stal  dlgSplitLine
+            stal  dlgFrame
+            ldx   #0
+            ldy   #0
+            rts
+:anim       lda   $1B                         ; tmp+11: the box's height - 8
+:height     clc
             adc   #9                          ; the map's first line
             bcc   :line
             lda   #$FF
@@ -156,6 +177,272 @@ DialogSplit_GS
             stal  dlgFrame
             ldx   #0
             ldy   #0
+            rts
+
+; New Game ($C0B1): jsr NewGamePartyGeneration.  With DEBUG_PARTY (Config.s), the classes and the names come from
+; debugPartyTbl instead; NewGame_LoadStartingStats, next, sets the rest.  It leaves the PPU off and the audio on, as
+; the party generation does.
+PartyGen_GS
+            DO    1-DEBUG_PARTY
+            jmp   NewGamePartyGeneration
+            FIN
+            DO    DEBUG_PARTY
+            lda   #0
+            jsr   STA_2001
+            lda   #$0F
+            jsr   STA_4015
+            ldx   #0
+            ldy   #0
+:char       lda   #6                          ; The class, the ailments and the name
+            sta   $10
+:byte       lda   debugPartyTbl,x
+            sta   ch_class,y
+            inx
+            iny
+            dec   $10
+            bne   :byte
+            tya                               ; The next character: $40 bytes each
+            clc
+            adc   #$40-6
+            tay
+            bne   :char
+            rts
+
+; Class (0 = fighter, thief, black belt, red mage, white mage, black mage), ailments, name ($8A = A)
+debugPartyTbl
+            db    0,0,$8F,$92,$90,$91         ; FIGH
+            db    2,0,$8B,$8B,$8E,$95         ; BBEL
+            db    4,0,$A0,$96,$8A,$90         ; WMAG
+            db    5,0,$8B,$96,$8A,$90         ; BMAG
+            FIN
+
+; The battle screen's lower boxes (the message buffer, from tile row 18).  Their strings are two rows high, with an
+; empty top row (the kana's accents), so there was an empty row under the box's top border.  Without it, the text
+; is next to the border and every box has one row less.  The boxes that started in row 1 of the buffer or below
+; are also one row higher: the menus start in row 0, over the bottom border of the enemies' box, and the pop-up
+; boxes are in rows 0 - 2, 3 - 5 and 6 - 8, the last one of the screen.  The bottom message is a row higher
+; still without a defender's box (its top left corner, in row 3 of the buffer).
+
+; DrawBattleBox ($F59E): ldy btl_msgdraw_y.  Keeps X.
+battleShift   equ   $0808                     ; The rows the box is moved up (scratch, bank $00)
+BattleBoxY_GS
+            ldy   #0
+            lda   btl_msgdraw_y
+            beq   :shift
+            iny
+            cmp   #7                          ; The bottom message
+            bne   :shift
+            lda   btl_msgbuffer+$61
+            cmp   #$F7
+            beq   :shift
+            iny
+:shift      tya
+            sta   battleShift
+            eor   #$FF
+            sec
+            adc   btl_msgdraw_y               ; Y - the shift
+            tay
+            rts
+
+; DrawBattleBox ($F5BA): lda btl_msgdraw_height
+BattleBoxH_GS
+            lda   btl_msgdraw_height
+            dec
+            rts
+
+; DrawBattleString ($F9AE): ldy btl_msgdraw_y, the row of the string's top row, for the last box drawn.  Keeps X.
+BattleTextY_GS
+            lda   battleShift
+            eor   #$FF
+            clc
+            adc   btl_msgdraw_y               ; Y - the box's shift - 1
+            tay
+            rts
+
+; DrawBattleString ($F9CA): sta ($8A),y / iny / inx / inx, a tile of the top row: an empty one is not drawn, as it
+; can be over the box's border
+BattleTextTop_GS
+            cmp   #$FF
+            beq   :skip
+            sta   ($8A),y
+:skip       iny
+            inx
+            inx
+            rts
+
+; The party's status text ($AAAA, bank $0C): jsr WaitForVBlank_L, with its PPU address in $88: one row higher
+StatusAddr_GS
+            lda   $88
+            sec
+            sbc   #$20
+            sta   $88
+            lda   $89
+            sbc   #0
+            sta   $89
+            jmp   WaitForVBlank_L
+
+; The battle menus' cursors ($9A31, $9BFD, $9C0B, bank $0C): sta btlcurs_positions-1,y.  Y is the 1-based index of an
+; X (odd) or a Y (even) position.
+CursorUp16_GS
+            pha
+            tya
+            lsr
+            pla
+            bcs   CursorSta_GS
+            sbc   #8-1                        ; (carry clear)
+            bra   CursorY_GS
+CursorUp8_GS
+            pha
+            tya
+            lsr
+            pla
+            bcs   CursorSta_GS
+CursorY_GS  sec
+            sbc   #8
+CursorSta_GS
+            sta   btlcurs_positions-1,y
+            rts
+
+; The magic menu's cursor ($9C4F, bank $0C): sta btlcursspr_y
+CursorMagic_GS
+            sec
+            sbc   #16
+            sta   btlcursspr_y
+            rts
+
+; DrawMainItemBox ($B8F2, bank $0E): jmp DrawBox.  X = the box * 4: the title (7) and the description (8) have no
+; empty row under their top border.
+MenuDrawBox_GS
+            cpx   #7*4
+            bcc   :box
+            cpx   #9*4
+            bcc   DrawBoxTight_GS
+:box        jmp   DrawBox
+
+; DrawBox for a box without an empty row under its top border: the text is one row higher
+DrawBoxTight_GS
+            jsr   DrawBox
+            dec   dest_y
+            rts
+
+; The equip menus' cursor ($BEC1, bank $0E): sta spr_y / jmp DrawCursor.  X = the slot * 2, 4 slots for a character:
+; character n's are n rows higher.
+EquipCursor_GS
+            sta   spr_y
+            txa
+            and   #$18                        ; The character * 8
+            eor   #$FF
+            sec
+            adc   spr_y
+            sta   spr_y
+            jmp   DrawCursor
+
+; DrawEquipMenuStrings ($ED01): sta dest_y / lda #BANK_ITEMS.  Y = the slot * 2.
+EquipRow_GS
+            sta   dest_y
+            tya
+            lsr
+            lsr
+            lsr                               ; The character
+            eor   #$FF
+            sec
+            adc   dest_y
+            sta   dest_y
+            lda   #BANK_ITEMS
+            rts
+
+; LoadShopBoxDims ($AA54, bank $0E): sta box_ht / lda #$0E.  X = the box: the command box (3) and the gold box (4)
+; have one row less.
+ShopBoxH_GS
+            cpx   #3
+            bcc   *+4
+            sbc   #1                          ; (carry set)
+            sta   box_ht
+            lda   #$0E
+            rts
+
+; DrawShopBox ($AA3E, bank $0E): jmp DrawBox
+ShopDrawBox_GS
+            cpx   #3
+            bcs   DrawBoxTight_GS
+            jmp   DrawBox
+
+; CommonShopLoop ($A931, bank $0E): jsr ShopFrame.  The command box's cursor (at X = $28) is one row higher; its
+; position is loaded again for every frame.
+ShopCursor_GS
+            lda   shopcurs_x
+            cmp   #$28
+            bne   :frame
+            lda   shopcurs_y
+            sbc   #8                          ; (carry set)
+            sta   shopcurs_y
+:frame      jmp   $A727                       ; ShopFrame: a bank $0E address, not defined in the other banks
+
+; DrawMainMenuCharBoxBody ($B984, bank $0E): lda #>str_buf / sta text_ptr+1; and the text one row higher
+CharBoxText_GS
+            dec   dest_y
+            lda   #>str_buf
+            sta   text_ptr+1
+            rts
+
+; DrawMainMenuSubCursor ($B7B5, bank $0E): sta spr_y / jmp DrawCursor, the lower characters' ($80) one row higher
+SubCursor_GS
+            cmp   #$80
+            bcc   *+4
+            lda   #$78
+            sta   spr_y
+            jmp   DrawCursor
+
+; DrawMainMenuCursor ($B7BF, bank $0E): sta spr_y / lda #$10, one row higher
+MenuCursor_GS
+            sec
+            sbc   #8
+            sta   spr_y
+            lda   #$10
+            rts
+
+; ShowDialogueBox ($D606): lda #53 / sta sq2_sfx / lda #$8E / jsr DialogueBox_Sfx, the sweep up of the opening
+; box.  When the box pops open: the menu cursor's sound instead (PlaySFX_MenuMove, $AD9D in bank $0E).
+DlgOpenSfx_GS
+            ldal  skipBox
+            bne   :pop
+            lda   #53
+            sta   sq2_sfx
+            lda   #$8E
+            jmp   DialogueBox_Sfx
+:pop        lda   #%01111010
+            jsr   STA_4004
+            lda   #%10011011
+            jsr   STA_4005
+            lda   #$20
+            jsr   STA_4006
+            lsr
+            jsr   STA_4007
+            sta   sq2_sfx                     ; $10 frames
+            rts
+
+; ShowDialogueBox ($D615): lda #$08 / sta tmp+11, the height the box starts to open at.  It grows by 2 up to
+; $60: starting at $5E, the loop does one frame.
+DlgOpenStart_GS
+            ldal  skipBox
+            beq   :anim
+            lda   #$5E
+            bra   :set
+:anim       lda   #$08
+:set        sta   $1B
+            rts
+
+; ShowDialogueBox ($D689): lda #37 / sta sq2_sfx / lda #$95 / jsr DialogueBox_Sfx, the sweep down of the closing
+; box.  When it closes at once: no sound, and the height the closing loop stops after ($12: one frame).
+DlgCloseSfx_GS
+            ldal  skipBox
+            bne   :pop
+            lda   #37
+            sta   sq2_sfx
+            lda   #$95
+            jmp   DialogueBox_Sfx
+:pop        lda   #$12
+            sta   $1B
             rts
 
 ; ScreenWipeFrame ($D748): the map transition wipe.  The NES turns the background off, burns tmp+4
@@ -173,33 +460,179 @@ WipeBand_GS
             stal  wipeLen
             lda   #1
             stal  wipeFrame
+            lda   #0                          ; (after wipeLen: the render has the band to draw)
+            stal  wipeHold
             ldx   #0
             rts
 
-; StartScreenWipe ($D79D): lda #$F8 / ldx #0 (then the OAM clear), at the start of every wipe, closing or
-; opening.  Note it: the render draws a wipe's first band on a blank screen (a wipe that opens right after
-; one that closed would otherwise look like the same wipe going on).
-WipeStart_GS
+; Wait for the renderer: hold the screen blank, and yield frames until a render that latched this request is
+; finished (see wipeHold, Main.s).  It has then drawn everything the game wrote to the PPU before this into the
+; PEA field, too.  wipeHold stays set.  The sprites must be hidden.  A and P are changed, X and Y kept.
+WipeSync_GS
+            lda   #0                          ; No band
+            stal  wipeLen
+            stal  wipeFrame
             lda   #1
-            stal  wipeRestart
+            stal  wipeHold
+            ldal  wipeSeq
+            inc
+            stal  wipeSeq
+:wait       jsr   WaitForVBlank_GS            ; A frame (with the NMI on: the runtime only runs frames then)
+            ldal  wipeDone
+            cmpl  wipeSeq
+            bne   :wait
+            rts
+
+; Hide the sprites (StartScreenWipe's loop)
+WipeHideSprites_GS
             lda   #$F8
             ldx   #0
+:loop       sta   oam,x
+            inx
+            bne   :loop
             rts
 
-; ScreenWipe_Finalize ($D723): sta $2001, with $1E after a wipe opened and $00 after one closed.  On the NES the
-; screen is black from then on while the next map loads, which often takes no frame: here the last band would
-; stay on the screen until the next render.  So after closing, end the band and yield a frame (the render
-; blanks the screen: FF1_RenderScreen).  A and the flags are kept.
-WipeEnd_GS
+; ScreenWipe_Open ($D6DC): jsr StartScreenWipe, when the new map is in the nametables and the palette in
+; palette RAM, with the PPU off.  Wait until the renderer has drawn the map into the PEA field, with the screen
+; blank; the background is on in PPUMASK, as the palette code only applies a palette with it on.
+; Then the wipe; or, with the AREA TRANSITION option off, show the map at once (one frame's palette and scroll, as
+; ScreenWipeFrame_Prep does at every frame of the wipe) and return from ScreenWipe_Open, with no sound.
+WipeOpen_GS
+            jsr   WipeHideSprites_GS
+            lda   #$1E
             jsr   STA_2001
-            php
+            jsr   WipeSync_GS
+            ldal  skipWipe
+            bne   :skip
+            jmp   StartScreenWipe
+:skip       jsr   WaitForVBlank_GS
+            jsr   ScreenWipeFrame_Prep
+            lda   #0
+            stal  wipeHold
+            pla                               ; Return from ScreenWipe_Open
+            pla
+            lda   #0
+            rts
+
+; ScreenWipe_Close ($D701): jsr StartScreenWipe.  With the AREA TRANSITION option off: hide the sprites, stop the sound
+; (the wipe silences the music too, until the next map's starts), blank the screen and return from
+; ScreenWipe_Close, with the PPU off.
+WipeClose_GS
+            lda   #1
+            stal  wipeRestart
+            ldal  skipWipe
+            bne   :skip
+            jmp   StartScreenWipe
+:skip       jsr   WipeHideSprites_GS
+            lda   #0
+            jsr   STA_4015
+            jsr   WipeBlank_GS
+            pla                               ; Return from ScreenWipe_Close
+            pla
+            lda   #0
+            rts
+
+; The PPU off, and wait until the screen is completely blank, so it is while the next map loads (which often
+; takes the ROM many VBLs without a frame).  The render keeps it blank while the background is off.
+WipeBlank_GS
+            lda   #0
+            jsr   STA_2001
+            jsr   WipeSync_GS
+            lda   #0
+            stal  wipeHold
+            rts
+
+; ScreenWipe_Finalize ($D723): sta $2001, with $1E after a wipe opened and $00 after one closed.  (The code after
+; it loads A.)
+WipeEnd_GS
             cmp   #0
-            bne   :open
+            beq   WipeBlank_GS
+            jmp   STA_2001
+
+; CyclePalettes ($D946), the fade in and out of shops, menus and some map transitions: every 4 frames it steps
+; the hue of each background color (out: up, until black; in: from $xC down to the color).  A new palette in
+; palette RAM on every step would remap the fixed palette's slots and redraw the background each time, so here
+; the step goes to Main.s instead (palCycOn, palCycStep), and PalCycApply fades the CLUT's slots the same way.
+; Sprites are off during the fade.
+;
+; In place of jsr PalCyc_DrawPalette ($D962), once a frame.  CyclePalettes' frame counter is on the stack, under
+; the return address: one step is taken every 4 frames, from frame 4.  A fade in also loads its target palette
+; into palette RAM on its first frame (frame 1), for the new screen: what it ends with on the NES.
+PalCycDraw_GS
+            lda   3,s                         ; The frame counter
+            lsr
+            lsr
+            stal  palCycStep                  ; The steps taken (first: palCycApply reads it when palCycOn is set)
+            lda   palcyc_mode
+            and   #$01                        ; Bit 0: in
+            asl
+            ora   #$01
+            stal  palCycOn                    ; Bit 0: fading, bit 1: in
+            cmp   #$03
+            bne   :done
+            lda   3,s
+            cmp   #1
+            bne   :done
+            jsr   LDA_2002                    ; The fade in's first frame: its target, as PalCyc_GetInitialPal
+            lda   #$3F                        ; chooses it, to $3F00-$3F0F
+            jsr   STA_2006
+            lda   #$00
+            jsr   STA_2006
+            ldx   #0
+            lda   palcyc_mode
+            and   #$02                        ; A standard map, in a room: inroom_pal
+            beq   :cur
+            lda   inroom
+            beq   :cur
+:inroom     lda   inroom_pal,x
+            jsr   STA_2007
+            inx
+            cpx   #$10
+            bcc   :inroom
+            bra   :off
+:cur        lda   cur_pal,x
+            jsr   STA_2007
+            inx
+            cpx   #$10
+            bcc   :cur
+:off        jsr   LDA_2002                    ; The PPU address off the palettes, as PalCyc_DrawPalette does
+            lda   #$3F
+            jsr   STA_2006
+            lda   #$00
+            jsr   STA_2006
+            jsr   STA_2006
+            jsr   STA_2006
+:done       rts
+
+; BattleFadeOut ($ABC4): 4 shades to black, each one by FadeOutOneShade (every color one brightness step down,
+; then $0F) and 3 frames.  The CLUT does the shades instead (Main.s, PalCycApply), so palette RAM keeps the
+; battle's colors: no remap and redraw at each shade, and the last shade blacks the screen at once, even if a
+; render is still drawing sprites when the ROM loads the next screen's CHR-RAM.
+;
+; In place of jsr FadeOutOneShade ($ABCC): the shade, 1 - 4 ($68B4 counts down from 4).
+BtlShade_GS
+            lda   #5
+            sec
+            sbc   $68B4
+            stal  palCycStep
+            lda   #$05                        ; Fading, by shades
+            stal  palCycOn
+            rts
+
+; In place of dec $68B4 ($ABD2), before bne :Loop: after the last shade, the fade is over (the CLUT stays black
+; until the screen is blank or the next fade in).  Z as the dec sets it.
+BtlShadeDec_GS
+            dec   $68B4
+            bne   :rts
+            lda   #0
+            stal  palCycOn
+:rts        rts
+
+; CyclePalettes' exit, in and out ($D97F: jmp SwapPRG_L, A = the bank): the fade is over.  Main.s restores the
+; CLUT: after a fade in at once, after a fade out once the screen is off.
+PalCycEnd_GS
             pha
             lda   #0
-            stal  wipeLen                     ; No band
-            stal  wipeFrame
-            jsr   WaitForVBlank_GS            ; A frame (with the NMI on: the runtime only runs frames then)
+            stal  palCycOn
             pla
-:open       plp
-            rts
+            jmp   SwapPRG_L

@@ -10,13 +10,20 @@ ROMBase     EXT
             put   xbank_0B.s                  ; The other banks' labels (generated)
             put   Config.s
 
+ROM_BASE_BANK equ 0                               ; bank_0F.s: 1 = with the IRQ vector
+
             put   ../../ppu/ppu_reg_vars_ext.s
             ds    $3000-*
 ; The support area: the register hooks, the fixed bank's helpers and the game's support code are at the
 ; same address in every bank (the fixed bank calls them); then this bank's own helpers
+; The support code is copied from bank $00 at start-up (rom/rom_banks.s): the dum has its labels, not its bytes
+            dum   $3000
             put   ../../rom/rom_inject.s
             put   helpers_0F.s
             put   support.s
+ROMSharedEnd
+            dend
+            ds    ROMSharedEnd-*
             put   helpers_0B.s
 
             ds    $6000-*
@@ -27,4 +34,7 @@ ROMBase     EXT
             ds    $C000-*
 
 ; The fixed bank ($C000-$FFFF)
+            dum   $C000                       ; (copied from bank $00 at start-up, like the support code)
             put   bank_0F.s
+            dend
+            ds    65536-*
