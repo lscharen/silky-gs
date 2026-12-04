@@ -31,7 +31,8 @@ GQ_BYTES    equ   {GQ_ROWS*GQ_PITCH2}
 GQ_PITCH2X2 equ   {GQ_PITCH2*2}
 GQ_MAXREC   equ   64                        ; One record per OAM entry
 GQ_TALL     equ   $8000                     ; 8x16 sprite
-GQ_MAXCELLS equ   {GQ_MAXREC*6*2}+GRID_MAX_BG_TILES+{GRID_MAX_METATILES*4}  ; old + new sprite cells, BG, metatiles
+GQ_MAXCELLS equ   {GQ_ROWS*{GRID_COLS+1}}  ; Every cell of the padded grid: a cell is listed on its first touch only,
+                                            ; and only gqExposeOp / gqClearOp zero it, before gqSwap empties the list
 GQ_ENTRY    equ   6                         ; ldy #cell / jsr gqCellOp
 GQ_CODEBYTES equ  {GQ_MAXCELLS+1}*GQ_ENTRY  ; +1 entry for the RTS
 GQ_RENTRY   equ   6                         ; ldy #cell / jsr gqR8_n|gqR16_n

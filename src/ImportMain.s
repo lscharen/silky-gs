@@ -18,4 +18,9 @@ config_joy_cx           EXT
 config_joy_cy           EXT
 config_joy_sens         EXT
 
+T2IDX                   EXT   ; core/LongData.s: tables the engine reads only with long addressing
+T2BIT                   EXT
+TILE_MASK               EXT
+TILE_REVERSE            EXT
+
 ppumask_override        EXT   ; rom/scaffold.s: PPUMASK bits the runtime overrides (RenderLatch)

@@ -10,12 +10,12 @@
 ; per line) are in core/Data.s: the renderers read them with 8-bit index registers
 spriteCount   dw 0
 
-; scanOAMSprites reads the OAM straight from NES RAM at DIRECT_OAM_READ in the ROMBase bank.
-; ROMBase is at offset $0000 of its bank in every game, so with DBR set to that bank the plain
-; address DIRECT_OAM_READ is the same as ROMBase+DIRECT_OAM_READ (and avoids an
-; external-plus-offset relocation).
+; scanOAMSprites copies the sprites that pass the game's filters from the OAM, straight from NES RAM at
+; DIRECT_OAM_READ in the ROMBase bank, to OAM_COPY, in OAM order.  ROMBase is at offset $0000 of its bank in
+; every game, so with DBR set to that bank the plain address DIRECT_OAM_READ is the same as
+; ROMBase+DIRECT_OAM_READ (and avoids an external-plus-offset relocation).
 
-oam_stack dw    0                   ; stack pointer before pass 1 pushes the sprites that pass
+TILE_FILTER    equ 1-NO_TILE_EXCLUDE
 
          mx   %00
 scanOAMSprites
@@ -29,156 +29,89 @@ scanOAMSprites
 
          lda   ControlBits
          and   #CTRL_SPRITE_ENABLE
-         bne   *+6
+         bne   :scan
          stz   spriteCount
          rts
 
-         phb
-         tsc
-         sta   oam_stack
-
-; Pass 1: filter the OAM entries through the game's y_exclude and tile_exclude tables and push the
-; index of each sprite that passes.  The tables live in the ROMBase bank, so with 8-bit registers
-; and DBR set there, each test is a single ldx abs,y.  y_exclude also covers the vertical range
-; checks (see InitYExclude).
+; The filter is unrolled over the whole range, OAM_START_INDEX to OAM_END_INDEX - 1: each entry is tested at
+; its own address through the game's y_exclude and tile_exclude tables (in the ROMBase bank: with 8-bit
+; registers and DBR set there, each test is a single lda abs,y; y_exclude also covers the vertical range
+; checks, see InitYExclude).  An entry that passes is copied at once to OAM_COPY,X, X being the offset of the
+; next free entry: no loop counter, and no list of indexes to copy afterwards.
 ;
-; A holds the OAM index throughout (X is reloaded from it), and the carry stays clear because the
-; index never passes 255.
+; The carry stays clear: only the adc #4 after a copy changes it, and X never passes 252 + 4.  It is set only
+; when all of 64 entries pass, and X wraps to 0.
 
+:scan    phb
          sep   #$30
          mx    %11
          lda   #^ROMBase
          pha
          plb
-
+         ldx   #0
          clc
-         ldx   #OAM_START_INDEX*4   ; This is in the range [0, 252]
 
-; When the range is a multiple of 4 entries, the filter is unrolled 4 times: each entry is tested at a
-; fixed offset from X, and only an entry that passes works out its index (X + offset; the carry stays
-; clear).  A rejected entry costs 11 cycles instead of 20.
+; The copy, the same for 8x8 and 8x16 sprites (an 8x16 sprite is one OAM entry, and the renderer reads the
+; sprite size from PPUCTRL): 23 bytes, which the tests skip with bne *+25.  (No nested conditionals or
+; labels inside a lup: Merlin32 mishandles them.)
 
-OAM_FILTER_REM equ {OAM_END_INDEX-OAM_START_INDEX}-{{{OAM_END_INDEX-OAM_START_INDEX}/4}*4}
-OAM_UNROLL     equ {4-OAM_FILTER_REM}/4          ; 1 = unrolled, 0 = loop
-OAM_END_CMP    equ 1-{OAM_END_INDEX/64}          ; 1 = compare the index with the end (OAM_END_INDEX*4 =
-                                                 ; 256 doesn't fit an 8-bit compare: the carry is set
-                                                 ; once the index wraps past 252)
-TILE_FILTER    equ 1-NO_TILE_EXCLUDE
-
-; (No nested conditionals: Merlin32 mishandles a DO / ELSE inside a DO that is off.)
-
-         DO    OAM_FILTER_REM
-         txa                        ; Keep X = A
-oam_filter
-         ldy:  DIRECT_OAM_READ,x    ; Y coordinate
-         ldx   y_exclude,y
-         bne   oam_next
-         FIN
-         DO    OAM_FILTER_REM*TILE_FILTER
-         tax                        ; Restore the X-register
-         ldy:  DIRECT_OAM_READ+1,x  ; tile
-         ldx   tile_exclude,y
-         bne   oam_next
-         FIN
-         DO    OAM_FILTER_REM
-         pha                        ; Since A = X, we can just save it directly and fall through
-oam_next
+]k       =     OAM_START_INDEX*4
+         DO    TILE_FILTER
+         lup   OAM_END_INDEX-OAM_START_INDEX
+         ldy:  DIRECT_OAM_READ+]k   ; Y coordinate
+         lda   y_exclude,y
+         bne   *+33                 ; (the tile test and the copy)
+         ldy:  DIRECT_OAM_READ+1+]k ; tile
+         lda   tile_exclude,y
+         bne   *+25                 ; (the copy)
+         rep   #$20
+         mx    %01
+         lda:  DIRECT_OAM_READ+]k   ; Y coordinate and tile
+         inc                        ; Increment the y-coordinate to match the PPU delay
+         stal  OAM_COPY,x
+         lda:  DIRECT_OAM_READ+2+]k ; attributes and X coordinate
+         stal  OAM_COPY+2,x
+         sep   #$20
+         mx    %11
+         txa
          adc   #4
          tax
-         FIN
-         DO    OAM_FILTER_REM*OAM_END_CMP
-         cmp   #OAM_END_INDEX*4
-         FIN
-         DO    OAM_FILTER_REM
-         bcc   oam_filter
+]k       =     ]k+4
+         --^
          FIN
 
-oam_filter4
-]k       =     0
-         DO    OAM_UNROLL*NO_TILE_EXCLUDE
-         lup   4
-         ldy:  DIRECT_OAM_READ+]k,x ; Y coordinate
+]k       =     OAM_START_INDEX*4
+         DO    NO_TILE_EXCLUDE
+         lup   OAM_END_INDEX-OAM_START_INDEX
+         ldy:  DIRECT_OAM_READ+]k   ; Y coordinate
          lda   y_exclude,y
-         bne   *+6
-         txa                        ; Push the index of an entry that passes
-         adc   #]k
-         pha
-]k       =     ]k+4
-         --^
-         FIN
-         DO    OAM_UNROLL*TILE_FILTER
-         lup   4
-         ldy:  DIRECT_OAM_READ+]k,x ; Y coordinate
-         lda   y_exclude,y
-         bne   *+14
-         ldy:  DIRECT_OAM_READ+1+]k,x ; tile
-         lda   tile_exclude,y
-         bne   *+6
-         txa                        ; Push the index of an entry that passes
-         adc   #]k
-         pha
-]k       =     ]k+4
-         --^
-         FIN
-         DO    OAM_UNROLL
+         bne   *+25                 ; (the copy)
+         rep   #$20
+         mx    %01
+         lda:  DIRECT_OAM_READ+]k   ; Y coordinate and tile
+         inc                        ; Increment the y-coordinate to match the PPU delay
+         stal  OAM_COPY,x
+         lda:  DIRECT_OAM_READ+2+]k ; attributes and X coordinate
+         stal  OAM_COPY+2,x
+         sep   #$20
+         mx    %11
          txa
-         adc   #16
+         adc   #4
          tax
-         FIN
-         DO    OAM_UNROLL*OAM_END_CMP
-         cmp   #OAM_END_INDEX*4
-         FIN
-         DO    OAM_UNROLL
-         bcc   oam_filter4
+]k       =     ]k+4
+         --^
          FIN
 
-; Pass 2: copy the sprites that passed into OAM_COPY.
-; They pop off the stack highest index first, so OAM_COPY is filled from the end to keep the
-; sprites in OAM order.
+; spriteCount = X, the count * 4 for easy comparison later (256 when all 64 passed: X wrapped, C = 1)
 
          phk                        ; back to the code bank
          plb
          rep   #$30
          mx    %00
-
-         tsc
-         eor   #$FFFF
-         sec
-         adc   oam_stack            ; number of sprites pushed = oam_stack - S
-         asl
-         asl
-         sta   spriteCount          ; spriteCount * 4 for easy comparison later
-         beq   oam_copy_done        ; (Z from the asl)
-
-; The copy is the same for 8x8 and 8x16 sprites: an 8x16 sprite is one OAM entry, and the renderer
-; reads the sprite size from PPUCTRL.
-;
-; 8-bit index registers: PLX pulls the pushed index byte straight into X, and Y is the OAM_COPY offset.
-; 64 sprites make Y = 0 (256) to start with, which works because Y is tested after the copy.
-
-         sep   #$10
-         mx    %01
-         tay
-oam_copy
-         dey
-         dey
-         dey
-         dey
-         plx                        ; the next index (pushed as a byte)
-
-         ldal  ROMBase+DIRECT_OAM_READ,x    ; Y coordinate and tile
-         inc                        ; Increment the y-coordinate to match the PPU delay
-         sta   OAM_COPY,y
-
-         ldal  ROMBase+DIRECT_OAM_READ+2,x  ; attributes and X coordinate
-         sta   OAM_COPY+2,y
-
-         cpy   #0
-         bne   oam_copy
-         rep   #$10
-         mx    %00
-
-oam_copy_done
+         txa                        ; (X was 8-bit: the high byte is 0)
+         bcc   :count
+         lda   #256
+:count   sta   spriteCount
          plb
          rts
 

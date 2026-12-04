@@ -518,8 +518,8 @@ reverse4
             rts
 
 
-; The lookup tables (DLUT2, DLUT2_shft, MLUT4, TILE_MASK, TILE_REVERSE, RLUT0_HI / LO, RLUT1_HI / LO)
-; are in core/Data.s, page-aligned
+; The lookup tables DLUT2, DLUT2_shft, MLUT4 and RLUT0_HI / LO, RLUT1_HI / LO are in core/Data.s, page-aligned;
+; TILE_MASK and TILE_REVERSE, read only with long addressing, are in core/LongData.s (MAIN)
 
 ; Extracted tiles
 TileBuff    ds    128

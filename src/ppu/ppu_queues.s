@@ -57,7 +57,8 @@ ntmSel      dw    0                         ; $00 / $20: high-byte offset of the
 ntmFlushEnd dw    0                         ; PPUFlushQueuesAlt: end of the list being drawn
 
 ; The masks and flags of both buffers (NTM_MASK0 / 1, NTM_FLAG0 / 1; buffer 1 = +$100) and the
-; generated tables (T2IDX, T2BIT, AttrExpand, AttrAddrTbl, AttrBaseTbl) are in core/Data.s, page-aligned
+; generated tables AttrExpand, AttrAddrTbl and AttrBaseTbl are in core/Data.s, page-aligned; T2IDX and T2BIT, read
+; only with long addressing, are in core/LongData.s (MAIN)
 
 
 ; ---------------------------------------------------------------------------

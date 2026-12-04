@@ -24,5 +24,7 @@
 ../core/Graphics.s
 ../core/Math.s
 ../core/Memory.s
+# The engine tables read only with long addressing (kept out of the engine segment)
+../core/LongData.s
 # Writes the blitter banks' code at start-up
 ../core/blitter/BuildLite.s
