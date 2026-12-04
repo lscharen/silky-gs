@@ -3553,15 +3553,9 @@
  },
  {
   "bank": "0D",
-  "addr": "$B95E",
-  "len": 3,
-  "what": "sta $2000 -> jsr STA_2000"
- },
- {
-  "bank": "0D",
-  "addr": "$B96B",
-  "len": 3,
-  "what": "sta $2000 -> jsr STA_2000"
+  "addr": "$B94E",
+  "len": 38,
+  "what": "Story_CloseShutters: record the shutters for the renderer (support.s)"
  },
  {
   "bank": "0D",
@@ -3571,15 +3565,9 @@
  },
  {
   "bank": "0D",
-  "addr": "$B9AC",
-  "len": 3,
-  "what": "sta $2000 -> jsr STA_2000"
- },
- {
-  "bank": "0D",
-  "addr": "$B9B9",
-  "len": 3,
-  "what": "sta $2000 -> jsr STA_2000"
+  "addr": "$B99C",
+  "len": 38,
+  "what": "Story_OpenShutters: record the shutters for the renderer (support.s)"
  },
  {
   "bank": "0D",

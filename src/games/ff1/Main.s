@@ -47,9 +47,7 @@ ReplicateROMBanks EXT
             cmp   #USER_SAYS_RESET
             bne   quit
 
-            stz   wipeHold                    ; No wipe or dialogue box from before the reset
-            stz   wipeLen
-            stz   dlgSplitLine
+            jsr   FF1_ResetState
             jsr   NES_WarmBoot
             bra   :start
 
@@ -87,6 +85,20 @@ PREF_FILENAME strl '1/ff1.prefs'
 InitPlayfield
             jmp   SetDefaultPalette
 
+; Before a warm boot (the reset hotkey): drop the raster effects and the fade the ROM was in the middle of, so
+; the game doesn't start again with a dialogue box, a wipe, shutters or faded colors.  Only what the ROM
+; recorded: the renderer puts back what is on the screen.  DBR = K.
+FF1_ResetState
+            stz   dlgSplitLine              ; No dialogue box
+            stz   wipeHold                  ; No wipe
+            stz   wipeLen
+            stz   shutClosed                ; No shutters
+            stz   palCycOn                  ; No fade, and the fixed colors back
+            lda   palCycCur
+            beq   :done
+            jsr   palCycRestore
+:done       rts
+
 ; The ROM's fades, on the CLUT: each slot 1-15 fades from the NES color it stands for (FIXED_NES), by the ROM's
 ; rule, and palette RAM keeps the fade's base palette, so there is no remap.  The ROM passes k, the step, and
 ; the kind (support.s):
@@ -104,10 +116,13 @@ PalCycApply
             phk
             plb
             lda   palCycOn
-            and   #$0007
-            bne   *+5
-            brl   :off
-            sta   palCycT
+            and   #PALCYC_FLAGS
+            bne   :fade
+            jsr   palCycIdle                 ; No fade
+            plb
+            rtl
+
+:fade       sta   palCycT
             lda   palCycStep
             and   #$00FF
             xba
@@ -125,7 +140,7 @@ PalCycApply
             sta   palCycK16                  ; k << 4: the shades' brightness steps
             ldy   #0
 :slot       lda   palCycOn
-            and   #$04
+            and   #PALCYC_SHADE
             beq   :cycle
             lda   FIXED_NES,y                ; A shade: brightness - k, black past 0
             and   #$30
@@ -141,7 +156,7 @@ PalCycApply
             adc   palCycStep
             sta   palCycT                    ; t
             lda   palCycOn
-            and   #$02
+            and   #PALCYC_IN
             bne   :in
             lda   palCycT
             cmp   #$0D
@@ -181,15 +196,17 @@ PalCycApply
 :done       plb
             rtl
 
-:off        lda   palCycCur
+; No fade: after one, the CLUT back (a fade in) or black (a fade out: the ROM's last step is; PalCycPost
+; restores the CLUT), once.  DBR = K.
+palCycIdle
+            lda   palCycCur
             beq   :done
-            bit   #$0002
+            bit   #PALCYC_IN
             beq   :out
-            jsr   palCycRestore              ; After a fade in: the CLUT back now
-            bra   :done
-:out        bit   #$0080                     ; After a fade out: black (the ROM's last step is), once; PalCycPost
-            bne   :done                      ; restores the CLUT
-            ora   #$0080
+            jmp   palCycRestore              ; After a fade in: the CLUT back now
+:out        bit   #PALCYC_BLACK
+            bne   :done                      ; (black already)
+            ora   #PALCYC_BLACK
             sta   palCycCur
             ldx   #0
             txa
@@ -198,7 +215,7 @@ PalCycApply
             inx
             cpx   #30
             bcc   :black16
-            bra   :done
+:done       rts
 
 ; POST_RENDER (jsl): after a fade out, restore the CLUT once a render has drawn the screen blank.  The ROM
 ; turns the screen off before PalCycEnd_GS, so a render that latched it off is the first that doesn't show
@@ -212,7 +229,7 @@ PalCycPost
             lda   palCycCur
             beq   :done
             lda   palCycOn
-            and   #$0007
+            and   #PALCYC_FLAGS
             bne   :done                      ; (still fading)
             ldal  _ppumask                   ; (latched for this render)
             and   #NES_PPUMASK_BG+NES_PPUMASK_SPR
@@ -233,11 +250,11 @@ palCycRestore
             bcc   :clut
             rts
 
-palCycOn    ENT                              ; support.s, once a frame of a fade: bit 0 = fading, bit 1 = in
+palCycOn    ENT                              ; support.s, once a frame of a fade: the PALCYC_* flags (Config.s)
             dw    0
 palCycStep  ENT                              ; the steps taken (k)
             dw    0
-palCycCur   dw    0                          ; applied: palCycOn | k << 8 (0 = none)
+palCycCur   dw    0                          ; applied: palCycOn | k << 8, + PALCYC_BLACK (0 = none)
 palCycT     dw    0
 palCycK16   dw    0
 
@@ -348,17 +365,32 @@ wipeT       dw    0                         ; (screen lines)
 wipeB       dw    0
 wipeNewT    dw    0
 wipeNewB    dw    0
-wipeFirst   dw    0                         ; (scratch)
 wipeRestart ENT                             ; Non-zero: a closing wipe started since the last latch
             dw    0
 wipeLatchRestart dw 0
 wipeLatchHold dw  0
 wipeLatchSeq dw   0
 
-; The scroll lock (CUSTOM_PPU_SCROLL_LOCK_ADDR, see ppu/ppu_api.s), with interrupts off: latch the dialogue
-; split and the wipe band for this render; the engine latches the scroll register itself
+; The story screens' shutters (ShutterOpen_GS, support.s): the closed lines of each 16-line band + 1 (0 = none),
+; and shutFrame, non-zero when this NES frame recorded them (WaitForVBlank_GS)
+shutClosed  ENT
+            dw    0
+shutFrame   ENT
+            dw    0
+shutLatch   dw    0                         ; Latched for the render
+shutDrawn   dw    0                         ; The closed lines on the screen ($FFFF: unknown)
+shutNew     dw    0                         ; (RenderShutters: the closed lines now, the lines of each band
+shutLo      dw    0                         ; to draw again, and the band)
+shutHi      dw    0
+shutTop     dw    0
+
+rangeFirst  dw    0                         ; (DrawLines)
+
+; The scroll lock (CUSTOM_PPU_SCROLL_LOCK_ADDR, see ppu/ppu_api.s), with interrupts off: latch the raster
+; effects for this render (the dialogue split, the wipe band and the story shutters); the engine latches the
+; scroll register itself
             mx    %00
-FF1_LatchDialog ENT
+FF1_LatchRender ENT
             phb
             phk
             plb
@@ -377,220 +409,315 @@ FF1_LatchDialog ENT
             sta   wipeLatchHold
             lda   wipeSeq
             sta   wipeLatchSeq
+            lda   shutClosed
+            sta   shutLatch
             plb
             clc                             ; The scroll is the register's
             rtl
 
-; The render screen (CUSTOM_RENDER_SCREEN_ADDR, see ppu/ppu_api.s).  D = the runtime's direct page.
+; The render screen (CUSTOM_RENDER_SCREEN_ADDR, see ppu/ppu_api.s): draws the ROM's raster effects itself, from
+; what FF1_LatchRender latched, or lets the engine draw the screen.  D = the runtime's direct page; the routines
+; below are called with DBR = K.
             mx    %00
 FF1_RenderScreen ENT
             phb
             phk
             plb
-            lda   wipeLatchRestart          ; A closing wipe: whatever is on the screen isn't a wipe's
-            beq   *+5
-            stz   wipeActive
-            lda   wipeLatchHold
-            bne   :hold
-            lda   wipeLatchLen
-            beq   *+5
-            brl   :wipe
+            lda   shutLatch                 ; The story shutters
+            beq   :noshut
+            jsr   RenderShutters
+            bra   :drawn
+:noshut     lda   #$FFFF                    ; (the screen is the engine's again)
+            sta   shutDrawn
 
-; No band.  After a wipe closed, the screen stays blank until the next one opens, with the background off.
-; Once the background is on, the wipe is over: the engine redraws everything at the next render.
-            lda   wipeActive
-            beq   :nowiped
-            ldal  _ppumask
-            and   #NES_PPUMASK_BG
-            beq   :hold
+            lda   wipeLatchRestart          ; A closing wipe: whatever is on the screen isn't a wipe's
+            beq   :norestart
             stz   wipeActive
-            brl   :done
+:norestart  lda   wipeLatchHold             ; The ROM waits for a blank screen
+            bne   :blank
+            lda   wipeLatchLen              ; The wipe band
+            bne   :wipe
+            lda   wipeActive                ; After a wipe closed, the screen stays blank until the next one
+            beq   :dialog                   ; opens, with the background off.  Once it is on, the wipe is
+            ldal  _ppumask                  ; over: the engine redraws everything at the next render.
+            and   #NES_PPUMASK_BG
+            beq   :blank
+            stz   wipeActive
+            bra   :drawn
+
+:dialog     jsr   RenderDialog              ; The dialogue box
+            bcs   :drawn
+            plb
+            clc                             ; None: the engine draws the screen
+            rtl
+
+:blank      jsr   RenderBlank
+            plb
+            lda   #0                        ; (nothing to refresh: see RenderBlank)
+            sec
+            rtl
+
+:wipe       jsr   RenderWipe
+:drawn      plb
+            lda   #DIRTY_BIT_BG0_REFRESH    ; Drawn; the engine redraws everything if it draws the next one
+            sec
+            rtl
 
 ; The whole screen blank: only the band that is left, when a wipe is on the screen; nothing, when it is blank
-; already (unless something else asked for a refresh, e.g. the configuration screen drew over it).  The ROM
-; may be waiting for this render (WipeSync_GS).
-:hold       lda   wipeActive
-            beq   :hall
+; already (unless something else asked for a refresh, e.g. the configuration screen drew over it).  Then the
+; ROM may go on: it waits for this render (WipeSync_GS).
+RenderBlank
+            lda   wipeActive
+            beq   :all
             lda   wipeT
             cmp   wipeB
-            bne   :hband
+            bne   :band
             lda   DirtyBits
             bit   #DIRTY_BIT_BG0_REFRESH
-            beq   :hdone
-:hall       lda   #0
+            beq   :done
+:all        lda   #0
             ldx   ScreenHeight
-            bra   :hdraw
-:hband      ldx   wipeB
-:hdraw      jsr   :wblank
-            jsr   :wrestore
+            bra   :draw
+:band       ldx   wipeB                     ; (A = wipeT)
+:draw       jsr   DrawBlankLines
+            jsr   RestoreBackground
             lda   #1
             sta   wipeActive
             stz   wipeT                     ; No band
             stz   wipeB
-:hdone      lda   wipeLatchSeq
+:done       lda   wipeLatchSeq
             sta   wipeDone
-            plb
-            lda   #0                        ; (nothing to refresh: see :hold)
-            sec
-            rtl
-:nowiped
+            rts
+
+; The dialogue box: C = 1 when it drew the lines the split moved over, C = 0 when there is no box (and none
+; to remove)
+RenderDialog
             lda   dlgLatchLine
             bne   :box
             lda   dlgDrawn
             bne   :gone
-            plb
-            clc                             ; No box: the engine draws the screen
-            rtl
+            clc
+            rts
 
 :gone       lda   #0                        ; The box is gone: draw the map back over it
             bra   :target
-
-:box        sec
-            sbc   #y_offset                 ; The NES line -> the screen line, clipped to the screen
-            bcs   *+5
-            lda   #0
-            cmp   ScreenHeight
-            bcc   :target
-            lda   ScreenHeight
+:box        jsr   NesToScreen
 :target     sta   dlgTarget
             cmp   dlgDrawn
             beq   :done
             bcc   :shrink
 
             lda   dlgLatchNT                ; Grown: all of the box's lines from its nametable (not only the
-            jsr   :scroll                   ; new ones: the sprites behind the box change priority as it grows)
-            ldx   dlgTarget
+            jsr   SetLatchedScroll          ; new ones: the sprites behind the box change priority as it grows)
             lda   #0
-            bra   :range
+            ldx   dlgTarget
+            bra   :draw
 
-:shrink     ldal  _ppuctrl                  ; Shrunk: the uncovered lines from the map's nametable
-            and   #$0003
-            jsr   :scroll
-            lda   dlgDrawn
-            sec
-            sbc   dlgTarget
-            tax
+:shrink     jsr   SetMapScroll              ; Shrunk: the uncovered lines from the map's nametable
             lda   dlgTarget
-:range      jsl   PPU_DrawScreenRange       ; A = the first line, X = the count
+            ldx   dlgDrawn
+:draw       jsr   DrawLines
             lda   dlgTarget
             sta   dlgDrawn
+:done       sec
+            rts
 
-:done       plb
-            lda   #DIRTY_BIT_BG0_REFRESH    ; Drawn; the engine redraws everything if it draws the next one
+; The wipe: the band as screen lines, wipeNewT - wipeNewB (its first NES line is wipeTop - 11)
+RenderWipe
+            lda   wipeLatchTop
             sec
-            rtl
-
-; The wipe: the band as screen lines, wipeNewT - wipeNewB (NES line = wipeTop - 11, clipped to the screen)
-:wipe       lda   wipeLatchTop
-            sec
-            sbc   #11+y_offset
-            jsr   :clip
+            sbc   #11
+            jsr   NesToScreen
             sta   wipeNewT
             lda   wipeLatchTop
             clc
             adc   wipeLatchLen
             sec
-            sbc   #11+y_offset
-            jsr   :clip
+            sbc   #11
+            jsr   NesToScreen
             sta   wipeNewB
 
             lda   wipeActive
-            beq   :wfull
+            beq   :full
             lda   wipeT
             cmp   wipeB
-            beq   :wopen                    ; The screen is blank: only the band is drawn
+            beq   :open                     ; The screen is blank: only the band is drawn
             lda   wipeNewT                  ; Only a band that moved inside the old one, or around it, is
             cmp   wipeNewB                  ; drawn by its edges
-            beq   :wfull
+            beq   :full
             cmp   wipeB
-            bcs   :wfull
+            bcs   :full
             lda   wipeNewB
             cmp   wipeT
-            bcc   :wfull
-            beq   :wfull
+            bcc   :full
+            beq   :full
 
             lda   wipeNewT                  ; The top edge
             cmp   wipeT
-            beq   :wbottom
-            bcs   :wtop_in
+            beq   :bottom
+            bcs   :top_in
             ldx   wipeT                     ; Grew: the map's lines wipeNewT - wipeT
-            jsr   :wmap
-            bra   :wbottom
-:wtop_in    tax                             ; Shrank: blank lines wipeT - wipeNewT
+            jsr   DrawMapLines
+            bra   :bottom
+:top_in     tax                             ; Shrank: blank lines wipeT - wipeNewT
             lda   wipeT
-            jsr   :wblank
-:wbottom    lda   wipeNewB                  ; The bottom edge
+            jsr   DrawBlankLines
+:bottom     lda   wipeNewB                  ; The bottom edge
             cmp   wipeB
-            beq   :wsave
-            bcc   :wbot_in
+            beq   :save
+            bcc   :bot_in
             tax                             ; Grew: the map's lines wipeB - wipeNewB
             lda   wipeB
-            jsr   :wmap
-            bra   :wsave
-:wbot_in    ldx   wipeB                     ; Shrank: blank lines wipeNewB - wipeB
-            jsr   :wblank
-            bra   :wsave
+            jsr   DrawMapLines
+            bra   :save
+:bot_in     ldx   wipeB                     ; Shrank: blank lines wipeNewB - wipeB
+            jsr   DrawBlankLines
+            bra   :save
 
-:wfull      lda   #0                        ; The whole screen: blank lines around the band, and the band
+:full       lda   #0                        ; The whole screen: blank lines around the band, and the band
             ldx   wipeNewT
-            jsr   :wblank
+            jsr   DrawBlankLines
             lda   wipeNewB
             ldx   ScreenHeight
-            jsr   :wblank
-:wopen      lda   wipeNewT
+            jsr   DrawBlankLines
+:open       lda   wipeNewT
             ldx   wipeNewB
-            jsr   :wmap
+            jsr   DrawMapLines
             lda   #1
             sta   wipeActive
-:wsave      lda   wipeNewT
+:save       lda   wipeNewT
             sta   wipeT
             lda   wipeNewB
             sta   wipeB
-            jsr   :wrestore
-            brl   :done
+            jmp   RestoreBackground
 
-; The background as the render latched it, for the rest of the render
-:wrestore   ldal  _ppumask
+; The story shutters (Story_OpenShutters / Story_CloseShutters, bank $0D): SHUT_BANDS bands of SHUT_BAND NES
+; lines from line SHUT_TOP, each one's top shutLatch - 1 lines from the closed nametable ($2400), the rest from
+; the open one ($2000).  The two are the same outside the story box.  First the whole screen from one of them,
+; then, at each render, only the lines that changed nametable.
+SHUT_TOP    equ   8
+SHUT_BAND   equ   16
+SHUT_BANDS  equ   7
+SHUT_NT_OPEN equ  0                         ; The nametables ($2000, $2400)
+SHUT_NT_CLOSED equ 1
+
+RenderShutters
+            lda   shutLatch
+            dec
+            sta   shutNew
+            lda   shutDrawn
+            bpl   :diff
+
+            lda   shutNew                   ; The whole screen, from the nametable on it before the shutters
+            cmp   #SHUT_BAND/2+1            ; moved, so it doesn't change at once: the open one when they
+            bcs   :closed                   ; close (1 closed line), the closed one when they open (16)
+            stz   shutDrawn
+            lda   #SHUT_NT_OPEN
+            bra   :whole
+:closed     lda   #SHUT_BAND
+            sta   shutDrawn
+            lda   #SHUT_NT_CLOSED
+:whole      jsr   SetLatchedScroll
+            lda   #0
+            ldx   ScreenHeight
+            jsr   DrawLines
+
+:diff       lda   shutNew
+            cmp   shutDrawn
+            beq   :done
+            bcc   :opening
+            sta   shutHi                    ; More closed lines: shutDrawn - shutNew of each band from the
+            lda   shutDrawn                 ; closed nametable
+            sta   shutLo
+            lda   #SHUT_NT_CLOSED
+            bra   :bands
+:opening    sta   shutLo                    ; Fewer: shutNew - shutDrawn from the open one
+            lda   shutDrawn
+            sta   shutHi
+            lda   #SHUT_NT_OPEN
+:bands      jsr   SetLatchedScroll
+            lda   #SHUT_TOP
+            sta   shutTop
+:band       lda   shutTop                   ; The band's lines shutLo - shutHi
+            clc
+            adc   shutHi
+            jsr   NesToScreen
+            tax
+            lda   shutTop
+            clc
+            adc   shutLo
+            jsr   NesToScreen
+            jsr   DrawLines
+            lda   shutTop
+            clc
+            adc   #SHUT_BAND
+            sta   shutTop
+            cmp   #SHUT_BANDS*SHUT_BAND+SHUT_TOP  ; (Merlin32: left to right)
+            bcc   :band
+            lda   shutNew
+            sta   shutDrawn
+:done       rts
+
+; The render's drawing helpers.  Lines are screen lines; a range A - X ends before X.
+
+; A = an NES line -> the screen line, clipped to 0 - ScreenHeight.  Keeps X.
+NesToScreen
+            sec
+            sbc   #y_offset
+            bpl   :top
+            lda   #0                        ; (above the screen)
+:top        cmp   ScreenHeight
+            bcc   :ok
+            lda   ScreenHeight
+:ok         rts
+
+; The map's lines A - X, from its nametable (the latched PPUCTRL's)
+DrawMapLines
+            pha
+            phx
+            lda   #1
+            jsl   PPU_SetBackground
+            jsr   SetMapScroll
+            plx
+            pla
+            bra   DrawLines
+
+; Blank lines A - X (the background off)
+DrawBlankLines
+            pha
+            phx
+            lda   #0
+            jsl   PPU_SetBackground
+            plx
+            pla                               ; (on into DrawLines)
+
+; Lines A - X, at the scroll set (nothing if X <= A)
+DrawLines
+            sta   rangeFirst
+            txa
+            sec
+            sbc   rangeFirst
+            beq   :none
+            bcc   :none
+            tax
+            lda   rangeFirst
+            jsl   PPU_DrawScreenRange       ; A = the first line, X = the count
+:none       rts
+
+; The background on or off as the render latched it, for the rest of the render
+RestoreBackground
+            ldal  _ppumask
             and   #NES_PPUMASK_BG
             jsl   PPU_SetBackground
             rts
 
-; A = an NES line - (11 + y_offset) as a screen line, clipped to 0 - ScreenHeight
-:clip       bpl   *+5
-            lda   #0
-            cmp   ScreenHeight
-            bcc   *+4
-            lda   ScreenHeight
-            rts
-
-; The map's lines A - X (X = the end, exclusive) / blank lines A - X
-:wmap       pha
-            phx
-            lda   #1
-            jsl   PPU_SetBackground
+; NES_SetScroll at the latched scroll position: from the map's nametable (the latched PPUCTRL's), or from
+; nametable A
+SetMapScroll
             ldal  _ppuctrl
             and   #$0003
-            jsr   :scroll
-            bra   :wrange
-:wblank     pha
-            phx
-            lda   #0
-            jsl   PPU_SetBackground
-:wrange     plx
-            pla
-            sta   wipeFirst
-            txa
-            sec
-            sbc   wipeFirst
-            beq   :wnone
-            bcc   :wnone
-            tax
-            lda   wipeFirst
-            jsl   PPU_DrawScreenRange
-:wnone      rts
-
-; NES_SetScroll at the latched scroll position, A = the nametable
-:scroll     pha
+SetLatchedScroll
+            pha
             ldal  _ppuscroll_x
             and   #$00FF
             tax

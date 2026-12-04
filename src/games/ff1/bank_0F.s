@@ -11863,19 +11863,19 @@ EnterBattle
 
             lda   #25                               ; F2FE A9 19  draw the four boxes that will house player stats
 ; IIgs: battle screen: a status box one row higher
-            ldx   #20                        ; (was 21)
+            ldx   #20                       ; (was 21)
 ;           LDX #21               ; draw them from the bottom up so that top boxes appear to lay over; F300  (patched)
             jsr   Battle_PlayerBox                  ; F302 20 C6 F3  top of the bottom boxes
 ; IIgs: battle screen: a status box one row higher
-            ldx   #14                        ; (was 15)
+            ldx   #14                       ; (was 15)
 ;           LDX #15                                 ; F305  (patched)
             jsr   Battle_PlayerBox                  ; F307 20 C6 F3
 ; IIgs: battle screen: a status box one row higher
-            ldx   #8                         ; (was 9)
+            ldx   #8                        ; (was 9)
 ;           LDX #9                                  ; F30A  (patched)
             jsr   Battle_PlayerBox                  ; F30C 20 C6 F3
 ; IIgs: battle screen: a status box one row higher
-            ldx   #2                         ; (was 3)
+            ldx   #2                        ; (was 3)
 ;           LDX #3                                  ; F30F  (patched)
             jsr   Battle_PlayerBox                  ; F311 20 C6 F3
 

@@ -7,14 +7,14 @@
  *   node tools/verify.js
  *
  * Reads the 16 PRG segments (FROM00-FROM0F) out of the load file (FinalFantasyGS).  In every segment,
- * $8000-$BFFF must be that PRG bank, and in FROM00 $C000-$FFFF the fixed bank, byte for byte (the as-is build,
- * tools/asis.js), except in the ranges the converter changed (tools/shims.json: the register, switched
- * bank, (dp),Y, zero page and jmp (ind) shims and the hand patches).  A shim's first byte must be a JSR
- * ($20) or JMP ($4C) into the support area (or a NOP / RTL for the removed code, or
- * the LDA # / AND # / ADC # / SBC # that starts a replaced sequence); the zero page shims are the same instruction with dp addressing.
- * A data patch must be exactly its bytes.  Run by build.js after
- * every build.  In the other segments $C000-$FFFF must be empty: rom/rom_banks.s copies the fixed bank there at
- * start-up (scripts/check-shared-rom.js checks that the banks agree on its addresses).
+ * $8000-$BFFF must be that PRG bank, and in FROM00 $C000-$FFFF the fixed bank, byte for byte (the as-is
+ * build, tools/asis.js), except in the ranges the converter changed (tools/shims.json: the register,
+ * switched bank, (dp),Y, zero page and jmp (ind) shims and the hand patches).  In the other segments
+ * $C000-$FFFF must be empty: rom/rom_banks.s copies the fixed bank there at start-up
+ * (scripts/check-shared-rom.js checks that the banks agree on its addresses).
+ *
+ * A shim must start with one of SHIM_FIRST_OPCODES (below); a zero page shim is the same instruction with
+ * dp addressing, and a data patch must be exactly its bytes.  Run by build.js after every build.
  */
 
 const fs = require('fs');
@@ -22,6 +22,10 @@ const path = require('path');
 const { bankImages, ALL_BANKS } = require('./asis.js');
 
 const GAME_DIR = path.resolve(__dirname, '..');
+
+// The first byte of a shim: a JSR / JMP into the support area or the helpers; NOP / RTL / RTS for removed
+// code; or the LDX # / LDA # / AND # / ADC # / SBC # of a patch that changes a value (tools/convert.js)
+const SHIM_FIRST_OPCODES = [0x20, 0x4C, 0xEA, 0x6B, 0x60, 0xA2, 0xA9, 0x29, 0x69, 0xE9];
 
 function segmentName(b, off) {
   const lablen = b[off + 13];
@@ -88,7 +92,7 @@ function verifyRom(gameDir = GAME_DIR) {
       if (bad > 5) report(`FROM${seg}: ... ${bad} bytes differ in bank ${b}`);
     }
   }
-  // Every shim starts with a JSR / JMP (or is NOPs / an RTL), in the segment that holds its bank
+  // Every shim starts with one of SHIM_FIRST_OPCODES, in the segment that holds its bank
   for (const s of shims) {
     const seg = s.bank === '0F' ? '00' : s.bank;            // the fixed bank is loaded in FROM00
     const data = segmentData(file, `FROM${seg}`);
@@ -99,7 +103,7 @@ function verifyRom(gameDir = GAME_DIR) {
     }
     const op = data[at];
     if (/-> dp/.test(s.what)) continue;                    // the zero page: the same instruction, dp addressing
-    if (![0x20, 0x4C, 0xEA, 0x6B, 0x60, 0xA2, 0xA9, 0x29, 0x69, 0xE9].includes(op)) report(`${s.bank}:${s.addr}: $${op.toString(16)} (${s.what})`);
+    if (!SHIM_FIRST_OPCODES.includes(op)) report(`${s.bank}:${s.addr}: $${op.toString(16)} (${s.what})`);
   }
   if (ok) {
     const n = Object.values(changed).reduce((t, c) => t + c.reduce((u, v) => u + v, 0), 0);

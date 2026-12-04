@@ -74,9 +74,17 @@ CONFIG_GAME_MENU     equ 1          ; append the GAME menu (GAME_CONFIG, Main.s)
 ; 0 = decode each sample when the game plays it.
 CACHE_DMC_SAMPLES equ 0
 
-; Debug: 1 = New Game skips the party generation and starts with the party in Main.s (debugPartyTbl).  Set it to
-; 0 for a release.
-DEBUG_PARTY equ 1
+; Debug: 1 = New Game skips the party generation and starts with the party in support.s (debugPartyTbl).  Set it
+; to 0 for a release.
+DEBUG_PARTY equ 0
+
+; The palette fades (palCycOn): support.s sets them for each frame of a fade, PalCycApply (Main.s) applies them
+; to the CLUT.  (Here because both the ROM segments and Main.s put this file.)
+PALCYC_FADING equ $01                     ; A fade is on
+PALCYC_IN     equ $02                     ; It is a fade in (CyclePalettes)
+PALCYC_SHADE  equ $04                     ; It is by shades (BattleFadeOut)
+PALCYC_FLAGS  equ PALCYC_FADING+PALCYC_IN+PALCYC_SHADE
+PALCYC_BLACK  equ $80                     ; (palCycCur only) The CLUT is black, after a fade out
 
 ; Turn on some off-screen information
 SHOW_DEBUG_VARS equ 0

@@ -20,24 +20,47 @@ skipWipe    EXT                               ; Main.s: the GAME menu's options
 skipBox     EXT
 palCycOn    EXT                               ; Main.s: the palette cycling fade (PalCycApply)
 palCycStep  EXT
+shutClosed  EXT                               ; Main.s: the story screens' shutters (ShutterOpen_GS)
+shutFrame   EXT
+
+; The ROM's RAM that the disassembly names only by address.  (Its tmp, $10-$1F, is written as values: the
+; runtime has a tmp of its own.)
+gen_count     equ   $10                       ; tmp: PartyGen_GS's byte counter
+wipe_top      equ   $14                       ; tmp+4: the wipe band's first line + 11 (ScreenWipeFrame)
+wipe_lines    equ   $15                       ; tmp+5: the band's lines
+dlgbox_nt     equ   $1A                       ; tmp+10: the dialogue box's PPUCTRL (DialogueBox_Frame)
+dlgbox_ht     equ   $1B                       ; tmp+11: the box's height - 8
+status_ppuaddr equ  $88                       ; 2 bytes: the PPU address of the battle's status text
+btlstr_ptr    equ   $8A                       ; 2 bytes: DrawBattleString's target in the message buffer
+btl_fadecount equ   $68B4                     ; BattleFadeOut's shade counter, 4 down to 1
+ShopFrame_0E  equ   $A727                     ; ShopFrame: a bank $0E label, not defined in the other banks
+
+; Scratch in bank $00, below the support area.  $0800-$0802 are the converter's helpers' (SCRATCH_A / X /
+; Y, tools/convert.js).
+stk_ret       equ   $0803                     ; 2 bytes: a return address, moved to the new stack
+stk_a         equ   $0805                     ; A, kept (ResetStack_GS)
+stk_page      equ   $0806                     ; 2 bytes: the stack's page (WarpStack_GS)
+battleShift   equ   $0808                     ; The rows the battle box is moved up (BattleBoxY_GS)
+
+; Keep a value recorded for the render while every frame records it: ]1 = the value, ]2 = its flag, which
+; the frame that recorded it set.  A frame without one clears the value.  At the end of each frame.
+KEEP_IF_SET mac
+            ldal  ]2
+            bne   keep
+            lda   #0
+            stal  ]1
+keep        lda   #0
+            stal  ]2
+            <<<
 
 ; WaitForVBlank ($FEA8): on the NES it enables the NMI and spins; the NMI handler ($FE9C) writes
 ; soft2000 to PPUCTRL, reads PPUSTATUS, drops its RTI frame and returns to WaitForVBlank's caller.  Here
 ; the frame ends with a yield: the runtime runs the NMI handler (now just an RTL) at the start of the
 ; next frame and returns.  Then do what the handler did, and return to the caller.
 WaitForVBlank_GS
-            ldal  dlgFrame                    ; The dialogue split: kept while every frame makes one
-            bne   :split
-            lda   #0
-            stal  dlgSplitLine                ; A frame without one: no split
-:split      lda   #0
-            stal  dlgFrame
-            ldal  wipeFrame                   ; The same for the wipe band
-            bne   :wipe
-            lda   #0
-            stal  wipeLen
-:wipe       lda   #0
-            stal  wipeFrame
+            KEEP_IF_SET dlgSplitLine;dlgFrame ; The dialogue split
+            KEEP_IF_SET wipeLen;wipeFrame     ; The wipe band
+            KEEP_IF_SET shutClosed;shutFrame  ; The story shutters
             lda   soft2000
             ora   #$80                        ; The NMI on: the runtime only runs frames with it set
             jsr   STA_2000
@@ -79,16 +102,16 @@ ReadJoy_GS
 ; The stack resets.  The NES stack is the page after the NES zero page in bank $00 (nesStackTop,
 ; rom/rom_exec.s), not page $01: in native mode with 8-bit X, txs would set S = $00xx, on the system's
 ; direct page.  Every txs is patched, so S's high byte is always the NES stack page; these only set the
-; low byte.  Scratch: $0803-$0807 (bank $00, below the support area).
+; low byte.
 
 ; ldx #$FF / txs ($C022, game start; $C0D1, EnterOverworldLoop): S = the top of the NES stack page.  A is
 ; kept, X = $FF (and its flags), as the original left them.
 ResetStack_GS
-            sta   $0805
+            sta   stk_a
             pla                               ; The return address, off the old stack
-            sta   $0803
+            sta   stk_ret
             pla
-            sta   $0804
+            sta   stk_ret+1
             rep   #$20
             mx    %01
             tsc
@@ -96,11 +119,11 @@ ResetStack_GS
             tcs
             sep   #$20
             mx    %11
-            lda   $0804                       ; The return address, on the new stack
+            lda   stk_ret+1                   ; The return address, on the new stack
             pha
-            lda   $0803
+            lda   stk_ret
             pha
-            lda   $0805
+            lda   stk_a
             ldx   #$FF
             rts
 
@@ -111,22 +134,22 @@ WarpStack_GS
             adc   #6
             tax
             pla                               ; The return address, off the old stack
-            sta   $0803
+            sta   stk_ret
             pla
-            sta   $0804
+            sta   stk_ret+1
             rep   #$20
             mx    %01
             tsc
             and   #$FF00                      ; The stack page ...
-            sta   $0806
+            sta   stk_page
             txa                               ; ... and the new low byte (X is 8-bit: $00xx)
-            ora   $0806
+            ora   stk_page
             tcs
             sep   #$20
             mx    %11
-            lda   $0804                       ; The return address, on the new stack
+            lda   stk_ret+1                   ; The return address, on the new stack
             pha
-            lda   $0803
+            lda   stk_ret
             pha
             txa
             rts
@@ -154,27 +177,24 @@ SwapStatByte_GS
 DialogSplit_GS
             ldal  skipBox
             beq   :anim
-            lda   $1B
+            lda   dlgbox_ht
             cmp   #$5E
             lda   #$60                        ; (keeps C) Open: the full height
             bcs   :height
             lda   #0                          ; Closing: no split, from this frame on
             stal  dlgSplitLine
-            stal  dlgFrame
-            ldx   #0
-            ldy   #0
-            rts
-:anim       lda   $1B                         ; tmp+11: the box's height - 8
+            bra   :frame
+:anim       lda   dlgbox_ht
 :height     clc
             adc   #9                          ; the map's first line
             bcc   :line
             lda   #$FF
 :line       stal  dlgSplitLine
-            lda   $1A                         ; tmp+10: the box's PPUCTRL
+            lda   dlgbox_nt
             and   #$03
             stal  dlgSplitNT
             lda   #1
-            stal  dlgFrame
+:frame      stal  dlgFrame                    ; (0 when closing: no split)
             ldx   #0
             ldy   #0
             rts
@@ -194,12 +214,12 @@ PartyGen_GS
             ldx   #0
             ldy   #0
 :char       lda   #6                          ; The class, the ailments and the name
-            sta   $10
+            sta   gen_count
 :byte       lda   debugPartyTbl,x
             sta   ch_class,y
             inx
             iny
-            dec   $10
+            dec   gen_count
             bne   :byte
             tya                               ; The next character: $40 bytes each
             clc
@@ -224,7 +244,6 @@ debugPartyTbl
 ; still without a defender's box (its top left corner, in row 3 of the buffer).
 
 ; DrawBattleBox ($F59E): ldy btl_msgdraw_y.  Keeps X.
-battleShift   equ   $0808                     ; The rows the box is moved up (scratch, bank $00)
 BattleBoxY_GS
             ldy   #0
             lda   btl_msgdraw_y
@@ -264,7 +283,7 @@ BattleTextY_GS
 BattleTextTop_GS
             cmp   #$FF
             beq   :skip
-            sta   ($8A),y
+            sta   (btlstr_ptr),y
 :skip       iny
             inx
             inx
@@ -272,13 +291,13 @@ BattleTextTop_GS
 
 ; The party's status text ($AAAA, bank $0C): jsr WaitForVBlank_L, with its PPU address in $88: one row higher
 StatusAddr_GS
-            lda   $88
+            lda   status_ppuaddr
             sec
             sbc   #$20
-            sta   $88
-            lda   $89
+            sta   status_ppuaddr
+            lda   status_ppuaddr+1
             sbc   #0
-            sta   $89
+            sta   status_ppuaddr+1
             jmp   WaitForVBlank_L
 
 ; The battle menus' cursors ($9A31, $9BFD, $9C0B, bank $0C): sta btlcurs_positions-1,y.  Y is the 1-based index of an
@@ -355,9 +374,9 @@ EquipRow_GS
 ; have one row less.
 ShopBoxH_GS
             cpx   #3
-            bcc   *+4
+            bcc   :ht
             sbc   #1                          ; (carry set)
-            sta   box_ht
+:ht         sta   box_ht
             lda   #$0E
             rts
 
@@ -376,7 +395,7 @@ ShopCursor_GS
             lda   shopcurs_y
             sbc   #8                          ; (carry set)
             sta   shopcurs_y
-:frame      jmp   $A727                       ; ShopFrame: a bank $0E address, not defined in the other banks
+:frame      jmp   ShopFrame_0E
 
 ; DrawMainMenuCharBoxBody ($B984, bank $0E): lda #>str_buf / sta text_ptr+1; and the text one row higher
 CharBoxText_GS
@@ -388,9 +407,9 @@ CharBoxText_GS
 ; DrawMainMenuSubCursor ($B7B5, bank $0E): sta spr_y / jmp DrawCursor, the lower characters' ($80) one row higher
 SubCursor_GS
             cmp   #$80
-            bcc   *+4
+            bcc   :y
             lda   #$78
-            sta   spr_y
+:y          sta   spr_y
             jmp   DrawCursor
 
 ; DrawMainMenuCursor ($B7BF, bank $0E): sta spr_y / lda #$10, one row higher
@@ -429,7 +448,7 @@ DlgOpenStart_GS
             lda   #$5E
             bra   :set
 :anim       lda   #$08
-:set        sta   $1B
+:set        sta   dlgbox_ht
             rts
 
 ; ShowDialogueBox ($D689): lda #37 / sta sq2_sfx / lda #$95 / jsr DialogueBox_Sfx, the sweep down of the closing
@@ -442,7 +461,7 @@ DlgCloseSfx_GS
             lda   #$95
             jmp   DialogueBox_Sfx
 :pop        lda   #$12
-            sta   $1B
+            sta   dlgbox_ht
             rts
 
 ; ScreenWipeFrame ($D748): the map transition wipe.  The NES turns the background off, burns tmp+4
@@ -454,9 +473,9 @@ DlgCloseSfx_GS
 WipeBand_GS
             lda   #$1E                        ; PPUMASK as in the band: the background on, so the map's palette
             jsr   STA_2001                    ; is applied (ApplyPaletteChange waits for it)
-            lda   $14                         ; tmp+4
+            lda   wipe_top
             stal  wipeTop
-            lda   $15                         ; tmp+5: the visible lines
+            lda   wipe_lines
             stal  wipeLen
             lda   #1
             stal  wipeFrame
@@ -565,10 +584,10 @@ PalCycDraw_GS
             stal  palCycStep                  ; The steps taken (first: palCycApply reads it when palCycOn is set)
             lda   palcyc_mode
             and   #$01                        ; Bit 0: in
-            asl
-            ora   #$01
-            stal  palCycOn                    ; Bit 0: fading, bit 1: in
-            cmp   #$03
+            asl                               ; (PALCYC_IN)
+            ora   #PALCYC_FADING
+            stal  palCycOn
+            cmp   #PALCYC_FADING+PALCYC_IN
             bne   :done
             lda   3,s
             cmp   #1
@@ -609,20 +628,20 @@ PalCycDraw_GS
 ; battle's colors: no remap and redraw at each shade, and the last shade blacks the screen at once, even if a
 ; render is still drawing sprites when the ROM loads the next screen's CHR-RAM.
 ;
-; In place of jsr FadeOutOneShade ($ABCC): the shade, 1 - 4 ($68B4 counts down from 4).
+; In place of jsr FadeOutOneShade ($ABCC): the shade, 1 - 4 (btl_fadecount counts down from 4).
 BtlShade_GS
             lda   #5
             sec
-            sbc   $68B4
+            sbc   btl_fadecount
             stal  palCycStep
-            lda   #$05                        ; Fading, by shades
+            lda   #PALCYC_FADING+PALCYC_SHADE
             stal  palCycOn
             rts
 
 ; In place of dec $68B4 ($ABD2), before bne :Loop: after the last shade, the fade is over (the CLUT stays black
 ; until the screen is blank or the next fade in).  Z as the dec sets it.
 BtlShadeDec_GS
-            dec   $68B4
+            dec   btl_fadecount
             bne   :rts
             lda   #0
             stal  palCycOn
@@ -636,3 +655,27 @@ PalCycEnd_GS
             stal  palCycOn
             pla
             jmp   SwapPRG_L
+
+; Story_OpenShutters / Story_CloseShutters (bank $0D, $B99C / $B94E): after the VBlank wait, the NES burns
+; scanlines to the story box, then splits the screen 7 times, every 16 lines from line 8: the shutter's top
+; lines from the "closed" nametable ($2400: a blue box, no text), the rest from the "open" one ($2000: the
+; text on black).  Record the closed lines instead (shutter_a opening, shutter_b closing: 16 - 1, 1 - 16);
+; FF1_RenderScreen (Main.s) draws the bands.  shutFrame keeps them for the render at the end of this frame
+; (WaitForVBlank_GS).  PPUCTRL ends on the closed nametable, as after the NES's last split.  Returns X = 0,
+; as the loops left it.
+ShutterOpen_GS
+            lda   shutter_a
+            bra   Shutter_GS
+ShutterClose_GS
+            lda   shutter_b
+Shutter_GS  cmp   #17
+            bcc   :n
+            lda   #16
+:n          inc                               ; (+1: 0 = no shutters)
+            stal  shutClosed
+            lda   #1
+            stal  shutFrame
+            lda   #$01
+            jsr   STA_2000
+            ldx   #0
+            rts

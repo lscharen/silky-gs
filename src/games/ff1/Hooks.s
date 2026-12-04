@@ -77,12 +77,12 @@ CUSTOM_PPU_PALETTE_DISPATCH equ 0
 ; CUSTOM_PPU_SCROLL_LOCK_ADDR equ the routine in Main.s ("label EXT" here, "label ENT" there).  See
 ; ppu/ppu_api.s
 CUSTOM_PPU_CTRL_LOCK equ 0
-CUSTOM_PPU_SCROLL_LOCK equ 1               ; latches the dialogue box split (the scroll is the register's)
-FF1_LatchDialog EXT                         ; (Main.s)
-CUSTOM_PPU_SCROLL_LOCK_ADDR equ FF1_LatchDialog
+CUSTOM_PPU_SCROLL_LOCK equ 1               ; latches the raster effects (the scroll is the register's)
+FF1_LatchRender EXT                         ; (Main.s)
+CUSTOM_PPU_SCROLL_LOCK_ADDR equ FF1_LatchRender
 
 ; The game draws (some) renders itself: CUSTOM_RENDER_SCREEN equ 1, and CUSTOM_RENDER_SCREEN_ADDR equ the
 ; routine in Main.s ("label EXT" here, "label ENT" there).  See ppu/ppu_api.s
-CUSTOM_RENDER_SCREEN equ 1                 ; the dialogue box: draws the lines the split moved over
+CUSTOM_RENDER_SCREEN equ 1                 ; draws the raster effects: the dialogue box, the wipes, the shutters
 FF1_RenderScreen EXT                        ; (Main.s)
 CUSTOM_RENDER_SCREEN_ADDR equ FF1_RenderScreen

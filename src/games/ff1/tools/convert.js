@@ -53,171 +53,196 @@ const SCRATCH_A = '$0800';
 const SCRATCH_X = '$0801';
 const SCRATCH_Y = '$0802';
 
+// A line of Merlin32 source: an instruction, and one with a comment
+const ins = (mn, operand) => `            ${mn.padEnd(5)} ${operand || ''}`.replace(/\s+$/, '');
+function fmt(code, comment) {
+  return comment ? `${code.padEnd(51)} ${comment}` : code;
+}
+
 /**
- * The hand patches, by '<bank>:<address>' of the first instruction they replace.  `bytes` is how many
- * bytes of the original they replace (whole instructions, checked); `lines` replace them, padded with NOPs
- * to the same size (`size` is the size of `lines`).  Labels inside the replaced range are kept.  The
- * routines they call are in support.s.
+ * A hand patch: `bytes` bytes of the original (whole instructions, checked) replaced by one instruction
+ * (`instr`, e.g. 'jsr ReadJoy_GS' or 'ldx #20', with `note` as its comment), padded with NOPs to the same
+ * size; or dropped (all NOPs).  `why` is the patch's line in shims.json.  The instruction's size: 1 with
+ * no operand, 2 for an immediate, else 3 (an absolute address).
+ */
+function code(bytes, instr, note, why) {
+  const [mn, operand] = instr.split(' ');
+  const size = !operand ? 1 : operand.startsWith('#') ? 2 : 3;
+  if (size > bytes) throw new Error(`patch '${instr}': ${size} bytes, in place of ${bytes}`);
+  return { bytes, size, lines: [`${ins(mn, operand).padEnd(43)} ; (${note})`], why };
+}
+const drop = (bytes, why) => ({ bytes, size: 0, why });
+
+/**
+ * The hand patches, by '<bank>:<address>' of the first instruction they replace (code / drop, above).
+ * Labels inside the replaced range are kept.  The routines they call are in support.s.
  */
 const PATCHES = {
   // OnReset: the runtime owns the interrupts, the stack and the PPU warm-up.  The MMC1 writes stay (the
   // rom_inject.s hooks: the control register sets the mirroring, the PRG register selects the bank).
-  '0F:FE2E': { bytes: 1, size: 0, why: 'reset: sei (the NES task runs with interrupts enabled)' },
-  '0F:FE3E': { bytes: 10, size: 2, lines: ['            ldx   #$00                      ; (was ldx #2 and the two VBlank waits: X = 0 after them)'],
-               why: 'reset: the two VBlank waits (no PPUSTATUS VBlank flag to wait on)' },
-  '0F:FE8D': { bytes: 1, size: 0, why: 'reset: txs (the runtime owns the stack)' },
-  '0F:FE8E': { bytes: 3, size: 0, why: 'reset: stx $0100 (the NES stack page is the runtime\'s)' },
+  '0F:FE2E': drop(1, 'reset: sei (the NES task runs with interrupts enabled)'),
+  '0F:FE3E': code(10, 'ldx #$00', 'was ldx #2 and the two VBlank waits: X = 0 after them',
+                  'reset: the two VBlank waits (no PPUSTATUS VBlank flag to wait on)'),
+  '0F:FE8D': drop(1, 'reset: txs (the runtime owns the stack)'),
+  '0F:FE8E': drop(3, 'reset: stx $0100 (the NES stack page is the runtime\'s)'),
 
   // OnNMI: the runtime calls the NMI with JSL at every frame; FF1's handler drops the RTI frame and
   // returns from WaitForVBlank, which WaitForVBlank_GS does instead
-  '0F:FE9C': { bytes: 12, size: 1, lines: ['            rtl                             ; (WaitForVBlank_GS does what the NMI did)'],
-               why: 'NMI: the work moves to WaitForVBlank_GS (support.s)' },
+  '0F:FE9C': code(12, 'rtl', 'WaitForVBlank_GS does what the NMI did',
+                  'NMI: the work moves to WaitForVBlank_GS (support.s)'),
 
   // ReadJoypadData: strobe $4016 and shift the 8 buttons into joy (A first, so A ends in bit 7) -> the
   // runtime's controller byte, which has that layout
-  '0F:D7C9': { bytes: 24, size: 3, lines: ['            jsr   ReadJoy_GS                ; (was the strobe and the 8 reads of $4016 into joy)'],
-               why: 'controller read: the runtime controller byte (support.s)' },
+  '0F:D7C9': code(24, 'jsr ReadJoy_GS', 'was the strobe and the 8 reads of $4016 into joy',
+                  'controller read: the runtime controller byte (support.s)'),
 
   // AssertNasirCRC: sums bank $0D's credits text *and the code before it*, and crashes on purpose when the
   // sum is wrong.  The shims change bank $0D's code, so it always fails: return at once (the disassembly's
   // own suggested fix)
-  '0F:CFCB': { bytes: 2, size: 1, lines: ['            rts                             ; (the anti-tamper checksum: the shims change the bytes it sums)'],
-               why: 'AssertNasirCRC: skip the anti-tamper checksum' },
+  '0F:CFCB': code(2, 'rts', 'the anti-tamper checksum: the shims change the bytes it sums',
+                  'AssertNasirCRC: skip the anti-tamper checksum'),
 
   // The stack resets.  The NES stack is page DP_NES+$100 of bank $00 (rom/rom_exec.s, nesStackTop), not
   // page $01: in native mode with 8-bit X, TXS would set S = $00xx, on the system's direct page.  The
   // helpers keep S's high byte (the NES stack page) and only set the low byte.
-  '0F:C022': { bytes: 3, size: 3, lines: ['            jsr   ResetStack_GS             ; (was ldx #$FF / txs: the top of the NES stack page)'],
-               why: 'game start: ldx #$FF / txs (support.s)' },
-  '0F:C0D1': { bytes: 3, size: 3, lines: ['            jsr   ResetStack_GS             ; (was ldx #$FF / txs: the top of the NES stack page)'],
-               why: 'EnterOverworldLoop: ldx #$FF / txs (support.s)' },
-  '0E:B0E4': { bytes: 5, size: 3, lines: ['            jsr   WarpStack_GS              ; (was clc / adc #6 / tax / txs: drop 3 JSRs)'],
-               why: 'WARP: tsx + 6 / txs (support.s)' },
+  '0F:C022': code(3, 'jsr ResetStack_GS', 'was ldx #$FF / txs: the top of the NES stack page',
+                  'game start: ldx #$FF / txs (support.s)'),
+  '0F:C0D1': code(3, 'jsr ResetStack_GS', 'was ldx #$FF / txs: the top of the NES stack page',
+                  'EnterOverworldLoop: ldx #$FF / txs (support.s)'),
+  '0E:B0E4': code(5, 'jsr WarpStack_GS', 'was clc / adc #6 / tax / txs: drop 3 JSRs',
+                  'WARP: tsx + 6 / txs (support.s)'),
 
   // The battle's stat swap loop: lda (ob),y / pha / lda (ib),y / sta (ob),y / pla / sta (ib),y.  The pha / pla
   // pair can't be split between the code and a (dp),Y helper; both pointers are in the cartridge RAM
-  '0C:AC82': { bytes: 10, size: 3, lines: ['            jsr   SwapStatByte_GS           ; (was the swap of byte Y of the OB and IB stats)'],
-               why: 'battle: swap a byte of the OB / IB stats (support.s)' },
+  '0C:AC82': code(10, 'jsr SwapStatByte_GS', 'was the swap of byte Y of the OB and IB stats',
+                  'battle: swap a byte of the OB / IB stats (support.s)'),
 
   // DialogueBox_Frame: the dialogue box is a raster split.  The NES shows the "offscreen" nametable (tmp+10)
   // from the top down to line 8 + tmp+11, timed with loops ($2000 write, the VBlank burn, WaitScanline),
   // then the map's.  Here the split is recorded for the render (FF1_RenderScreen, Main.s); the map's PPUCTRL
   // (soft2000) is written after this as before.
-  '0F:D6A9': { bytes: 22, size: 3, lines: ['            jsr   DialogSplit_GS            ; (was the timed split: PPUCTRL = tmp+10 down to line 8 + tmp+11)'],
-               why: 'DialogueBox_Frame: record the dialogue split for the render (support.s)' },
+  '0F:D6A9': code(22, 'jsr DialogSplit_GS', 'was the timed split: PPUCTRL = tmp+10 down to line 8 + tmp+11',
+                  'DialogueBox_Frame: record the dialogue split for the render (support.s)'),
 
   // ScreenWipeFrame: the map transition wipe.  The NES turns the background off (PPUMASK $10), on ($1E) after
   // tmp+4 scanlines (counted from 11 lines before the picture) for tmp+5 lines, then off again, timed with
   // loops.  Here the band is recorded for the render (FF1_RenderScreen, Main.s); PPUMASK isn't written.
-  '0F:D748': { bytes: 36, size: 3, lines: ['            jsr   WipeBand_GS               ; (was the timed PPUMASK writes: the background on for a band)'],
-               why: 'ScreenWipeFrame: record the wipe band for the render (support.s)' },
+  '0F:D748': code(36, 'jsr WipeBand_GS', 'was the timed PPUMASK writes: the background on for a band',
+                  'ScreenWipeFrame: record the wipe band for the render (support.s)'),
 
   // ScreenWipe_Open / ScreenWipe_Close: jsr StartScreenWipe.  The open waits until the renderer has drawn the
   // new map; with the AREA TRANSITION option off, both return to the routine's caller without the wipe
-  '0F:D6DC': { bytes: 3, size: 3, lines: ['            jsr   WipeOpen_GS               ; (was jsr StartScreenWipe: and wait for the renderer, or skip the wipe)'],
-               why: 'ScreenWipe_Open: wait for the renderer, or skip the wipe (support.s)' },
-  '0F:D701': { bytes: 3, size: 3, lines: ['            jsr   WipeClose_GS              ; (was jsr StartScreenWipe: or skip the wipe)'],
-               why: 'ScreenWipe_Close: or skip the wipe (support.s)' },
+  '0F:D6DC': code(3, 'jsr WipeOpen_GS', 'was jsr StartScreenWipe: and wait for the renderer, or skip the wipe',
+                  'ScreenWipe_Open: wait for the renderer, or skip the wipe (support.s)'),
+  '0F:D701': code(3, 'jsr WipeClose_GS', 'was jsr StartScreenWipe: or skip the wipe',
+                  'ScreenWipe_Close: or skip the wipe (support.s)'),
 
   // ScreenWipe_Finalize: sta $2001 -- $1E after opening, $00 after closing (the screen must be black while the
   // next map loads: the end of a close waits until the renderer has blanked it)
-  '0F:D723': { bytes: 3, size: 3, lines: ['            jsr   WipeEnd_GS                ; (was sta $2001: and after closing, wait for a blank screen)'],
-               why: 'ScreenWipe_Finalize: end the wipe band (support.s)' },
+  '0F:D723': code(3, 'jsr WipeEnd_GS', 'was sta $2001: and after closing, wait for a blank screen',
+                  'ScreenWipe_Finalize: end the wipe band (support.s)'),
 
   // ShowDialogueBox: the box's opening and closing sounds and its first height (the TEXT BOX ANIM option)
-  '0F:D606': { bytes: 9, size: 3, lines: ['            jsr   DlgOpenSfx_GS             ; (was sq2_sfx = 53 and the sweep up)'],
-               why: 'ShowDialogueBox: the opening sound (support.s)' },
-  '0F:D615': { bytes: 4, size: 3, lines: ['            jsr   DlgOpenStart_GS           ; (was lda #$08 / sta tmp+11)'],
-               why: 'ShowDialogueBox: the height the box starts at (support.s)' },
-  '0F:D689': { bytes: 9, size: 3, lines: ['            jsr   DlgCloseSfx_GS            ; (was sq2_sfx = 37 and the sweep down)'],
-               why: 'ShowDialogueBox: the closing sound (support.s)' },
+  '0F:D606': code(9, 'jsr DlgOpenSfx_GS', 'was sq2_sfx = 53 and the sweep up',
+                  'ShowDialogueBox: the opening sound (support.s)'),
+  '0F:D615': code(4, 'jsr DlgOpenStart_GS', 'was lda #$08 / sta tmp+11',
+                  'ShowDialogueBox: the height the box starts at (support.s)'),
+  '0F:D689': code(9, 'jsr DlgCloseSfx_GS', 'was sq2_sfx = 37 and the sweep down',
+                  'ShowDialogueBox: the closing sound (support.s)'),
 
   // The battle screen, fitted in 200 lines (y_offset = 16, tile rows 2 - 26).  The enemies' and the party's boxes
   // and the backdrop are the ROM's: only their top border, in row 1, is above the screen.  What is below and
   // beside them is one row higher: the party's status boxes, and the boxes of the message buffer (row 18 and
   // down), which lose the empty row under their top border (support.s).
-  '0F:F300': { bytes: 2, size: 2, lines: ['            ldx   #20                        ; (was 21)'],
-               why: 'battle screen: a status box one row higher' },
-  '0F:F305': { bytes: 2, size: 2, lines: ['            ldx   #14                        ; (was 15)'],
-               why: 'battle screen: a status box one row higher' },
-  '0F:F30A': { bytes: 2, size: 2, lines: ['            ldx   #8                         ; (was 9)'],
-               why: 'battle screen: a status box one row higher' },
-  '0F:F30F': { bytes: 2, size: 2, lines: ['            ldx   #2                         ; (was 3)'],
-               why: 'battle screen: a status box one row higher' },
-  '0C:AAAA': { bytes: 3, size: 3, lines: ['            jsr   StatusAddr_GS             ; (was jsr WaitForVBlank_L)'],
-               why: 'battle screen: the status text one row higher (support.s)' },
-  '0F:F59E': { bytes: 3, size: 3, lines: ['            jsr   BattleBoxY_GS             ; (was ldy btl_msgdraw_y)'],
-               why: 'DrawBattleBox: the box is higher (support.s)' },
-  '0F:F5BA': { bytes: 3, size: 3, lines: ['            jsr   BattleBoxH_GS             ; (was lda btl_msgdraw_height)'],
-               why: 'DrawBattleBox: the box has one row less (support.s)' },
-  '0F:F9AE': { bytes: 3, size: 3, lines: ['            jsr   BattleTextY_GS            ; (was ldy btl_msgdraw_y)'],
-               why: 'DrawBattleString: the text is higher (support.s)' },
-  '0F:F9CA': { bytes: 5, size: 3, lines: ['            jsr   BattleTextTop_GS          ; (was sta ($8A),y / iny / inx / inx)'],
-               why: 'DrawBattleString: the empty top row is not drawn over the border (support.s)' },
-  '0C:9A31': { bytes: 3, size: 3, lines: ['            jsr   CursorUp8_GS              ; (was sta btlcurs_positions-1,y)'],
-               why: 'battle menu: the cursor one row higher (support.s)' },
-  '0C:9BFD': { bytes: 3, size: 3, lines: ['            jsr   CursorUp16_GS             ; (was sta btlcurs_positions-1,y)'],
-               why: 'battle item menu: the cursor two rows higher (support.s)' },
-  '0C:9C0B': { bytes: 3, size: 3, lines: ['            jsr   CursorUp16_GS             ; (was sta btlcurs_positions-1,y)'],
-               why: 'battle drink menu: the cursor two rows higher (support.s)' },
-  '0C:9C4F': { bytes: 3, size: 3, lines: ['            jsr   CursorMagic_GS            ; (was sta btlcursspr_y)'],
-               why: 'battle magic menu: the cursor two rows higher (support.s)' },
+  '0F:F300': code(2, 'ldx #20', 'was 21',
+                  'battle screen: a status box one row higher'),
+  '0F:F305': code(2, 'ldx #14', 'was 15',
+                  'battle screen: a status box one row higher'),
+  '0F:F30A': code(2, 'ldx #8', 'was 9',
+                  'battle screen: a status box one row higher'),
+  '0F:F30F': code(2, 'ldx #2', 'was 3',
+                  'battle screen: a status box one row higher'),
+  '0C:AAAA': code(3, 'jsr StatusAddr_GS', 'was jsr WaitForVBlank_L',
+                  'battle screen: the status text one row higher (support.s)'),
+  '0F:F59E': code(3, 'jsr BattleBoxY_GS', 'was ldy btl_msgdraw_y',
+                  'DrawBattleBox: the box is higher (support.s)'),
+  '0F:F5BA': code(3, 'jsr BattleBoxH_GS', 'was lda btl_msgdraw_height',
+                  'DrawBattleBox: the box has one row less (support.s)'),
+  '0F:F9AE': code(3, 'jsr BattleTextY_GS', 'was ldy btl_msgdraw_y',
+                  'DrawBattleString: the text is higher (support.s)'),
+  '0F:F9CA': code(5, 'jsr BattleTextTop_GS', 'was sta ($8A),y / iny / inx / inx',
+                  'DrawBattleString: the empty top row is not drawn over the border (support.s)'),
+  '0C:9A31': code(3, 'jsr CursorUp8_GS', 'was sta btlcurs_positions-1,y',
+                  'battle menu: the cursor one row higher (support.s)'),
+  '0C:9BFD': code(3, 'jsr CursorUp16_GS', 'was sta btlcurs_positions-1,y',
+                  'battle item menu: the cursor two rows higher (support.s)'),
+  '0C:9C0B': code(3, 'jsr CursorUp16_GS', 'was sta btlcurs_positions-1,y',
+                  'battle drink menu: the cursor two rows higher (support.s)'),
+  '0C:9C4F': code(3, 'jsr CursorMagic_GS', 'was sta btlcursspr_y',
+                  'battle magic menu: the cursor two rows higher (support.s)'),
 
   // CyclePalettes: the fade steps the IIgs CLUT (Main.s, PalCycApply) instead of palette RAM, which would remap the
   // fixed palette and redraw the background on every step
-  '0F:D962': { bytes: 3, size: 3, lines: ['            jsr   PalCycDraw_GS             ; (was jsr PalCyc_DrawPalette)'],
-               why: 'CyclePalettes: pass the fade step to the CLUT fade (support.s)' },
-  '0F:D97F': { bytes: 3, size: 3, lines: ['            jmp   PalCycEnd_GS              ; (was jmp SwapPRG_L)'],
-               why: 'CyclePalettes: the fade is over (support.s)' },
+  '0F:D962': code(3, 'jsr PalCycDraw_GS', 'was jsr PalCyc_DrawPalette',
+                  'CyclePalettes: pass the fade step to the CLUT fade (support.s)'),
+  '0F:D97F': code(3, 'jmp PalCycEnd_GS', 'was jmp SwapPRG_L',
+                  'CyclePalettes: the fade is over (support.s)'),
 
   // BattleFadeOut: the shades on the IIgs CLUT too (the same remap and redraw at each shade; and the screen must be
   // black before the ROM loads the next screen's CHR-RAM)
-  '0C:ABCC': { bytes: 3, size: 3, lines: ['            jsr   BtlShade_GS               ; (was jsr FadeOutOneShade)'],
-               why: 'BattleFadeOut: pass the shade to the CLUT fade (support.s)' },
-  '0C:ABD2': { bytes: 3, size: 3, lines: ['            jsr   BtlShadeDec_GS            ; (was dec $68B4)'],
-               why: 'BattleFadeOut: the fade is over after the last shade (support.s)' },
+  '0C:ABCC': code(3, 'jsr BtlShade_GS', 'was jsr FadeOutOneShade',
+                  'BattleFadeOut: pass the shade to the CLUT fade (support.s)'),
+  '0C:ABD2': code(3, 'jsr BtlShadeDec_GS', 'was dec $68B4',
+                  'BattleFadeOut: the fade is over after the last shade (support.s)'),
+
+  // The story screens' shutters (bridge and ending scenes): the NES switches the nametable every few scanlines with
+  // timed loops; record the shutters instead (Main.s, FF1_RenderScreen, draws them)
+  '0D:B94E': code(38, 'jsr ShutterClose_GS', 'was the timed nametable switches',
+                  'Story_CloseShutters: record the shutters for the renderer (support.s)'),
+  '0D:B99C': code(38, 'jsr ShutterOpen_GS', 'was the timed nametable switches',
+                  'Story_OpenShutters: record the shutters for the renderer (support.s)'),
 
   // The delay loops after a VBlank wait, so that the next WaitForVBlank wasn't called in the same VBlank: the wait is
   // a yield here, so they only took time from the renderer.  (The loops that time raster effects stay.)
-  '0B:A100': { bytes: 5, size: 0, why: 'Chaos death: the delay loop after the VBlank wait' },
-  '0C:932F': { bytes: 5, size: 0, why: 'WaitFrames_BattleResult: the delay loop after the VBlank wait' },
-  '0F:F465': { bytes: 6, size: 0, why: 'BattleScreenShake: the delay loop between its 2 frames' },
+  '0B:A100': drop(5, 'Chaos death: the delay loop after the VBlank wait'),
+  '0C:932F': drop(5, 'WaitFrames_BattleResult: the delay loop after the VBlank wait'),
+  '0F:F465': drop(6, 'BattleScreenShake: the delay loop between its 2 frames'),
 
   // php / pla / and #n / pha / plp: on the 65816, bits 4 and 5 of P are the register widths (X and M) and must
   // stay set.  (MathBuf_NZ's and #$7F, at 0C:AF48, keeps them.)
-  '0B:9EB9': { bytes: 2, size: 2, lines: ['            and   #$B1                      ; (was and #$81: keep M and X)'],
-               why: 'MultiByteCmp: the flags mask must keep the 8-bit registers' },
-  '0C:ADF7': { bytes: 2, size: 2, lines: ['            and   #$B1                      ; (was and #$81: keep M and X)'],
-               why: 'MathBuf_Compare: the flags mask must keep the 8-bit registers' },
-  '0C:AE04': { bytes: 2, size: 2, lines: ['            and   #$31                      ; (was and #$01: keep M and X)'],
-               why: 'MathBuf_Compare: the flags mask must keep the 8-bit registers' },
+  '0B:9EB9': code(2, 'and #$B1', 'was and #$81: keep M and X',
+                  'MultiByteCmp: the flags mask must keep the 8-bit registers'),
+  '0C:ADF7': code(2, 'and #$B1', 'was and #$81: keep M and X',
+                  'MathBuf_Compare: the flags mask must keep the 8-bit registers'),
+  '0C:AE04': code(2, 'and #$31', 'was and #$01: keep M and X',
+                  'MathBuf_Compare: the flags mask must keep the 8-bit registers'),
 
   // The name input screen: the letters' box ended in tile row 27, below the screen (y_offset = 16).  It has one row
   // less, under its top border
-  '0E:9F47': { bytes: 2, size: 2, lines: ['            adc   #$48                      ; (was $50)'],
-               why: 'name input: the cursor one row higher' },
-  '0E:9FD7': { bytes: 2, size: 2, lines: ['            lda   #$13                      ; (was $14)'],
-               why: 'name input: the letters box one row shorter' },
-  '0E:9FFD': { bytes: 2, size: 2, lines: ['            lda   #$09                      ; (was $0A)'],
-               why: 'name input: the letters one row higher' },
+  '0E:9F47': code(2, 'adc #$48', 'was $50',
+                  'name input: the cursor one row higher'),
+  '0E:9FD7': code(2, 'lda #$13', 'was $14',
+                  'name input: the letters box one row shorter'),
+  '0E:9FFD': code(2, 'lda #$09', 'was $0A',
+                  'name input: the letters one row higher'),
 
   // The main menu, fitted in tile rows 2 - 26 (y_offset = 16; it was in rows 1 - 28).  The characters' boxes have 12
   // rows, not 14: without the empty row under the top border, and with one empty row above MAGIC, not two.  The
   // upper ones start in row 2, the lower ones in row 15, as before.  The option box has 12 rows, with its text one
   // row higher.  The boxes' dimensions are in DATA_PATCHES.
-  '0E:B916': { bytes: 2, size: 0, why: 'main menu: the option text is not one line lower (inc dest_y)' },
-  '0E:B984': { bytes: 4, size: 3, lines: ['            jsr   CharBoxText_GS            ; (was lda #>str_buf / sta text_ptr+1)'],
-               why: 'main menu: the text of a character box one row higher (support.s)' },
-  '0E:B9BE': { bytes: 2, size: 2, lines: ['            adc   #$09                      ; (was $0A)'],
-               why: 'main menu: the MP one row higher' },
-  '0E:B9FC': { bytes: 2, size: 2, lines: ['            sbc   #7                        ; (was 8)'],
-               why: 'main menu: the MP one row higher, back to the first row' },
-  '0E:B64B': { bytes: 2, size: 2, lines: ['            lda   #$80                      ; (was $88)'],
-               why: 'main menu: the sprites of the lower characters one row higher' },
-  '0E:B7B5': { bytes: 5, size: 3, lines: ['            jmp   SubCursor_GS              ; (was sta spr_y / jmp DrawCursor)'],
-               why: 'main menu: the cursor of the lower characters one row higher (support.s)' },
-  '0E:B7BF': { bytes: 4, size: 3, lines: ['            jsr   MenuCursor_GS             ; (was sta spr_y / lda #$10)'],
-               why: 'main menu: the cursor one row higher (support.s)' },
+  '0E:B916': drop(2, 'main menu: the option text is not one line lower (inc dest_y)'),
+  '0E:B984': code(4, 'jsr CharBoxText_GS', 'was lda #>str_buf / sta text_ptr+1',
+                  'main menu: the text of a character box one row higher (support.s)'),
+  '0E:B9BE': code(2, 'adc #$09', 'was $0A',
+                  'main menu: the MP one row higher'),
+  '0E:B9FC': code(2, 'sbc #7', 'was 8',
+                  'main menu: the MP one row higher, back to the first row'),
+  '0E:B64B': code(2, 'lda #$80', 'was $88',
+                  'main menu: the sprites of the lower characters one row higher'),
+  '0E:B7B5': code(5, 'jmp SubCursor_GS', 'was sta spr_y / jmp DrawCursor',
+                  'main menu: the cursor of the lower characters one row higher (support.s)'),
+  '0E:B7BF': code(4, 'jsr MenuCursor_GS', 'was sta spr_y / lda #$10',
+                  'main menu: the cursor one row higher (support.s)'),
 
   // The other menus, fitted in tile rows 2 - 26.  The boxes' dimensions are in DATA_PATCHES.  The boxes that
   // lose the empty row under their top border have their text one row higher (DrawBoxTight_GS, support.s).
@@ -225,36 +250,36 @@ const PATCHES = {
   //   Status: everything one row higher.
   //   Weapon and armor: the title boxes, and the characters' (5 rows, not 6): character n's are n rows higher.
   //   Shops: the command box and the gold box.
-  '0E:B8F2': { bytes: 3, size: 3, lines: ['            jmp   MenuDrawBox_GS            ; (was jmp DrawBox)'],
-               why: 'item and magic menus: the title and the description (support.s)' },
-  '0E:B4FC': { bytes: 2, size: 2, lines: ['            lda   #$18                      ; (was $20)'],
-               why: 'status screen: the sprite one row higher' },
-  '0E:BE79': { bytes: 3, size: 3, lines: ['            jmp   DrawBoxTight_GS           ; (was jmp DrawBox)'],
-               why: 'equip menus: the text one row higher in its box (support.s)' },
-  '0E:BEC1': { bytes: 5, size: 3, lines: ['            jmp   EquipCursor_GS            ; (was sta spr_y / jmp DrawCursor)'],
-               why: 'equip menus: the cursor (support.s)' },
-  '0F:ED01': { bytes: 4, size: 3, lines: ['            jsr   EquipRow_GS               ; (was sta dest_y / lda #BANK_ITEMS)'],
-               why: 'equip menus: the rows of the equipment (support.s)' },
-  '0E:AA54': { bytes: 4, size: 3, lines: ['            jsr   ShopBoxH_GS               ; (was sta box_ht / lda #$0E)'],
-               why: 'shops: the command box and the gold box have one row less (support.s)' },
-  '0E:AA3E': { bytes: 3, size: 3, lines: ['            jmp   ShopDrawBox_GS            ; (was jmp DrawBox)'],
-               why: 'shops: their text one row higher (support.s)' },
-  '0E:A931': { bytes: 3, size: 3, lines: ['            jsr   ShopCursor_GS             ; (was jsr ShopFrame)'],
-               why: 'shops: the cursor of the command box one row higher (support.s)' },
+  '0E:B8F2': code(3, 'jmp MenuDrawBox_GS', 'was jmp DrawBox',
+                  'item and magic menus: the title and the description (support.s)'),
+  '0E:B4FC': code(2, 'lda #$18', 'was $20',
+                  'status screen: the sprite one row higher'),
+  '0E:BE79': code(3, 'jmp DrawBoxTight_GS', 'was jmp DrawBox',
+                  'equip menus: the text one row higher in its box (support.s)'),
+  '0E:BEC1': code(5, 'jmp EquipCursor_GS', 'was sta spr_y / jmp DrawCursor',
+                  'equip menus: the cursor (support.s)'),
+  '0F:ED01': code(4, 'jsr EquipRow_GS', 'was sta dest_y / lda #BANK_ITEMS',
+                  'equip menus: the rows of the equipment (support.s)'),
+  '0E:AA54': code(4, 'jsr ShopBoxH_GS', 'was sta box_ht / lda #$0E',
+                  'shops: the command box and the gold box have one row less (support.s)'),
+  '0E:AA3E': code(3, 'jmp ShopDrawBox_GS', 'was jmp DrawBox',
+                  'shops: their text one row higher (support.s)'),
+  '0E:A931': code(3, 'jsr ShopCursor_GS', 'was jsr ShopFrame',
+                  'shops: the cursor of the command box one row higher (support.s)'),
 
   // New Game: the DEBUG_PARTY option (Config.s)
-  '0F:C0B1': { bytes: 3, size: 3, lines: ['            jsr   PartyGen_GS               ; (was jsr NewGamePartyGeneration)'],
-               why: 'new game: an option skips the party generation (support.s)' },
+  '0F:C0B1': code(3, 'jsr PartyGen_GS', 'was jsr NewGamePartyGeneration',
+                  'new game: an option skips the party generation (support.s)'),
 
   // The battle's controller reads: strobe $4016 and ROR the 8 buttons into btl_input (A ends in bit 0)
-  '0B:9A06': { bytes: 24, size: 3, lines: ['            jsr   ReadJoyBattle_GS          ; (was the strobe and the 8 reads of $4016 into btl_input)'],
-               why: 'GetJoyInput: the runtime controller byte, bits reversed (support.s)' },
-  '0C:97CA': { bytes: 24, size: 3, lines: ['            jsr   ReadJoyBattle_GS          ; (was the strobe and the 8 reads of $4016 into btl_input)'],
-               why: 'DoFrame_WithInput: the runtime controller byte, bits reversed (support.s)' },
+  '0B:9A06': code(24, 'jsr ReadJoyBattle_GS', 'was the strobe and the 8 reads of $4016 into btl_input',
+                  'GetJoyInput: the runtime controller byte, bits reversed (support.s)'),
+  '0C:97CA': code(24, 'jsr ReadJoyBattle_GS', 'was the strobe and the 8 reads of $4016 into btl_input',
+                  'DoFrame_WithInput: the runtime controller byte, bits reversed (support.s)'),
 
   // WaitForVBlank: enable the NMI and spin until it fires and returns to WaitForVBlank's caller
-  '0F:FEA8': { bytes: 19, size: 3, lines: ['            jmp   WaitForVBlank_GS          ; (was: enable the NMI, spin until it returns from here)'],
-               why: 'WaitForVBlank: yield until the next frame (support.s)' },
+  '0F:FEA8': code(19, 'jmp WaitForVBlank_GS', 'was: enable the NMI, spin until it returns from here',
+                  'WaitForVBlank: yield until the next frame (support.s)'),
 };
 
 /**
@@ -327,32 +352,23 @@ const h4 = (v) => hex4(v).slice(1);
 // A Merlin32-safe expression: symbols and numbers joined by + / - (Merlin32 evaluates left to right)
 const SAFE_EXPR = /^(?:[A-Za-z_][A-Za-z0-9_]*|\$[0-9A-Fa-f]+|%[01]+|\d+)(?:[+-](?:[A-Za-z_][A-Za-z0-9_]*|\$[0-9A-Fa-f]+|%[01]+|\d+))*$/;
 
-// The register hooks that exist (rom/rom_inject.s)
-const HOOKS = new Set(fs.readFileSync(path.join(PROJECT_ROOT, 'src', 'rom', 'rom_inject.s'), 'latin1')
-  .split(/\r?\n/).map((l) => (l.match(/^([A-Z]{3}_[0-9A-F]{4}(?:_[XY])?)\b/) || [])[1]).filter(Boolean));
-
-// The helper macros that exist (rom/rom_inject.s): the helpers use them when one does the job
-const MACROS = new Set(fs.readFileSync(path.join(PROJECT_ROOT, 'src', 'rom', 'rom_inject.s'), 'latin1')
-  .split(/\r?\n/).map((l) => (l.match(/^([A-Z][A-Z0-9_]*)\s+mac\b/i) || [])[1]).filter(Boolean));
+// rom/rom_inject.s: the register hooks that exist, and the helper macros (the helpers use them when one
+// does the job)
+const ROM_INJECT = fs.readFileSync(path.join(PROJECT_ROOT, 'src', 'rom', 'rom_inject.s'), 'latin1').split(/\r?\n/);
+const HOOKS = new Set(ROM_INJECT.map((l) => (l.match(/^([A-Z]{3}_[0-9A-F]{4}(?:_[XY])?)\b/) || [])[1]).filter(Boolean));
+const MACROS = new Set(ROM_INJECT.map((l) => (l.match(/^([A-Z][A-Z0-9_]*)\s+mac\b/i) || [])[1]).filter(Boolean));
 
 // MMC1 register writes: the register is selected by address bits 13-14
 const MMC1_HOOK = (v) => `STA_MMC1_REG${(v >> 13) & 3}`;
 
 const nop = (n) => (n > 0 ? [`            ds    ${n},$EA                 ; (NOP padding: the ROM layout is kept)`] : []);
 
-function fmt(code, comment) {
-  return comment ? `${code.padEnd(51)} ${comment}` : code;
-}
-const ins = (mn, operand) => `            ${mn.padEnd(5)} ${operand || ''}`.replace(/\s+$/, '');
-
 // ---------------------------------------------------------------------------------------------------
 
 const all = readBanks();
 const banks = all.banks;
 
-// Global label names: Merlin32 can use any of them in any segment (the segment has its own bank, the
-// fixed bank, and the other banks' labels as equates, xbank_XX.s)
-// ca65 labels are local to their bank (its object module) unless exported, so two banks can have a
+// Global label names.  ca65 labels are local to their bank (its object module) unless exported, so two banks can have a
 // label of the same name.  A segment has its own bank, the fixed bank and the other banks' exports
 // (xbank_XX.s), so a switched bank's label is renamed Name_XX when the fixed bank has a label of that
 // name, or (not exported) when another bank exports one.
@@ -379,18 +395,6 @@ const usableBankEquate = (n) => bankEquateCount.get(n) === 1 && !includeValues.h
 // Names Merlin32 or the runtime source already uses in the ROM segments: written as values instead
 const RESERVED = new Set(['tmp', 'A', 'X', 'Y']);
 
-/** The address of the unnamed label a :+ / :- reference in a line at addr reaches */
-function anonTarget(bank, addr, dir, lineIndexAddr) {
-  const list = bank.anon;
-  const n = dir.length;
-  if (dir[0] === '+') {
-    const after = list.filter((a) => a > lineIndexAddr);
-    return after[n - 1];
-  }
-  const before = list.filter((a) => a <= lineIndexAddr);
-  return before[before.length - n];
-}
-
 // ---------------------------------------------------------------------------------------------------
 
 function convertBank(b, ctx) {
@@ -398,13 +402,6 @@ function convertBank(b, ctx) {
   const r = resolvers[b];
   const out = [];
   const lines = bank.lines;
-
-  // The label names at each address (for branches), and the scope of each address
-  const anonIndex = new Map(bank.anon.map((a, i) => [a, i]));
-  const scopeAt = new Map();
-  for (const x of lines) if (x.addr !== null && x.bytes.length) scopeAt.set(x.addr, x.scope);
-  const labelLines = new Map();         // addr -> scope of the line that carries the label
-  for (const x of lines) if (x.p.labels.length && x.addr !== null) labelLines.set(x.addr, x.scope);
 
   const merlinLabel = (lab, x) => {
     if (lab === ':') return `:u${h4(x.addr)}`;
@@ -576,10 +573,6 @@ function convertBank(b, ctx) {
     return false;
   }
 
-  function lineHasLabel(i) {
-    return lines[i].p.labels.length > 0;
-  }
-
   /** Is there a label on any line after index a, up to and including index c? */
   function labelBetween(a, c) {
     for (let k = a + 1; k <= c; k++) if (lines[k].p.labels.length) return true;
@@ -654,8 +647,6 @@ function convertBank(b, ctx) {
     // LDABRA v, lbl: lda #v / beq or bne lbl
     if (directive === 'LDABRA') {
       const target = (x.addr + 4 + ((x.bytes[3] << 24) >> 24)) & 0xFFFF;
-      const [v] = p.args.split(',').map((s) => s.trim());
-      const imm = merlinExpr(v.replace(/^</, ''), null, x.scope, x);
       out.push(fmt(ins('lda', `#${hex2(x.bytes[1])}`), `; ${h4(x.addr)} ${raw.trim()}`));
       out.push(ins(x.bytes[2] === 0xF0 ? 'beq' : 'bne', targetText(target, x)));
       return;
@@ -970,25 +961,24 @@ function makeContext() {
       const key = `I ${mn} ${ptr}`;
       const name = `_I${b}_${String(helpers[b].n++).padStart(3, '0')}`;
       if (mn === 'lda') return add(b, key, name, [`${name.padEnd(12)}MMC1_LDA_IND_Y ${ptr}`]);
-      const isLda = mn === 'lda';
-      const saveA = isLda ? [] : [ins('sta', SCRATCH_A)];
-      const getA = isLda ? [] : [ins('lda', SCRATCH_A)];
+      const saveA = ins('sta', SCRATCH_A);  // (sta / ora / and ...: A is the operand)
+      const getA = ins('lda', SCRATCH_A);
       const ptrHi = /^\$[0-9A-F]{2}$/.test(ptr) ? hex2(parseInt(ptr.slice(1), 16) + 1) : `${ptr}+1`;
       return add(b, key, name, [
-        `${name}`, ...saveA,
+        `${name}`, saveA,
         ins('lda', ptrHi),
         ins('bmi', `${name}H`),
         ins('bit', '#$FE'),
         ins('beq', `${name}Z`),
-        `${name}O`, ...getA,
+        `${name}O`, getA,
         ins(mn, `(${ptr}),y`),
         ins('rts'),
         `${name}H`.padEnd(12) + 'bit   #$40',
         ins('bne', `${name}O`),
-        ...getA, ins('phk'), ins('plb'), ins(mn, `(${ptr}),y`), ...restoreBank, ins('rts'),
+        getA, ins('phk'), ins('plb'), ins(mn, `(${ptr}),y`), ...restoreBank, ins('rts'),
         // zero page: the byte at ptr + Y in the direct page (no page crossing)
         `${name}Z`.padEnd(12) + `stx   ${SCRATCH_X}`,
-        ins('php'), ins('tya'), ins('clc'), ins('adc', ptr), ins('tax'), ins('plp'), ...getA,
+        ins('php'), ins('tya'), ins('clc'), ins('adc', ptr), ins('tax'), ins('plp'), getA,
         ins(mn, '$00,x'), ins('php'), ins('ldx', SCRATCH_X), ins('plp'), ins('rts'),
       ]);
     },

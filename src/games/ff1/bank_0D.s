@@ -3231,37 +3231,40 @@ Story_CloseShutters
             sta   soft2000                          ; B949 85 FF
 
             jsr   WaitForVBlank_L                   ; B94B 20 00 FE
-            jsr   WaitForShutterStart               ; B94E 20 E2 B9
+; IIgs: Story_CloseShutters: record the shutters for the renderer (support.s)
+            jsr   ShutterClose_GS           ; (was the timed nametable switches)
+;           JSR WaitForShutterStart                 ; B94E  (patched)
 
-            lda   #$07                              ; B951 A9 07
+;           LDA #$07                                ; B951  (patched)
 
 
 :ShutterLoop
-            pha                                     ; B953 48
+;           PHA                                     ; B953  (patched)
 
-            ldx   shutter_b                         ; B954 A6 62  wait for number of closed scanlines
+;           LDX shutter_b       ; wait for number of closed scanlines; B954  (patched)
 :ClosedLoop
-            jsr   Wait100Cycs                       ; B956 20 DB B9
-            dex                                     ; B959 CA
-            bne   :ClosedLoop                       ; B95A D0 FA
+;           JSR Wait100Cycs                         ; B956  (patched)
+;           DEX                                     ; B959  (patched)
+;           BNE @ClosedLoop                         ; B95A  (patched)
 
-            lda   #$00                              ; B95C A9 00  then switch to open NT
-            jsr   STA_2000                          ; B95E 8D 00 20  (sta $2000)
+;           LDA #$00            ; then switch to open NT; B95C  (patched)
+;           STA $2000                               ; B95E  (patched)
 
-            ldx   shutter_a                         ; B961 A6 61
+;           LDX shutter_a                           ; B961  (patched)
 :OpenLoop
 ; wait for number of open scanlines
-            jsr   Wait100Cycs                       ; B963 20 DB B9
-            dex                                     ; B966 CA
-            bne   :OpenLoop                         ; B967 D0 FA
+;           JSR Wait100Cycs                         ; B963  (patched)
+;           DEX                                     ; B966  (patched)
+;           BNE @OpenLoop                           ; B967  (patched)
 
-            lda   #$01                              ; B969 A9 01  then switch to closed NT
-            jsr   STA_2000                          ; B96B 8D 00 20  (sta $2000)
+;           LDA #$01            ; then switch to closed NT; B969  (patched)
+;           STA $2000                               ; B96B  (patched)
 
-            pla                                     ; B96E 68
-            sec                                     ; B96F 38
-            sbc   #1                                ; B970 E9 01
-            bne   :ShutterLoop                      ; B972 D0 DF
+;           PLA                                     ; B96E  (patched)
+;           SEC                                     ; B96F  (patched)
+;           SBC #1                                  ; B970  (patched)
+;           BNE @ShutterLoop                        ; B972  (patched)
+            ds    35,$EA                 ; (NOP padding: the ROM layout is kept)
 
 ; PAGECHECK @ShutterLoop
 
@@ -3312,9 +3315,11 @@ Story_OpenShutters
 ;  frame.
 
             jsr   WaitForVBlank_L                   ; B999 20 00 FE  wait for VBlank
-            jsr   WaitForShutterStart               ; B99C 20 E2 B9  then wait for the PPU to reach approx. shutter start time
+; IIgs: Story_OpenShutters: record the shutters for the renderer (support.s)
+            jsr   ShutterOpen_GS            ; (was the timed nametable switches)
+;           JSR WaitForShutterStart      ; then wait for the PPU to reach approx. shutter start time; B99C  (patched)
 
-            lda   #$07                              ; B99F A9 07  A is our down counter, that counts how many different shutters
+;           LDA #$07             ; A is our down counter, that counts how many different shutters; B99F  (patched)
 ;  we are going to animate.  There are 7 animations performed, but because
 ; the first two are off the top of the text box, only 5 are visible
 
@@ -3354,32 +3359,33 @@ Story_OpenShutters
 ;;
 
 :ShutterLoop
-            pha                                     ; B9A1 48  push shutter counter to stack to back it up
+;           PHA              ; push shutter counter to stack to back it up; B9A1  (patched)
 
-            ldx   shutter_a                         ; B9A2 A6 61  load number of not-quite-scanlines shutters are to be closed
+;           LDX shutter_a       ; load number of not-quite-scanlines shutters are to be closed; B9A2  (patched)
 :ClosedLoop
 ; and wait that long
-            jsr   Wait100Cycs                       ; B9A4 20 DB B9
-            dex                                     ; B9A7 CA
-            bne   :ClosedLoop                       ; B9A8 D0 FA  (each loop iteration = 105 cycles)
+;           JSR Wait100Cycs                         ; B9A4  (patched)
+;           DEX                                     ; B9A7  (patched)
+;           BNE @ClosedLoop   ; (each loop iteration = 105 cycles); B9A8  (patched)
 
-            lda   #$00                              ; B9AA A9 00  then switch the PPU over to the "open" NT
-            jsr   STA_2000                          ; B9AC 8D 00 20  (sta $2000)
+;           LDA #$00         ; then switch the PPU over to the "open" NT; B9AA  (patched)
+;           STA $2000                               ; B9AC  (patched)
 
-            ldx   shutter_b                         ; B9AF A6 62  load number of not-quite-scanlines shutters are to be opened
+;           LDX shutter_b       ; load number of not-quite-scanlines shutters are to be opened; B9AF  (patched)
 :OpenLoop
 ; and wait that long
-            jsr   Wait100Cycs                       ; B9B1 20 DB B9
-            dex                                     ; B9B4 CA
-            bne   :OpenLoop                         ; B9B5 D0 FA
+;           JSR Wait100Cycs                         ; B9B1  (patched)
+;           DEX                                     ; B9B4  (patched)
+;           BNE @OpenLoop                           ; B9B5  (patched)
 
-            lda   #$01                              ; B9B7 A9 01  then close the shutters again by switching
-            jsr   STA_2000                          ; B9B9 8D 00 20  (sta $2000)
+;           LDA #$01         ; then close the shutters again by switching; B9B7  (patched)
+;           STA $2000        ;  the PPU over to the "closed" NT; B9B9  (patched)
 
-            pla                                     ; B9BC 68  pull the loop counter from the stack
-            sec                                     ; B9BD 38
-            sbc   #1                                ; B9BE E9 01  and count it down
-            bne   :ShutterLoop                      ; B9C0 D0 DF  keep repeating this loop (draw another shutter) until it expires
+;           PLA              ; pull the loop counter from the stack; B9BC  (patched)
+;           SEC                                     ; B9BD  (patched)
+;           SBC #1           ; and count it down    ; B9BE  (patched)
+;           BNE @ShutterLoop ; keep repeating this loop (draw another shutter) until it expires; B9C0  (patched)
+            ds    35,$EA                 ; (NOP padding: the ROM layout is kept)
 ;  7 iterations -- so 7 shutters are drawn (but only 5 visible)
 
 ; PAGECHECK @ShutterLoop   ; assert that loop doesn't cross a page boundary (would mess with timing)
