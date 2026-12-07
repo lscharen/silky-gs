@@ -25,7 +25,6 @@ npm run build:all       # All games
 
 npm run build-image     # Package built binaries into Target.2mg ProDOS disk image
 npm run build:dist      # Two 800KB disks per game in emu/ (build-single.bat <game>): <App>.2mg (app at the root, icon in Icons/) and <App>-boot.2mg (bootable: dist/GSBoot.2mg + the app as System/Start; scripts/make-boot-disk.bat remakes the template)
-npm run build-image:ff1 # FF1 doesn't fit an 800KB disk: emu/FinalFantasyGS-boot.2mg, a 4MB bootable copy of dist/GSBoot.2mg with the game as System/Start (scripts/build-large-image.js: Cadius can't resize, so it makes a new volume, copies the files and the boot blocks)
 npm run run             # Build Target.2mg and launch GSSquared (scripts/run.gs2): boots a fresh copy of dist/GSOS.2mg (800KB GS/OS 6 with the Finder; scripts/make-gsos-disk.bat remakes it from a full system disk) in slot 7 drive 1, with Target.2mg in drive 2
 npm run debug:<game>    # Launch Crossrunner debugger (smb, bf, lo, wump, eb, dk, ic, mb)
 ```
