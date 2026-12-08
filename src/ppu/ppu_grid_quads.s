@@ -550,6 +550,9 @@ gridDrawDirty
             stz   tmp7                    ; Cells erased
             stz   gbEraseW
             stz   gbExposeW
+            stz   gbEraseC
+            stz   gbEOC
+            stz   gbEOW
             FIN
             lda   GridLPtr
             dec
@@ -620,6 +623,12 @@ gridDrawDirty
             ADD32 gsEraseWords
             lda   gbExposeW
             ADD32 gsExposeWords
+            lda   gbEraseC
+            ADD32 gsEraseCells
+            lda   gbEOC
+            ADD32 gsEOCells
+            lda   gbEOW
+            ADD32 gsEOWords
             FIN
             jsr   gridSpriteTiles
             sta   gsLastSprTiles
@@ -713,6 +722,9 @@ GQ_CARRY    mac
             mx    %00
 gqExposeOp
             tyx
+            DO    GRID_CELL_STATS
+            jsr   gqEOStat
+            FIN
             ldal  gqGrid,x                ; erase | expose quadrants: the high byte read at +1 is in the low
             oral  gqGrid+1,x              ; byte (bits 8-15 hold the next cell's erase byte)
             and   #GQ_ERASE
@@ -777,6 +789,9 @@ gqClearOp
             mx    %00
 gqExposeZOp
             tyx
+            DO    GRID_CELL_STATS
+            jsr   gqEOStat
+            FIN
             ldal  gqGrid,x                ; erase | expose quadrants (as gqExposeOp)
             oral  gqGrid+1,x
             and   #GQ_ERASE
@@ -822,6 +837,45 @@ gqClearZOp
             lda   #0
             sta   gqGrid,y
             rts
+
+; (GRID_CELL_STATS) The erase-only counts, from the expose handlers: cells the erase pass copied, those
+; with nothing to expose (no new sprite on them), and the words of the quadrants that are erased but not
+; exposed.  X = cell (preserved), DBR = $01, Y preserved.
+            DO    GRID_CELL_STATS
+            mx    %00
+gqEOStat
+            ldal  PPU_MEM+GRID_CELL_SCR,x
+            and   #$FFFE
+            bne   *+3
+            rts                           ; Pad cell
+            phx
+            ldal  gqGrid,x
+            pha                           ; 1,s: erase (low byte) | expose (high byte)
+            and   #GQ_ERASE
+            beq   :out
+            ldal  gbEraseC
+            inc
+            stal  gbEraseC
+            lda   1,s
+            and   #GQ_EXPOSE
+            bne   :part
+            ldal  gbEOC
+            inc
+            stal  gbEOC
+:part       lda   1,s
+            xba
+            eor   #$FFFF
+            and   1,s
+            and   #GQ_ERASE
+            tax
+            ldal  gqQuadWords,x
+            clc
+            adcl  gbEOW
+            stal  gbEOW
+:out        pla
+            plx
+            rts
+            FIN
 
 ; Mark a whole cell for erase + expose.  X = cell.  DBR = K.
             mx    %00
@@ -1351,6 +1405,9 @@ gqSkipCascade
             DO    1-SPRITE_CLIP
             mx    %00
 gridSetupSprite8
+            DO    GRID_CELL_STATS         ; (counts: a redrawn sprite's quadrants are exposed, not erase-only)
+            jmp   gridMarkSprite8
+            FIN
             phx
             phb
             phk
@@ -1374,6 +1431,9 @@ gridSetupSprite8
 
             mx    %00
 gridSetupSprite16
+            DO    GRID_CELL_STATS
+            jmp   gridMarkSprite16
+            FIN
             phx
             phb
             phk
@@ -1449,6 +1509,9 @@ gbErase     dw    0
 gbExpose    dw    0
 gbEraseW    dw    0                         ; (GRID_CELL_STATS) words erased / exposed this frame
 gbExposeW   dw    0
+gbEraseC    dw    0                         ; (GRID_CELL_STATS) erase-only counts this frame (gqEOStat)
+gbEOC       dw    0
+gbEOW       dw    0
 
 ; The OAM coordinate tables gridRowLo, gridRowHi, gridKCls, gridColOff and gridPCls (read with 8-bit
 ; index registers in gridMarkSprite8/16) and gqSC / gqSI / gqSkip are in core/Data.s, page-aligned

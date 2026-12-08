@@ -285,7 +285,8 @@ async function main() {
             const g = {};
             names.forEach((n, i) => { g[n] = m.readUInt32LE(at + 8 + i * 4); });
             const rest = at + 8 + names.length * 4;
-            ['bgFrames', 'metatiles', 'mtCells', 'attrFrames', 'eraseWords', 'exposeWords']
+            ['bgFrames', 'metatiles', 'mtCells', 'attrFrames', 'eraseWords', 'exposeWords', 'eraseCells', 'eoCells',
+             'eoWords']
                 .forEach((n, i) => { g[n] = m.readUInt32LE(rest + i * 4); });
             result.grid = g;
         }
