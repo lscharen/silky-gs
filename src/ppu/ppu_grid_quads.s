@@ -18,11 +18,19 @@
 ; jump to its handler, pokes an RTS over the first unused entry and calls the array:
 ;
 ;   erase:  copy the erase quadrants (the cell is left as it is)
-;   expose: copy the erase and expose quadrants, then zero the cell (this is also the end-of-frame clear)
+;   expose: copy the erase and expose quadrants, then carry the cell into the next frame (8x16 sprites)
+;           or zero it (8x8 sprites)
 ;
-; The sprites drawn this frame are recorded the same way, as "ldy #cell / jsr gqR8_n" (gqR16_n) entries, so
-; the next frame replays them into the erase nibble by calling the array (with X = the cell list's write
-; pointer, which the replay routines keep in X).
+; The sprites drawn this frame must be erased next frame.  With 8x16 sprites, the expose nibble is exactly
+; where they were drawn, so the expose pass (gqClearOp after a full render) moves it into the erase
+; nibble and keeps the cells that still have quadrants on the list, compacted in place (GridKPtr: the
+; entry it writes is never past the one running).  Those cells start the next frame's list.
+;
+; With 8x8 sprites, which the skip can leave on the screen (GRID_SPRITE_SKIP), the cells are zeroed and
+; every sprite is recorded instead, as a "ldy #cell / jsr gqR8_n" entry at its OAM index, which the next
+; frame replays into the erase nibble by calling the array (with X = the cell list's write pointer, which
+; the replay routines keep in X).  A sprite that is still unchanged has its record made a no-op
+; (gqSkipPrepare), so its own quadrants don't reach it; carried quadrants could not be told apart.
 
             DO    ENABLE_DIRTY_RENDERING
 
@@ -32,10 +40,10 @@ GQ_PITCH2X2 equ   {GQ_PITCH2*2}
 GQ_MAXREC   equ   64                        ; One record per OAM entry
 GQ_TALL     equ   $8000                     ; 8x16 sprite
 GQ_MAXCELLS equ   {GQ_ROWS*{GRID_COLS+1}}  ; Every cell of the padded grid: a cell is listed on its first touch only,
-                                            ; and only gqExposeOp / gqClearOp zero it, before gqSwap empties the list
+                                            ; and the expose / clear handlers drop it from the list when they zero it
 GQ_ENTRY    equ   6                         ; ldy #cell / jsr gqCellOp
 GQ_CODEBYTES equ  {GQ_MAXCELLS+1}*GQ_ENTRY  ; +1 entry for the RTS
-GQ_RENTRY   equ   6                         ; ldy #cell / jsr gqR8_n|gqR16_n
+GQ_RENTRY   equ   6                         ; ldy #cell / jsr gqR8_n
 GQ_RECBYTES equ   {GQ_MAXREC+1}*GQ_RENTRY
 GQ_ERASE    equ   $001E                     ; Erase nibble (mask * 2)
 GQ_EXPOSE   equ   $1E00                     ; Expose nibble (mask * 2 << 8)
@@ -259,13 +267,18 @@ gqInitTables
 
             lda   #gqRec                  ; Current records in the first array, none previous
             sta   gqRecBase
-            sta   gqRecPtr
             sta   gqRecEnd
             lda   #gqRec+GQ_RECBYTES
             sta   gqPrevBase
             sta   gqPrevEnd
             lda   #gqCode+1               ; Empty cell array (points at the first operand)
             sta   GridLPtr
+            sta   GridKPtr
+            sep   #$20                    ; (the cell array is in this bank)
+            phk
+            pla
+            sta   GridKPtr+2
+            rep   #$20
             plb
             rts
 
@@ -366,16 +379,15 @@ gqPKC1
             tax
             rep   #$30                    ; X high byte is 0
             mx    %00
-
-            ldy   gqRecPtr                ; Record "ldy #cell / jsr gqR8_n" for the next frame
+            lda   2,s                     ; Record "ldy #cell / jsr gqR8_n" at the sprite's OAM index for
+            lsr                           ; the next frame: entry OAM offset / 4 = offset * 3 / 2 (C = 0)
+            adc   2,s
+            adc   gqRecBase
+            tay
             lda   gqCell
             sta:  $0001,y
             lda   gqR8Tbl,x
             sta:  $0004,y
-            tya                           ; The next record down: the sprites are drawn last to first
-            sec
-            sbc   #GQ_RENTRY
-            sta   gqRecPtr
             ldy   gqCell
             jmp   (gqM8Tbl,x)             ; Marks the cells, then plb / plx / rts
 
@@ -418,16 +430,6 @@ gqPKC2
             tax
             rep   #$30                    ; X high byte is 0
             mx    %00
-
-            ldy   gqRecPtr                ; Record "ldy #cell / jsr gqR16_n" for the next frame
-            lda   gqCell
-            sta:  $0001,y
-            lda   gqR16Tbl,x
-            sta:  $0004,y
-            tya                           ; The next record down: the sprites are drawn last to first
-            sec
-            sbc   #GQ_RENTRY
-            sta   gqRecPtr
             ldy   gqCell
             jmp   (gqM16Tbl,x)            ; Marks the cells, then plb / plx / rts
 
@@ -447,11 +449,12 @@ gridDrawDirty
             jsr   gqSkipPrepare           ; Unchanged sprites: their old records become no-ops
             FIN
 
-; 1. Replay the previous frame's sprites into the erase nibble: call the record array
+; 1. Replay the previous frame's 8x8 sprites into the erase nibble: call the record array.  (8x16
+;    sprites are in the erase nibble already: the expose pass carried them.)
 
+            lda   gqPrevTall
+            bne   :rdone
             ldx   gqPrevEnd
-            cpx   gqPrevBase
-            beq   :rdone
             sep   #$20
             mx    %10
             lda   #$60                    ; RTS after the last record
@@ -547,17 +550,24 @@ gridDrawDirty
             FIN
             jsr   _ShadowOn
 
-; 5. Expose and clear every cell
+; 5. Expose every cell, and carry it into the next frame
 
             DO    GRID_CELL_STATS
             stz   tmp7                    ; Cells exposed
             FIN
+            lda   #gqCode+1               ; The cells kept are written from the start of the array
+            sta   GridKPtr
             lda   GridLPtr
             dec
             tax
             ldy   #$0101                  ; Run with DBR = $01 (the expose routines index the SHR page)
+            lda   _ppuctrl                ; 8x16 sprites: carry the cells; 8x8: zero them (records)
+            and   #NES_PPUCTRL_SPRSIZE
+            beq   :ex8
             lda   #gqExposeOp
-            jsr   gqRunCells
+            bra   :ex
+:ex8        lda   #gqExposeZOp
+:ex         jsr   gqRunCells
             DO    GRID_CELL_STATS
             lda   tmp7
             sta   gbExpose
@@ -658,13 +668,95 @@ gqEraseOp
             tax                           ; X = code field address
 :pp         jmp   $0000                   ; The copy routine returns to the cell array
 
-; Expose handler.  Y = cell.  DBR = $01, so the grid and cell tables are reached with long addressing and
-; the copy routine is entered with an indexed indirect jump (Y = SHR address).
+; Carry a cell into the next frame (gqExposeOp): its expose quadrants (where this frame's sprites were
+; drawn) become its erase quadrants, and a cell that has any is kept on the list (written at GridKPtr, never
+; past the entry running).  X = cell.  A is trashed.  (No labels: the beq skips the 11 bytes of the keep.)
+GQ_CARRY    mac
+            ldal  gqGrid+1,x
+            and   #GQ_ERASE
+            stal  gqGrid,x
+            beq   *+13
+            txa
+            sta   [GridKPtr]
+            lda   GridKPtr
+            clc
+            adc   #GQ_ENTRY
+            sta   GridKPtr
+            <<<
+
+; Expose handler (a frame of 8x16 sprites; gqExposeZOp for 8x8).  Y = cell.  DBR = $01, so the grid and
+; cell tables are reached with long addressing and the copy routine is entered with an indexed indirect
+; jump (Y = SHR address).  The cell is carried into the next frame (GQ_CARRY), except a pad cell, which
+; shows nothing: it is cleared and dropped.
             mx    %00
 gqExposeOp
             tyx
             ldal  gqGrid,x                ; erase | expose quadrants: the high byte read at +1 is in the low
             oral  gqGrid+1,x              ; byte (bits 8-15 hold the next cell's erase byte)
+            and   #GQ_ERASE
+            sta   tmp5                    ; mask * 2
+            ldal  PPU_MEM+GRID_CELL_SCR,x
+            DO    1-GRID_UNALIGNED_Y
+            beq   :pad
+            FIN
+            DO    GRID_UNALIGNED_Y
+            bit   #$0001                  ; Pad cell or edge cell (bit 0: the addresses are even, and
+            bne   :special                ; span $1Bxx - $9Cxx, so no high bit is free)
+            FIN
+            tay
+            GQ_CARRY
+            DO    GRID_CELL_STATS
+            inc   tmp7
+            FIN
+            ldx   tmp5
+            DO    GRID_CELL_STATS
+            ldal  gqQuadWords,x
+            clc
+            adcl  gbExposeW
+            stal  gbExposeW
+            FIN
+            jmp   (gridXQTbl,x)           ; The copy routine returns to the cell array
+:pad        lda   #0
+            stal  gqGrid,x
+            rts
+            DO    GRID_UNALIGNED_Y
+:special    and   #$FFFE
+            beq   :pad
+            tay                           ; Edge cell: its visible lines, whatever the mask (X = cell)
+            GQ_CARRY
+            ldal  PPU_MEM+GRID_CELL_EQ,x
+            lsr
+            lsr
+            lsr
+            lsr
+            tax
+            jmp   (gridXETbl,x)           ; (by the cell's erase routine set: top or bottom)
+            FIN
+
+; Clear handler (after a full render of 8x16 sprites).  Y = cell.  DBR = K.  As gqExposeOp, without the
+; copy: the cell's expose quadrants (the sprites the full render drew) become its erase quadrants.
+            mx    %00
+gqClearOp
+            lda   gqGrid+1,y
+            and   #GQ_ERASE
+            sta   gqGrid,y
+            beq   :out
+            tya                           ; Keep the cell on the list
+            sta   [GridKPtr]
+            lda   GridKPtr
+            clc
+            adc   #GQ_ENTRY
+            sta   GridKPtr
+:out        rts
+
+; The handlers for a frame of 8x8 sprites: zero the cell, so the next frame's list starts empty.  The
+; drawn sprites' records erase them next frame instead (their own record is the one gqSkipPrepare can
+; make a no-op, which lets an unchanged sprite be skipped; a carried quadrant would always reach it).
+            mx    %00
+gqExposeZOp
+            tyx
+            ldal  gqGrid,x                ; erase | expose quadrants (as gqExposeOp)
+            oral  gqGrid+1,x
             and   #GQ_ERASE
             sta   tmp5                    ; mask * 2
             lda   #0
@@ -674,8 +766,8 @@ gqExposeOp
             beq   :out                    ; Pad cell
             FIN
             DO    GRID_UNALIGNED_Y
-            bit   #$0001                  ; Pad cell or edge cell (bit 0: the addresses are even, and
-            bne   :special                ; span $1Bxx - $9Cxx, so no high bit is free)
+            bit   #$0001                  ; Pad cell or edge cell
+            bne   :special
             FIN
             tay
             DO    GRID_CELL_STATS
@@ -700,12 +792,11 @@ gqExposeOp
             lsr
             lsr
             tax
-            jmp   (gridXETbl,x)           ; (by the cell's erase routine set: top or bottom)
+            jmp   (gridXETbl,x)
             FIN
 
-; Clear handler (after a full render).  Y = cell.  DBR = K.
             mx    %00
-gqClearOp
+gqClearZOp
             lda   #0
             sta   gqGrid,y
             rts
@@ -739,8 +830,8 @@ gqMarkCiram
 :off        ply
             rts
 
-; Called after a full render: drawSprites marked the expose nibble, filled in the cell array and recorded
-; the sprites, so just clear the cells and rotate the arrays.
+; Called after a full render: drawSprites marked the expose nibble and filled in the cell array (and
+; recorded the 8x8 sprites), so just carry or clear the cells and rotate the arrays.
             mx    %00
 gridEndFull
             phb
@@ -752,38 +843,44 @@ gridEndFull
             DO    GRID_SPRITE_SKIP
             jsr   gqSkipSync              ; Every sprite was drawn
             FIN
+            lda   #gqCode+1               ; The cells kept are written from the start of the array
+            sta   GridKPtr
             lda   GridLPtr
             dec
             tax
             phk
             phk
             ply
+            lda   _ppuctrl                ; 8x16 sprites: carry the cells; 8x8: zero them (records)
+            and   #NES_PPUCTRL_SPRSIZE
+            beq   :cl8
             lda   #gqClearOp
-            jsr   gqRunCells
+            bra   :cl
+:cl8        lda   #gqClearZOp
+:cl         jsr   gqRunCells
             jsr   gqSwap
             plb
             rts
 
-; Make this frame's records the previous ones and reset the per-frame arrays.  DBR = K.
+; Make this frame's records the previous ones and reset the per-frame arrays; the cell list starts with
+; the cells the expose pass kept.  DBR = K.
             mx    %00
 gqSwap
-            lda   _ppuctrl                ; Records of 8x16 sprites can't be skipped next frame
+            lda   _ppuctrl                ; 8x16 sprites can't be skipped next frame
             and   #NES_PPUCTRL_SPRSIZE
             sta   gqPrevTall
-            lda   gqRecBase
-            sta   gqPrevBase
             lda   gqRecEnd
             sta   gqPrevEnd
             lda   gqRecBase
-            cmp   #gqRec
+            sta   gqPrevBase
+            cmp   #gqRec                  ; The other array
             beq   :second
             lda   #gqRec
             bra   :set
 :second     lda   #gqRec+GQ_RECBYTES
 :set        sta   gqRecBase
-            sta   gqRecPtr
             sta   gqRecEnd
-            lda   #gqCode+1
+            lda   GridKPtr
             sta   GridLPtr
             stz   gmtEnd
             stz   gmtOverflow
@@ -1038,15 +1135,19 @@ gqSkipClear
             bra   :l
 :out        rts
 
-; Record a skipped sprite for the next frame, from the cell / pattern gqSkipPrepare computed.  Called from
-; drawSprites (DBR = tiledata).  X = OAM offset, preserved.
+; Record a skipped sprite for the next frame, at its OAM index, from the cell / pattern gqSkipPrepare
+; computed.  Called from drawSprites (DBR = $01).  X = OAM offset, preserved.
             mx    %00
 gridRecordSprite8
             phx
             phb
             phk
             plb
-            ldy   gqRecPtr
+            txa                           ; The record at entry X / 4: X * 3 / 2 (GQ_RENTRY = 6)
+            lsr                           ; (C = 0: X is a multiple of 4)
+            adc   2,s
+            adc   gqRecBase
+            tay
             lda   gqSC,x
             sta:  $0001,y
             lda   gqSI,x
@@ -1054,51 +1155,42 @@ gridRecordSprite8
             tax
             lda   gqR8Tbl,x
             sta:  $0004,y
-            tya                           ; The next record down: the sprites are drawn last to first
-            sec
-            sbc   #GQ_RENTRY
-            sta   gqRecPtr
             plb
             plx
             rts
 
-; A sprite that is hidden entirely (sprClipTop) is not marked: its record erases nothing next frame.
-; Called from drawSprites (any DBR).  X = OAM offset, preserved.
+; A hidden 8x8 sprite (sprClipTop) is not marked: its record erases nothing next frame.  Called from
+; drawSprites (any DBR).  X = OAM offset, preserved.
+            DO    SPRITE_CLIP
             mx    %00
 gridRecordNone
             phx
             phb
             phk
             plb
-            ldy   gqRecPtr
+            txa                           ; The record at entry X / 4 (as gridRecordSprite8)
+            lsr
+            adc   2,s
+            adc   gqRecBase
+            tax
             lda   #gqRepNop
-            sta:  $0004,y
-            tya                           ; The next record down: the sprites are drawn last to first
-            sec
-            sbc   #GQ_RENTRY
-            sta   gqRecPtr
+            sta:  $0004,x
             plb
             plx
             rts
+            FIN
 
-; The records are in OAM_COPY order, one per sprite, so gqSkipPrepare finds sprite k's record at entry k.
-; drawSprites draws the sprites from the last to the first, and every sprite writes exactly one record
-; (gridMarkSprite8/16, gridRecordSprite8 or gridRecordNone), so the write pointer starts at the last
-; sprite's entry and moves down one entry per sprite.  A path that skipped a record would put the
-; records out of step.  Set the end of this frame's records (where the replay pokes its RTS) and the
-; write pointer from the sprite count.  Called from drawSprites (any DBR).  A is trashed.
+; The records are in OAM_COPY order, one per 8x8 sprite, so gqSkipPrepare finds sprite k's record at entry
+; k.  Every 8x8 sprite writes its own (gridMarkSprite8, gridRecordSprite8 or gridRecordNone); 8x16 sprites
+; write none (the expose pass carries them, and the next frame doesn't replay: gqPrevTall).  Set the end of
+; this frame's records (where the replay pokes its RTS).  Called from drawSprites (DBR = K).
             mx    %00
 gridRecordsBegin
-            ldal  spriteCount             ; count * 4
-            pha
+            lda   spriteCount             ; count * 4
             lsr                           ; count * 2 (C = 0)
-            adc   1,s                     ; 6 * count = GQ_RENTRY * count
-            adcl  gqRecBase
-            stal  gqRecEnd
-            sec
-            sbc   #GQ_RENTRY              ; the last sprite's entry
-            stal  gqRecPtr
-            pla
+            adc   spriteCount             ; 6 * count = GQ_RENTRY * count
+            adc   gqRecBase
+            sta   gqRecEnd
             rts
 
 gqRepNop    rts
@@ -1112,11 +1204,8 @@ gqQuadWords dw    0,4,4,8,4,8,8,12,4,8,8,12,8,12,12,16   ; words copied per mask
 ; Class of a sprite's line k or pixel p in its cell: {0}, {1-3}, {4}, {5-7} (the patterns, ppu_grid_marks.s)
 gqClsTbl    db    0,1,1,1,2,3,3,3,0
 
-gqCell      dw    0
-gqEraseEnd  dw    0
 gqRunEnd    dw    0
 gqRecBase   dw    0
-gqRecPtr    dw    0                         ; Write pointer (moves down: see gridRecordsBegin)
 gqRecEnd    dw    0                         ; End of this frame's records
 gqPrevBase  dw    0
 gqPrevEnd   dw    0

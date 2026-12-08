@@ -81,9 +81,9 @@ sprTmp2                equ pputmp+4
 sprTmp3                equ pputmp+6
 sprTmp4                equ pputmp+8
 
-unused76               equ   76
-unused78               equ   78
-unused80               equ   80
+gqCell                 equ   76          ; Grid dirty renderer: the cell of the sprite being marked
+GridKPtr               equ   78          ; (3 bytes) Grid dirty renderer: long write pointer of the cells kept for the next frame
+unused81               equ   81
 GridLPtr               equ   82          ; Grid dirty renderer (quad mode): write pointer of the cell list
 NtmPtr                 equ   84          ; PPUFlushQueuesAlt: long pointer to the shadow buffer being drawn (4 bytes)
 NtmTMask               equ   88          ; PPUFlushQueuesAlt: tiles written in the group this period

@@ -11,8 +11,10 @@
  * patterns (pattern n = k class * 4 + p class; gridKCls[y] | gridPCls[x] = n * 2).  For each one this writes
  * routines with the masks as immediates and the cells the sprite doesn't reach left out:
  *
- *   gqR8_n / gqR16_n   replay (erase byte), called from a record: Y = cell, X = the list write pointer
- *                      (in and out), DBR = K
+ *   gqR8_n             replay (erase byte), called from a record: Y = cell, X = the list write pointer
+ *                      (in and out), DBR = K.  Only 8x8 sprites have records: an 8x16 sprite's quadrants
+ *                      reach the next frame through the cells themselves (gqExposeOp carries the expose
+ *                      byte into the erase byte)
  *   gqR8L_n            gqR8_n that loads X from GridLPtr first (the skip cascade; the caller stores X back)
  *   gqM8_n / gqM16_n   new sprite (expose byte), entered with a jmp from gridMarkSprite8/16 after their
  *                      phx / phb, which they undo
@@ -110,7 +112,8 @@ function replay(cs) {
     L.push(ins('rts'));
 }
 
-// New sprite: the cells are mostly listed already (the replay), so the first touch is out of line
+// New sprite: the cells are mostly listed already (carried from the last frame, or the replay), so the first
+// touch is out of line
 function mark(cs, epilogue) {
     cs.forEach((c, i) => {
         const g = grid(c.off);
@@ -163,9 +166,6 @@ for (let n = 0; n < 16; n++) {
     L.push(`gqH8_${n}`);
     mark(c8, ['rts']);
     L.push('            mx    %00');
-    L.push(`gqR16_${n}`);
-    replay(c16);
-    L.push('            mx    %00');
     L.push(`gqM16_${n}`);
     mark(c16, ['plb', 'plx', 'rts']);
     L.push('');
@@ -176,7 +176,6 @@ tbl('gqR8Tbl', (n) => `gqR8_${n}`);
 tbl('gqR8LTbl', (n) => `gqR8L_${n}`);
 tbl('gqM8Tbl', (n) => `gqM8_${n}`);
 tbl('gqH8Tbl', (n) => `gqH8_${n}`);
-tbl('gqR16Tbl', (n) => `gqR16_${n}`);
 tbl('gqM16Tbl', (n) => `gqM16_${n}`);
 L.push('; An 8x8 sprite\'s quadrants in either nibble, per cell (the skip cascade\'s test)');
 ['TL', 'TR', 'BL', 'BR'].forEach((name, i) => {

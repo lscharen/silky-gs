@@ -60,33 +60,6 @@ gqH8_0
             sta   gqGrid,y
             jmp   :d0
             mx    %00
-gqR16_0
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$001E
-            sta   gqGrid,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            rts   
-            mx    %00
 gqM16_0
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -220,59 +193,6 @@ gqH8_1
             lda   #$0A00
             sta   gqGrid+2,y
             jmp   :d1
-            mx    %00
-gqR16_1
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$001E
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$000A
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            rts   
             mx    %00
 gqM16_1
             lda   gqGrid,y
@@ -440,59 +360,6 @@ gqH8_2
             sta   gqGrid+2,y
             jmp   :d1
             mx    %00
-gqR16_2
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0014
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$000A
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            rts   
-            mx    %00
 gqM16_2
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -659,59 +526,6 @@ gqH8_3
             sta   gqGrid+2,y
             jmp   :d1
             mx    %00
-gqR16_3
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0014
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$001E
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$001E
-            sta   gqGrid+GQ_PITCH2+2,y
-            rts   
-            mx    %00
 gqM16_3
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -877,46 +691,6 @@ gqH8_4
             lda   #$0600
             sta   gqGrid+GQ_PITCH2,y
             jmp   :d1
-            mx    %00
-gqR16_4
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$001E
-            sta   gqGrid,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0006
-            sta   gqGrid+GQ_PITCH2X2,y
-            rts   
             mx    %00
 gqM16_4
             lda   gqGrid,y
@@ -1157,85 +931,6 @@ gqH8_5
             lda   #$0200
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
-            mx    %00
-gqR16_5
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$001E
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$000A
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0006
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$0002
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
             mx    %00
 gqM16_5
             lda   gqGrid,y
@@ -1525,85 +1220,6 @@ gqH8_6
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
             mx    %00
-gqR16_6
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0014
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$000A
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0004
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$0002
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
-            mx    %00
 gqM16_6
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -1892,85 +1508,6 @@ gqH8_7
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
             mx    %00
-gqR16_7
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0014
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$001E
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$001E
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0004
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$0006
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
-            mx    %00
 gqM16_7
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -2168,46 +1705,6 @@ gqH8_8
             lda   #$0600
             sta   gqGrid+GQ_PITCH2,y
             jmp   :d1
-            mx    %00
-gqR16_8
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0018
-            sta   gqGrid,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0006
-            sta   gqGrid+GQ_PITCH2X2,y
-            rts   
             mx    %00
 gqM16_8
             lda   gqGrid,y
@@ -2448,85 +1945,6 @@ gqH8_9
             lda   #$0200
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
-            mx    %00
-gqR16_9
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0018
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$0008
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0006
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$0002
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
             mx    %00
 gqM16_9
             lda   gqGrid,y
@@ -2816,85 +2234,6 @@ gqH8_10
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
             mx    %00
-gqR16_10
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0010
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$0008
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0004
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$0002
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
-            mx    %00
 gqM16_10
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -3183,85 +2522,6 @@ gqH8_11
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
             mx    %00
-gqR16_11
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0010
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$0018
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$001E
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0004
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$0006
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
-            mx    %00
 gqM16_11
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -3459,46 +2719,6 @@ gqH8_12
             lda   #$1E00
             sta   gqGrid+GQ_PITCH2,y
             jmp   :d1
-            mx    %00
-gqR16_12
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0018
-            sta   gqGrid,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$001E
-            sta   gqGrid+GQ_PITCH2X2,y
-            rts   
             mx    %00
 gqM16_12
             lda   gqGrid,y
@@ -3739,85 +2959,6 @@ gqH8_13
             lda   #$0A00
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
-            mx    %00
-gqR16_13
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0018
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$0008
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$001E
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$001E
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$000A
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
             mx    %00
 gqM16_13
             lda   gqGrid,y
@@ -4107,85 +3248,6 @@ gqH8_14
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
             mx    %00
-gqR16_14
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0010
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$0008
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$000A
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0014
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$000A
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
-            mx    %00
 gqM16_14
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -4474,85 +3536,6 @@ gqH8_15
             sta   gqGrid+GQ_PITCH2+2,y
             jmp   :d3
             mx    %00
-gqR16_15
-            lda   gqGrid,y
-            bne   :h0
-            tya                           ; First touch: append "ldy #cell"
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h0         ora   #$0010
-            sta   gqGrid,y
-            lda   gqGrid+2,y
-            bne   :h1
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h1         ora   #$0018
-            sta   gqGrid+2,y
-            lda   gqGrid+GQ_PITCH2,y
-            bne   :h2
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h2         ora   #$0014
-            sta   gqGrid+GQ_PITCH2,y
-            lda   gqGrid+GQ_PITCH2+2,y
-            bne   :h3
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h3         ora   #$001E
-            sta   gqGrid+GQ_PITCH2+2,y
-            lda   gqGrid+GQ_PITCH2X2,y
-            bne   :h4
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h4         ora   #$0014
-            sta   gqGrid+GQ_PITCH2X2,y
-            lda   gqGrid+GQ_PITCH2X2+2,y
-            bne   :h5
-            tya                           ; First touch: append "ldy #cell"
-            clc   
-            adc   #GQ_PITCH2X2+2
-            sta:  $0000,x
-            txa   
-            clc   
-            adc   #GQ_ENTRY
-            tax   
-            lda   #0
-:h5         ora   #$001E
-            sta   gqGrid+GQ_PITCH2X2+2,y
-            rts   
-            mx    %00
 gqM16_15
             lda   gqGrid,y
             beq   :n0                     ; First touch (out of line)
@@ -4656,7 +3639,6 @@ gqR8Tbl     dw    gqR8_0,gqR8_1,gqR8_2,gqR8_3,gqR8_4,gqR8_5,gqR8_6,gqR8_7,gqR8_8
 gqR8LTbl    dw    gqR8L_0,gqR8L_1,gqR8L_2,gqR8L_3,gqR8L_4,gqR8L_5,gqR8L_6,gqR8L_7,gqR8L_8,gqR8L_9,gqR8L_10,gqR8L_11,gqR8L_12,gqR8L_13,gqR8L_14,gqR8L_15
 gqM8Tbl     dw    gqM8_0,gqM8_1,gqM8_2,gqM8_3,gqM8_4,gqM8_5,gqM8_6,gqM8_7,gqM8_8,gqM8_9,gqM8_10,gqM8_11,gqM8_12,gqM8_13,gqM8_14,gqM8_15
 gqH8Tbl     dw    gqH8_0,gqH8_1,gqH8_2,gqH8_3,gqH8_4,gqH8_5,gqH8_6,gqH8_7,gqH8_8,gqH8_9,gqH8_10,gqH8_11,gqH8_12,gqH8_13,gqH8_14,gqH8_15
-gqR16Tbl    dw    gqR16_0,gqR16_1,gqR16_2,gqR16_3,gqR16_4,gqR16_5,gqR16_6,gqR16_7,gqR16_8,gqR16_9,gqR16_10,gqR16_11,gqR16_12,gqR16_13,gqR16_14,gqR16_15
 gqM16Tbl    dw    gqM16_0,gqM16_1,gqM16_2,gqM16_3,gqM16_4,gqM16_5,gqM16_6,gqM16_7,gqM16_8,gqM16_9,gqM16_10,gqM16_11,gqM16_12,gqM16_13,gqM16_14,gqM16_15
 ; An 8x8 sprite's quadrants in either nibble, per cell (the skip cascade's test)
 gqX8TL      dw    $1E1E,$1E1E,$1414,$1414,$1E1E,$1E1E,$1414,$1414,$1818,$1818,$1010,$1010,$1818,$1818,$1010,$1010

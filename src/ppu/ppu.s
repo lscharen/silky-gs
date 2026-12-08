@@ -329,7 +329,7 @@ drawSprites
 
         DO    SPRITE_CLIP
 :clip16 cmp   #16                     ; Hidden entirely: not set up, marked or drawn
-        bcs   :hide16
+        bcs   :next16
         DO    1-ENABLE_DIRTY_RENDERING
         SPR_SETUP 8
         FIN
@@ -342,11 +342,6 @@ drawSprites
         jsr   :drawSprite16c
         lda   #SPR16_TBL               ; (SPR16_TABLE moved it)
         sta   sprCompTbl
-        bra   :next16
-:hide16
-        DO    ENABLE_DIRTY_RENDERING
-        jsr   gridRecordNone
-        FIN
         bra   :next16
         FIN
 
