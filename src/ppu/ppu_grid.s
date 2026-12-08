@@ -504,6 +504,9 @@ gridSetPhase
             sta   gqPKC1+1
             sta   gqPKC2+1
             sta   gqPKC3+1
+            DO    1-SPRITE_CLIP
+            sta   gqPKC4+1                ; (gqSkipPrepare)
+            FIN
 :out        plb
             plx
             pla
