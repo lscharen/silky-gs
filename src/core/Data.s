@@ -151,7 +151,7 @@ gqSprXC     ds    256
             FIN
 gqSC        ds    256                     ; Per OAM offset: +0 cell, +2 pattern * 2, +3 skip flag
 gqSI        equ   gqSC+2                  ;   (byte; read as a word, the high byte is the skip flag)
-gqSkip      equ   gqSC+2                  ;   word: pattern * 2 | skip << 8 -- skip when >= $100
+gqSkip      equ   gqSC+2                  ;   word: pattern * 2 | skip flag $8000 (bmi), valid while gqUnch != 0
             FIN
 
 ; ---- rom_tiles.s: tile conversion lookup tables ----

@@ -215,19 +215,39 @@ drawSprites
         lsr                            ; (carry clear)
         adc   #SPR_COMP_TBL            ; (PPU_MEM is at the start of its bank)
         sta   sprCompTbl
+
+; The skip flags are only valid on a dirty frame with unchanged sprites (gqUnch != 0, see gqSkipPrepare):
+; the loop's bpl goes back to the flag test then, and past it otherwise.  (DBR = K.)
+
+        DO    ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP
+        sep   #$20
+        lda   #{:draw8-:bpl8-2}&$FF
+        ldy   gqUnch
+        beq   *+4
+        lda   #{:oam_loop_8x8-:bpl8-2}&$FF
+        sta   :bpl8+1
+        rep   #$20
         plb
+        txa                            ; (N = 0: X >= 0) enter at the bpl, for the first sprite
+        bra   :bpl8
+        FIN
+        DO    1-{ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP}
+        plb
+        FIN
 
 ; X = the OAM index for the whole loop, from the last sprite down to 0.  Everything a sprite goes through
 ; preserves it (a compiled sprite uses only Y), so the loop does not save it.
 
 :oam_loop_8x8
 
-        DO    ENABLE_DIRTY_RENDERING
-        ldal  gqSkip,x                ; Unchanged and out of reach of anything redrawn: just record it
-        cmp   #$0100                  ; (word = table index | skip flag << 8)
-        bcc   :draw8
-        jsr   gridRecordSprite8
-        bra   :next8
+        DO    ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP
+        ldal  gqSkip,x                ; Unchanged and out of reach of anything redrawn: skipped (its
+        bmi   :next8                  ; record is written)
+        DO    1-SPRITE_CLIP           ; Marked and recorded by the cascade: just set it up
+        SPRITE_PRE_DRAW 8
+        jsr   gridSetupSprite8
+        bra   :blit8
+        FIN
 :draw8
         FIN
 
@@ -245,7 +265,7 @@ drawSprites
         DO    ENABLE_DIRTY_RENDERING
         jsr   gridMarkSprite8     ; Set the sprite up (as SPR_SETUP) and mark the cells it covers
         FIN
-        ldal  OAM_COPY+1,x            ; Tile and attributes
+:blit8  ldal  OAM_COPY+1,x            ; Tile and attributes
         sta   sprTmp2
         jsr   :blitResolvedSprite
 
@@ -256,7 +276,7 @@ drawSprites
         dex
         dex
         dex
-        bpl   :oam_loop_8x8
+:bpl8   bpl   :oam_loop_8x8           ; (patched: see above)
 
         plb
         plb
