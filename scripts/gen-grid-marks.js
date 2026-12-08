@@ -11,17 +11,17 @@
  * patterns (pattern n = k class * 4 + p class; gridKCls[y] | gridPCls[x] = n * 2).  For each one this writes
  * routines with the masks as immediates and the cells the sprite doesn't reach left out:
  *
- *   gqR8_n             replay (erase byte), called from a record: Y = cell, X = the list write pointer
- *                      (in and out), DBR = K.  Only 8x8 sprites have records: an 8x16 sprite's quadrants
- *                      reach the next frame through the cells themselves (gqExposeOp carries the expose
- *                      byte into the erase byte)
- *   gqR8L_n            gqR8_n that loads X from GridLPtr first (the skip cascade; the caller stores X back)
+ *   gqR8_n / gqR16_n   replay (erase byte), called from a record: Y = cell, X = the list write pointer
+ *                      (in and out), DBR = K.  Every sprite has a record; after a frame of 8x16 sprites
+ *                      with nothing skipped, the next frame may use the carried cells instead (gqExposeOp)
+ *   gqR8L_n / gqR16L_n gqR8_n / gqR16_n that load X from GridLPtr first (the skip cascade; the caller
+ *                      stores X back)
  *   gqM8_n / gqM16_n   new sprite (expose byte), entered with a jmp from gridMarkSprite8/16 after their
  *                      phx / phb, which they undo
- *   gqH8_n             gqM8_n that returns with rts (the skip cascade)
+ *   gqH8_n / gqH16_n   gqM8_n / gqM16_n that return with rts (the skip cascade)
  *
- * and their dispatch tables, indexed by n * 2, plus gqX8TL/TR/BL/BR: the 8x8 masks in both nibbles, for the
- * skip cascade's test.  Then the copy routines of the erase pass (one set per code field bank) and the
+ * and their dispatch tables, indexed by n * 2, plus gqX8TL/TR/BL/BR and gqX16TL/TR/ML/MR/BL/BR: the masks
+ * in both nibbles, per cell, for the skip cascade's test.  Then the copy routines of the erase pass (one set per code field bank) and the
  * expose pass, one per quadrant mask, and their dispatch tables gridEQTbl / gridXQTbl.  With
  * GRID_UNALIGNED_Y (assembly time), also the edge row copies (forward / backward line sequences per pass,
  * their entry tables and stubs, 4 more gridEQTbl sets and gridXETbl).
@@ -168,22 +168,33 @@ for (let n = 0; n < 16; n++) {
     L.push('            mx    %00');
     L.push(`gqM16_${n}`);
     mark(c16, ['plb', 'plx', 'rts']);
+    L.push('            mx    %00');
+    L.push(`gqH16_${n}`);
+    mark(c16, ['rts']);
+    L.push('            mx    %00');
+    L.push(`gqR16L_${n}`);
+    L.push(ins('ldx', 'GridLPtr'));
+    L.push(`gqR16_${n}`);
+    replay(c16);
     L.push('');
 }
 
 const tbl = (name, f) => L.push(pad(name, 12) + 'dw    ' + [...Array(16).keys()].map(f).join(','));
 tbl('gqR8Tbl', (n) => `gqR8_${n}`);
+tbl('gqR16Tbl', (n) => `gqR16_${n}`);
 tbl('gqR8LTbl', (n) => `gqR8L_${n}`);
-tbl('gqM8Tbl', (n) => `gqM8_${n}`);
+tbl('gqR16LTbl', (n) => `gqR16L_${n}`);
 tbl('gqH8Tbl', (n) => `gqH8_${n}`);
+tbl('gqH16Tbl', (n) => `gqH16_${n}`);
+tbl('gqM8Tbl', (n) => `gqM8_${n}`);
 tbl('gqM16Tbl', (n) => `gqM16_${n}`);
-L.push('; An 8x8 sprite\'s quadrants in either nibble, per cell (the skip cascade\'s test)');
-['TL', 'TR', 'BL', 'BR'].forEach((name, i) => {
-    tbl(`gqX8${name}`, (n) => {
-        const m = quads(8, REP[n >> 2], REP[n & 3], i >> 1, i & 1) * 2;
-        return hex4(m | (m << 8));
-    });
-});
+L.push('; A sprite\'s quadrants in either nibble, per cell (the skip cascade\'s test)');
+const xmask = (h, r, c) => (n) => {
+    const m = quads(h, REP[n >> 2], REP[n & 3], r, c) * 2;
+    return hex4(m | (m << 8));
+};
+['TL', 'TR', 'BL', 'BR'].forEach((name, i) => tbl(`gqX8${name}`, xmask(8, i >> 1, i & 1)));
+['TL', 'TR', 'ML', 'MR', 'BL', 'BR'].forEach((name, i) => tbl(`gqX16${name}`, xmask(16, i >> 1, i & 1)));
 L.push('');
 
 // Copy routines, one per quadrant mask.  A mask's routine copies its highest quadrant, then continues with

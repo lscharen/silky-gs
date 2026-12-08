@@ -429,6 +429,15 @@ gqPKC2
             tax
             rep   #$30                    ; X high byte is 0
             mx    %00
+            lda   2,s                     ; Record "ldy #cell / jsr gqR16_n" at the sprite's OAM index
+            lsr                           ; (as gridMarkSprite8)
+            adc   2,s
+            adc   #gqRec
+            tay
+            lda   gqCell
+            sta:  $0001,y
+            lda   gqR16Tbl,x
+            sta:  $0004,y
             ldy   gqCell
             jmp   (gqM16Tbl,x)            ; Marks the cells, then plb / plx / rts
 
@@ -448,12 +457,26 @@ gridDrawDirty
             jsr   gqSkipPrepare           ; Unchanged sprites: their records are disabled
             FIN
 
-; 1. Replay the previous frame's 8x8 sprites into the erase nibble: call the record array.  (8x16
-;    sprites are in the erase nibble already: the expose pass carried them.)
+; 1. Replay the previous frame's sprites into the erase nibble: call the record array.  After a frame
+;    whose cells were carried (8x16 sprites, nothing skipped) they are in the erase nibble already,
+;    unless this frame skips: the carried quadrants don't tell the sprites apart, so they are cleared and
+;    the records replayed instead.
 
-            lda   gqPrevTall
-            bne   :rdone
-            ldx   gqPrevEnd
+            lda   gqCarried
+            beq   :replay
+            lda   gqUnch
+            beq   :rdone
+            lda   GridLPtr                ; Clear the carried cells (the list holds only them so far)
+            dec
+            tax
+            phk
+            phk
+            ply
+            lda   #gqClearZOp
+            jsr   gqRunCells
+            lda   #gqCode+1
+            sta   GridLPtr
+:replay     ldx   gqPrevEnd
             sep   #$20
             mx    %10
             lda   #$60                    ; RTS after the last record
@@ -542,9 +565,6 @@ gridDrawDirty
 ; 4. New sprites (mark the expose nibble, extend the cell array and record themselves)
 
             jsr   drawSprites
-            DO    GRID_SPRITE_SKIP
-            stz   gqUnch                  ; (no skip flags in a full render's drawSprites)
-            FIN
             jsr   _ShadowOn
 
 ; 5. Expose every cell, and carry it into the next frame
@@ -558,13 +578,18 @@ gridDrawDirty
             dec
             tax
             ldy   #$0101                  ; Run with DBR = $01 (the expose routines index the SHR page)
-            lda   _ppuctrl                ; 8x16 sprites: carry the cells; 8x8: zero them (records)
+            lda   gqUnch                  ; 8x16 sprites, none skipped: carry the cells; otherwise zero
+            bne   :ex8                    ; them (the records erase the sprites next frame)
+            lda   _ppuctrl
             and   #NES_PPUCTRL_SPRSIZE
+            sta   gqCarried
             beq   :ex8
             lda   #gqExposeOp
             bra   :ex
-:ex8        lda   #gqExposeZOp
+:ex8        stz   gqCarried
+            lda   #gqExposeZOp
 :ex         jsr   gqRunCells
+            stz   gqUnch                  ; (no skip flags in a full render's drawSprites)
             DO    GRID_CELL_STATS
             lda   tmp7
             sta   gbExpose
@@ -850,12 +875,17 @@ gridEndFull
             ply
             lda   _ppuctrl                ; 8x16 sprites: carry the cells; 8x8: zero them (records)
             and   #NES_PPUCTRL_SPRSIZE
+            sta   gqCarried
             beq   :cl8
             lda   #gqClearOp
             bra   :cl
 :cl8        lda   #gqClearZOp
 :cl         jsr   gqRunCells
             jsr   gqSwap
+            DO    GRID_SPRITE_SKIP        ; No skipping next frame: a full render may not have shown every
+            lda   #$FFFF                  ; line (a custom renderer's PPU_DrawScreenRange), so a sprite it
+            sta   gqPrevSz                ; drew may still be at its old place on the screen.  The next
+            FIN                           ; frame exposes every sprite's cells
             plb
             rts
 
@@ -863,9 +893,9 @@ gridEndFull
 ; the cells the expose pass kept.  DBR = K.
             mx    %00
 gqSwap
-            lda   _ppuctrl                ; 8x16 sprites can't be skipped next frame
+            lda   _ppuctrl                ; The records' sprite size (skipping needs the same next frame)
             and   #NES_PPUCTRL_SPRSIZE
-            sta   gqPrevTall
+            sta   gqPrevSz
             lda   gqRecEnd
             sta   gqPrevEnd
             lda   GridKPtr
@@ -875,9 +905,9 @@ gqSwap
             rts
 
 ; ---------------------------------------------------------------------------
-; Unchanged-sprite skip (GRID_SPRITE_SKIP, 8x8 sprites only)
+; Unchanged-sprite skip (GRID_SPRITE_SKIP)
 ; ---------------------------------------------------------------------------
-; A sprite whose 4 OAM bytes match the previous frame's (same index) is "unchanged".  Its record is
+; A sprite whose 4 OAM bytes match the previous frame's (same index, same sprite size) is "unchanged".  Its record is
 ; disabled (it erases nothing) and it is not redrawn -- unless the area being redrawn reaches it:
 ;
 ;   erase set = old positions of changed / vanished sprites + background / attribute cells
@@ -890,10 +920,11 @@ gqSwap
 ;
 ; On such a frame (gqUnch != 0) every sprite is recorded for the next frame before drawSprites: an unchanged
 ; one already is (skipped or redrawn, at the same place: its record stays), a changed one by the cascade,
-; which also marks it.  So drawSprites only sets a drawn sprite up (gridSetupSprite8): a redrawn unchanged sprite needs
-; no marks, its quadrants are in the erase set.  (With SPRITE_CLIP, drawSprites marks and records the
-; changed and redrawn sprites itself, as without the skip.)  The skip flag is bit 15 of gqSkip; it is only
-; valid while gqUnch != 0 (drawSprites' 8x8 loop doesn't read it otherwise), so it is never cleared.
+; which also marks it.  So drawSprites only sets a drawn sprite up (gridSetupSprite8/16): a redrawn
+; unchanged sprite needs no marks, its quadrants are in the erase set.  (With SPRITE_CLIP, drawSprites
+; marks and records the changed and redrawn sprites itself, as without the skip.)  The skip flag is bit 15
+; of gqSkip; it is only valid while gqUnch != 0 (drawSprites' loops don't read it otherwise), so it is
+; never cleared.
 
 ; Per sprite (X = OAM offset): changed test.  An unchanged sprite gets its cell (from its record) and
 ; pattern and the skip flag, and its record is disabled (jsr -> bit abs at +3); a changed one gets no skip
@@ -906,16 +937,37 @@ gqSkipPrepare
             stz   gqUnch
             lda   _ppuctrl
             and   #NES_PPUCTRL_SPRSIZE
-            ora   gqPrevTall
+            cmp   gqPrevSz
             beq   :go
-            jmp   gqSkipSync              ; 8x16 now or last frame: no skipping
-:go
+            jmp   gqSkipSync              ; The sprite size changed: no skipping
+:go         sta   gqTall                  ; This frame's sprite size (0 / $20)
+            DO    SPRITE_CLIP
+            ldx   #gqR8Tbl                ; The record routines of this frame's sprite size
+            tay
+            beq   *+5
+            ldx   #gqR16Tbl
+            stx   :rtbl+1
+            FIN
+            DO    GRID_UNALIGNED_Y        ; An 8x16 sprite reaches one row further down
+            tax
+            lda   gqEdgeHi
+            cpx   #0
+            beq   *+6
+            sec
+            sbc   #GQ_PITCH2
+            sta   gqEdgeHiS
+            FIN
             DO    1-SPR_PIXEL_SHIFT
             lda   _ppuscroll_x            ; The scroll's parity changed since the sprites were drawn (the
             eor   gqLastPar               ; byte it shows didn't): a sprite at an odd pixel moves a byte
             and   #$0001                  ; even if its OAM bytes didn't change, so none is skipped
             beq   *+5
             jmp   gqSkipSync
+            sep   #$20                    ; The parity, for this frame's sprite coordinates (as drawSprites)
+            lda   _ppuscroll_x
+            and   #$01
+            sta   sprXPar
+            rep   #$20
             FIN
             ldx   #0
             ldy   #gqRec                  ; Y = sprite X's record
@@ -933,7 +985,7 @@ gqSkipPrepare
             DO    GRID_UNALIGNED_Y        ; frame's too).  A sprite that touches an edge row is never
             cmp   gqEdgeLo                ; skipped: the edge copies ignore the quadrant masks, so they
             bcc   :chg                    ; can reach any of its quadrants
-            cmp   gqEdgeHi
+            cmp   gqEdgeHiS
             bcs   :chg
             FIN
             sta   gqSC,x
@@ -943,10 +995,9 @@ gqSkipPrepare
             ldy   OAM_COPY+3,x
             FIN
             DO    1-SPR_PIXEL_SHIFT
-            lda   _ppuscroll_x
-            and   #$01
+            lda   OAM_COPY+3,x            ; + the scroll's parity
             clc
-            adc   OAM_COPY+3,x
+            adc   sprXPar
             bcc   *+4
             lda   #$FF
             tay
@@ -978,7 +1029,7 @@ gqSkipPrepare
             DO    GRID_UNALIGNED_Y
             cpy   gqEdgeLo
             bcc   :chgy
-            cpy   gqEdgeHi
+            cpy   gqEdgeHiS
             bcs   :chgy
             FIN
             pha
@@ -989,7 +1040,7 @@ gqSkipPrepare
             ldy   gqRecK                  ; Its record, rewritten (and disabled: jsr -> bit abs)
             sta:  $0001,y
             plx
-            lda   gqR8Tbl,x
+:rtbl       lda   gqR8Tbl,x               ; (patched: gqR8Tbl / gqR16Tbl)
             sta:  $0004,y
             ldx   gqLoopX
             sep   #$20
@@ -1063,10 +1114,9 @@ gqCellIdx
             lda   OAM_COPY+3,x
             FIN
             DO    1-SPR_PIXEL_SHIFT
-            lda   _ppuscroll_x            ; the pixel the sprite is drawn at: + the scroll's parity
-            and   #$01
-            clc
-            adc   OAM_COPY+3,x
+            lda   OAM_COPY+3,x            ; the pixel the sprite is drawn at: + the scroll's parity
+            clc                           ; (sprXPar, set by gqSkipPrepare)
+            adc   sprXPar
             bcc   *+4
             lda   #$FF
             FIN
@@ -1098,17 +1148,11 @@ gqPKC3
             ldx   gqLoopX
             rts
 
-; GQ_PREV_OAM := OAM_COPY (every sprite was drawn), entries past the count invalidated.  DBR = K.
-;
-; Not needed while the sprites are 8x16: they are never skipped, and the first 8x8 frame after them
-; comes here anyway (gqPrevTall), so GQ_PREV_OAM is only read after it has been synced again.
+; GQ_PREV_OAM := OAM_COPY (every sprite was drawn), entries past the count invalidated, and the records
+; that the last gqSkipPrepare disabled enabled again.  DBR = K.
             mx    %00
 gqSkipSync
             stz   gqUnch
-            lda   _ppuctrl
-            and   #NES_PPUCTRL_SPRSIZE
-            beq   *+3
-            rts
             ldy   gqBitEnd                ; Enable the records the last gqSkipPrepare disabled (bit -> jsr)
             beq   :sync
             stz   gqBitEnd
@@ -1159,8 +1203,11 @@ gqSkipCascade
             bne   *+3
             rts
             ldx   #0
+            lda   gqTall
+            beq   :c1
+            jmp   :c1_16
 :c1         cpx   spriteCount
-            bcs   :casc
+            bcs   :casc8
             lda   gqSkip,x
             bmi   :c1n
             jsr   gqCellIdx               ; Changed sprite: A = pattern * 2, Y = gqCell = cell
@@ -1177,14 +1224,14 @@ gqSkipCascade
             sta:  $0004,y
             ldy   gqCell
             FIN
-            jsr   (gqH8Tbl,x)             ; Its new position (drawSprites doesn't mark it again)
+            jsr   (gqH8Tbl,x)            ; Its new position (drawSprites doesn't mark it again)
             ldx   gqLoopX
 :c1n        inx
             inx
             inx
             inx
             bra   :c1
-:casc       stz   gqMore
+:casc8      stz   gqMore
             ldx   #0
 :c2         cpx   spriteCount
             bcs   :c2e
@@ -1222,7 +1269,80 @@ gqSkipCascade
             inx
             bra   :c2
 :c2e        lda   gqMore
-            bne   :casc
+            bne   :casc8
+            rts
+
+; The same for 8x16 sprites (three rows of cells)
+:c1_16      cpx   spriteCount
+            bcs   :casc16
+            lda   gqSkip,x
+            bmi   :c1n16
+            jsr   gqCellIdx               ; Changed sprite: A = pattern * 2, Y = gqCell = cell
+            tax
+            DO    1-SPRITE_CLIP           ; Its record ("ldy #cell / jsr gqR16_n" at entry OAM offset / 4)
+            lda   gqLoopX
+            lsr
+            adc   gqLoopX
+            adc   #gqRec
+            tay
+            lda   gqCell
+            sta:  $0001,y
+            lda   gqR16Tbl,x
+            sta:  $0004,y
+            ldy   gqCell
+            FIN
+            jsr   (gqH16Tbl,x)            ; Its new position (drawSprites doesn't mark it again)
+            ldx   gqLoopX
+:c1n16      inx
+            inx
+            inx
+            inx
+            bra   :c1_16
+:casc16     stz   gqMore
+            ldx   #0
+:d2         cpx   spriteCount
+            bcs   :d2e
+            lda   gqSkip,x
+            bpl   :d2n
+            stx   gqLoopX
+            ldy   gqSC,x
+            lda   gqSI,x
+            and   #$00FF
+            tax
+            lda   gqGrid,y
+            and   gqX16TL,x
+            bne   :hit16
+            lda   gqGrid+2,y
+            and   gqX16TR,x
+            bne   :hit16
+            lda   gqGrid+GQ_PITCH2,y
+            and   gqX16ML,x
+            bne   :hit16
+            lda   gqGrid+GQ_PITCH2+2,y
+            and   gqX16MR,x
+            bne   :hit16
+            lda   gqGrid+GQ_PITCH2X2,y
+            and   gqX16BL,x
+            bne   :hit16
+            lda   gqGrid+GQ_PITCH2X2+2,y
+            and   gqX16BR,x
+            bne   :hit16
+            ldx   gqLoopX
+            bra   :d2n
+:hit16      jsr   (gqR16LTbl,x)
+            stx   GridLPtr
+            ldx   gqLoopX
+            lda   gqSkip,x
+            and   #$00FF
+            sta   gqSkip,x
+            inc   gqMore
+:d2n        inx
+            inx
+            inx
+            inx
+            bra   :d2
+:d2e        lda   gqMore
+            bne   :casc16
             rts
 
 ; Set a sprite up for drawing (sprTmp1, sprShift, sprTmp4), as gridMarkSprite8 does, for a sprite that the
@@ -1251,9 +1371,32 @@ gridSetupSprite8
             plb
             plx
             rts
+
+            mx    %00
+gridSetupSprite16
+            phx
+            phb
+            phk
+            plb
+            sep   #$30
+            mx    %11
+            DO    SPR_PIXEL_SHIFT
+            ldy   OAM_COPY+3,x            ; X-coordinate
+            lda   OAM_COPY,x              ; Y-coordinate (already adjusted by +1)
+            tax
+            GQ_SPR_SETUP 16
+            FIN
+            DO    1-SPR_PIXEL_SHIFT
+            GQ_SPR_SETUP0
+            FIN
+            rep   #$30
+            mx    %00
+            plb
+            plx
+            rts
             FIN
 
-; A hidden 8x8 sprite (sprClipTop) is not marked: its record erases nothing next frame.  Called from
+; A hidden sprite (sprClipTop) is not marked: its record erases nothing next frame.  Called from
 ; drawSprites (any DBR).  X = OAM offset, preserved.
             DO    SPRITE_CLIP
             mx    %00
@@ -1274,11 +1417,11 @@ gridRecordNone
             rts
             FIN
 
-; The records are in OAM_COPY order, one per 8x8 sprite, so gqSkipPrepare finds sprite k's record at entry
-; k.  Every 8x8 sprite has its own (gridMarkSprite8, gridRecordNone, or before drawSprites on a frame with
-; skipping: kept by gqSkipPrepare or written by gqSkipCascade); 8x16 sprites
-; write none (the expose pass carries them, and the next frame doesn't replay: gqPrevTall).  Set the end of
-; this frame's records (where the replay pokes its RTS).  Called from drawSprites (DBR = K).
+; The records are in OAM_COPY order, one per sprite, so gqSkipPrepare finds sprite k's record at entry k.
+; Every sprite has its own (gridMarkSprite8/16, gridRecordNone, or before drawSprites on a frame with
+; skipping: kept by gqSkipPrepare or written by gqSkipCascade).  (After a frame of 8x16 sprites with
+; nothing skipped, the next frame uses the carried cells instead, unless it skips: gqCarried.)  Set the end
+; of this frame's records (where the replay pokes its RTS).  Called from drawSprites (DBR = K).
             mx    %00
 gridRecordsBegin
             lda   spriteCount             ; count * 4
@@ -1313,7 +1456,13 @@ gqRec       ds    GQ_RECBYTES             ; The record code array (one entry per
 gqCode      ds    GQ_CODEBYTES            ; Cell code array
 gqGrid      ds    GQ_BYTES
 gqOAMEnd    dw    256
-gqPrevTall  dw    1                       ; (no skipping before the first full frame)
+gqPrevSz    dw    $FFFF                   ; Sprite size of the records (no skipping before the first full frame)
+gqCarried   dw    1                       ; The last frame carried its cells (no records before the first)
+gqTall      dw    0                       ; gqSkipPrepare: this frame's sprite size, 0 / $20 (the loops
+                                          ; that depend on it are chosen once per frame)
+            DO    GRID_UNALIGNED_Y
+gqEdgeHiS   dw    0                       ; gqEdgeHi, one row up for 8x16 sprites
+            FIN
 gqUnch      dw    0                       ; Unchanged sprites this frame (0: no skipping, no cascade)
 gqRecK      dw    0
 gqBitEnd    dw    0                       ; End of the records gqSkipPrepare may have disabled (0: none)

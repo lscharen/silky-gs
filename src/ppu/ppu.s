@@ -313,9 +313,36 @@ drawSprites
 :is_8x16
         lda   #SPR16_TBL               ; The fast path's keys include the pattern table (:drawSprite16)
         sta   sprCompTbl
+
+        DO    ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP
+        sep   #$20                     ; (the skip flags, as in the 8x8 loop)
+        lda   #{:draw16-:bpl16-2}&$FF
+        ldy   gqUnch
+        beq   *+4
+        lda   #{:oam_loop_8x16-:bpl16-2}&$FF
+        sta   :bpl16+1
+        rep   #$20
         plb
+        txa                            ; (N = 0: X >= 0) enter at the bpl, for the first sprite
+        bra   :bpl16
+        FIN
+        DO    1-{ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP}
+        plb
+        FIN
 
 :oam_loop_8x16
+
+        DO    ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP
+        ldal  gqSkip,x                ; Unchanged and out of reach of anything redrawn: skipped (its
+        bmi   :next16                 ; record is written)
+        DO    1-SPRITE_CLIP           ; Marked and recorded by the cascade: just set it up
+        SPRITE_PRE_DRAW 16
+        jsr   gridSetupSprite16
+        jsr   :drawSprite16
+        bra   :next16
+        FIN
+:draw16
+        FIN
 
 ; The game can hide the sprite's top lines (sprClipTop, see SPRITE_PRE_DRAW and SPRITE_CLIP).
 
@@ -341,7 +368,7 @@ drawSprites
         dex
         dex
         dex
-        bpl   :oam_loop_8x16
+:bpl16  bpl   :oam_loop_8x16          ; (patched: see above)
 
         plb
         plb
@@ -349,7 +376,7 @@ drawSprites
 
         DO    SPRITE_CLIP
 :clip16 cmp   #16                     ; Hidden entirely: not set up, marked or drawn
-        bcs   :next16
+        bcs   :hide16
         DO    1-ENABLE_DIRTY_RENDERING
         SPR_SETUP 8
         FIN
@@ -362,6 +389,11 @@ drawSprites
         jsr   :drawSprite16c
         lda   #SPR16_TBL               ; (SPR16_TABLE moved it)
         sta   sprCompTbl
+        bra   :next16
+:hide16
+        DO    ENABLE_DIRTY_RENDERING
+        jsr   gridRecordNone           ; (a record that erases nothing next frame)
+        FIN
         bra   :next16
         FIN
 
@@ -722,6 +754,9 @@ sprCacheMiss
 as_bitmap
         phx                           ; the OAM index
 as_bitmap_saved
+        DO   ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP*SPR_PIXEL_SHIFT
+        jsr  sprApprox
+        FIN
         DO   HAS_CHR_RAM              ; The tile's address first: reconvert it if CHR-RAM changed it
         lda  sprTmp2-1
         and  #$FF00
@@ -844,6 +879,10 @@ sprChrCheck
         mx    %00
 SprQueueShift
         SPR_STAT SPR_ST_SHREQ
+        DO   ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP
+        lda  #$FFFF                    ; Drawn a pixel to the left: the grid renderer must not skip it
+        stal PPU_MEM+GQ_PREV_OAM,x     ; next frame (X = the OAM index)
+        FIN
         phx
         ldal PPU_MEM+SPR_PEND_CNT
         cmp  #2*SPR_COMPILE_PER_RENDER
@@ -875,6 +914,10 @@ SprQueueShift
         mx    %00
 SprQueueTall
         SPR_STAT SPR_ST_SHREQ
+        DO   ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP
+        lda  #$FFFF                    ; Drawn a pixel to the left: the grid renderer must not skip it
+        stal PPU_MEM+GQ_PREV_OAM,x     ; next frame (X = the OAM index)
+        FIN
         phx
         ldal PPU_MEM+SPR_PEND_CNT
         cmp  #2*SPR_COMPILE_PER_RENDER
@@ -894,6 +937,20 @@ SprQueueTall
         stal PPU_MEM+SPR_PEND_CNT
 :full   plx
         rtl
+        FIN
+
+; as_bitmap: on an odd pixel the bitmap is drawn a pixel to the left (until the sprite is compiled), so the
+; grid renderer must not skip the sprite next frame.  The OAM index is at 3,s.  X is trashed.
+        DO   ENABLE_DIRTY_RENDERING*GRID_SPRITE_SKIP*SPR_PIXEL_SHIFT
+        mx    %00
+sprApprox
+        lda  sprShift
+        beq  :exact
+        lda  3,s
+        tax
+        lda  #$FFFF
+        stal PPU_MEM+GQ_PREV_OAM,x
+:exact  rts
         FIN
 
 ; Lines to hide at the top of the sprite being drawn, set by the game's SPRITE_PRE_DRAW callback
