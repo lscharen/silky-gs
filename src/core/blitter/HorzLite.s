@@ -78,12 +78,10 @@ _Apply
 ; bank manipulations done without worrying about changing the bank.
 ;
 ; The saved PEA opcode and low operand byte in the even page are copied back over the BRA
-; that was patched in the exit page.
+; that was patched in the exit page.  stkOldExit = the row-relative offset of the patched exits.
+; Uses no direct page temporaries (only _Apply's own), so it can run in the middle of
+; _BltSetupAlt (_RestoreSetupCallback) as well as from stkRestore.
 _RestoreBG0OpcodesCallback
-:draw_count_x2      equ   tmp3
-:exit_addr          equ   tmp4
-:btable_low         equ   tmp6
-
                     phb
 
                     asl                               ; 2 x :virt_line
@@ -91,9 +89,9 @@ _RestoreBG0OpcodesCallback
 
                     txa
                     asl
-                    sta   :draw_count_x2              ; this is the number of lines we will do right now
+                    sta   rstCountX2                  ; this is the number of lines we will do right now
                     asl
-                    adc   :draw_count_x2              ; multiple by 6 to calculate the jump offset
+                    adc   rstCountX2                  ; multiple by 6 to calculate the jump offset
 
                     eor   #$FFFF
                     sec
@@ -106,13 +104,13 @@ _RestoreBG0OpcodesCallback
                     rep   #$21
 
                     lda   BTableLow,y                ; Get the address of the first code field line
-                    sta   :btable_low
                     adc   #_E_EXIT_OFFSET            ; The saved PEA opcode and operand
                     tax
 
-                    lda   :btable_low
+                    lda   BTableLow,y
+                    clc
                     adc   BltSegPage                 ; The exit is in this CIRAM page
-                    adc   :exit_addr
+                    adc   stkOldExit
                     tay
 
                     plb                              ; Pop one byte to set the bank to the code field
@@ -120,6 +118,19 @@ _RestoreBG0OpcodesCallback
 
                     plb                              ; Restore the current bank
                     rts
+
+; _BltSetupAlt, when a range's exits move: put the old ones back, then patch the new ones, in one pass
+; (A = physical row, X = number of lines, as _Apply passes them)
+_RestoreSetupCallback
+                    pha
+                    phx
+                    jsr   _RestoreBG0OpcodesCallback
+                    plx
+                    pla
+                    jmp   _SetupPEAFieldLines
+
+stkOldExit          dw    0                          ; row-relative offset of the exits being restored
+rstCountX2          dw    0
 
 
 ; Copy from the offset at X to the offset at Y

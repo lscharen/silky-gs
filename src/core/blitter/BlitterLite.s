@@ -14,7 +14,9 @@
 
 _BltRangeLite
                 DO    JOYSTICK_SUPPORT
-                jsr   JoyScanDisarm  ; The code field reads the joystick itself (JoyProbes.s): no scanline interrupts
+                lda   joyScanArmed   ; The code field reads the joystick itself (JoyProbes.s): no scanline interrupts
+                beq   *+5            ; (tested here: only the grid renderer arms them, ppu_grid_quads.s)
+                jsr   JoyScanDisarm
                 FIN
                 sty   tmp0           ; Range check
                 cpx   tmp0
@@ -177,7 +179,9 @@ _BltRangeLiteBody
 :last_line      equ   tmp1
 :jmp_low_save   equ   tmp2
 
-                jsr   nbgInvalidate       ; The background is drawn: no line is known to be blank
+                lda   nbgAny              ; The background is drawn: no line is known to be blank
+                beq   *+5                 ; (tested here: none is, except after a background-off render)
+                jsr   nbgInvalidate
 
                 clc
                 lda   :last_line
@@ -500,7 +504,14 @@ _BltSetupAlt
                lda   #1
                sta   stkSkipEntry
                bra   :patch
-:new_x         jsr   stkRestore           ; The exits move: put the old ones back first
+:new_x         ldy   #_SetupPEAFieldLines ; The exits move.  Old exits that are still patched are put
+               lda   stkPatched,x         ; back in the same pass as the new patches
+               beq   :new_cb
+               stz   stkPatched,x
+               lda   stkExitAddr,x
+               sta   stkOldExit
+               ldy   #_RestoreSetupCallback
+:new_cb        sty   stkPatchCb
                lda   stkCurXM             ; The even / odd opcode only changes with the offset's parity
                eor   stkKeyXM,x
                and   #$0001
@@ -511,8 +522,10 @@ _BltSetupAlt
 
 :patch         lda   :virt_start
                ldx   :num_lines
-               ldy   #_SetupPEAFieldLines
+               ldy   stkPatchCb
                jsr   _Apply
+               lda   #_SetupPEAFieldLines ; (the default for the next setup)
+               sta   stkPatchCb
 
                ldx   stkCurSlot
                lda   :exit_addr
@@ -523,8 +536,8 @@ _BltSetupAlt
 :done          lda   :exit_addr
                rts
 
-; Restore the exits of entry X if they are patched.  X and tmp1 - tmp12 are preserved (it is called
-; in the middle of _BltSetupAlt).  DBR = K.
+; Restore the exits of entry X if they are patched.  X and the tmp variables are preserved (it is
+; called in the middle of _BltSetupAlt): the callback uses none, and _Apply only tmp1 / tmp2.  DBR = K.
                mx    %00
 stkRestore
                lda   stkPatched,x
@@ -534,19 +547,9 @@ stkRestore
                phx
                pei   tmp1
                pei   tmp2
-               pei   tmp3
-               pei   tmp4
-               pei   tmp5
-               pei   tmp6
-               pei   tmp7
-               pei   tmp8
-               pei   tmp9
-               pei   tmp10
-               pei   tmp11
-               pei   tmp12
 
                lda   stkExitAddr,x
-               sta   tmp4                 ; :exit_addr of _RestoreBG0OpcodesCallback
+               sta   stkOldExit           ; (_RestoreBG0OpcodesCallback)
                lda   stkKeyCount,x
                pha
                lda   stkKeyVirt,x
@@ -554,26 +557,6 @@ stkRestore
                ldy   #_RestoreBG0OpcodesCallback
                jsr   _Apply
 
-               pla
-               sta   tmp12
-               pla
-               sta   tmp11
-               pla
-               sta   tmp10
-               pla
-               sta   tmp9
-               pla
-               sta   tmp8
-               pla
-               sta   tmp7
-               pla
-               sta   tmp6
-               pla
-               sta   tmp5
-               pla
-               sta   tmp4
-               pla
-               sta   tmp3
                pla
                sta   tmp2
                pla
@@ -888,3 +871,4 @@ stkCurSlot     dw    0
 stkNextSlot    dw    0                    ; Entry to replace when all are in use
 stkSkipEntry   dw    0                    ; non-zero: _SetupPEAFieldLines skips the entry patches
 stkSetOpcode   dw    1                    ; non-zero: _SetupPEAFieldLines writes the even / odd opcode
+stkPatchCb     dw    _SetupPEAFieldLines  ; the patch pass's callback (_RestoreSetupCallback: also restore)
