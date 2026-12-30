@@ -119,3 +119,116 @@ ppuPalWrites
         lup  32
         dw   $FFFF
         --^
+
+; Color emphasis: PPUMASK bits 5-7 (red, green, blue on the NTSC PPU).  The NES darkens the channels that
+; aren't emphasized; here, while any bit is set, each IIgs channel whose bit is clear is scaled by 3/4
+; (EMPH_TAB), and with all three set every channel is.  Applied to the CLUT (palette 0) by RenderDraw, from
+; the latched PPUMASK, after the game's PRE_RENDER has loaded this render's colors.
+;
+; emphBase holds the colors without the tint and emphOut the tinted ones written to the CLUT.  A slot
+; that no longer holds its emphOut color was written by someone else since (ppu_3F00 and the [direct]
+; cells on the NES task, a palette load): that color is its new base.  Each slot is read, compared and
+; written with interrupts off, so a write from the NES task can't come in between.  Free while the game
+; doesn't use emphasis.  DBR = this bank, 16-bit registers.
+        mx   %00
+ApplyEmphasis
+        lda  _ppumask
+        and  #$00E0
+        tay                             ; Y = the emphasis
+        ora  emphCur
+        bne  :on
+        rts                             ; none, and none applied
+:on     sty  emphNew
+        sep  #$30                       ; the channels to darken: offsets into EMPH_TAB (0 or 16)
+        mx   %11
+        stz  emphAttR
+        stz  emphAttG
+        stz  emphAttB
+        ldx  #$10
+        tya
+        beq  :set                       ; no emphasis: back to the base colors
+        cmp  #$E0
+        beq  :dark                      ; all three: every channel
+        bit  #$20
+        bne  :red
+        stx  emphAttR
+:red    bit  #$40
+        bne  :green
+        stx  emphAttG
+:green  bit  #$80
+        bne  :set
+        stx  emphAttB
+        bra  :set
+:dark   stx  emphAttR
+        stx  emphAttG
+        stx  emphAttB
+:set    rep  #$30
+        mx   %00
+
+        ldx  #30
+:slot   php
+        sei
+        ldal SHR_PALETTES,x
+        ldy  emphCur
+        beq  :take                      ; nothing applied: the CLUT holds the colors
+        cmp  emphOut,x
+        beq  :ours
+:take   sta  emphBase,x                 ; a new color for this slot
+        bra  :tint
+:ours   ldy  emphNew                    ; the tint is still right unless the emphasis changed
+        cpy  emphCur
+        beq  :next
+:tint   jsr  emphTint
+        sta  emphOut,x
+        stal SHR_PALETTES,x
+:next   plp
+        dex
+        dex
+        bpl  :slot
+        lda  emphNew
+        sta  emphCur
+        rts
+
+; A = emphBase,X with the tint (emphAttR / G / B).  16-bit registers in and out (X < $100: 8-bit index
+; registers here, so tay doesn't take the high byte of A).
+        mx   %00
+emphTint
+        sep  #$30
+        mx   %11
+        lda  emphBase+1,x               ; $0R
+        and  #$0F
+        ora  emphAttR
+        tay
+        lda  EMPH_TAB,y
+        xba                             ; the high byte
+        lda  emphBase,x                 ; $GB: blue
+        and  #$0F
+        ora  emphAttB
+        tay
+        lda  EMPH_TAB,y
+        sta  emphTmp
+        lda  emphBase,x                 ; green
+        lsr
+        lsr
+        lsr
+        lsr
+        ora  emphAttG
+        tay
+        lda  EMPH_TAB,y
+        asl
+        asl
+        asl
+        asl
+        ora  emphTmp
+        rep  #$30
+        mx   %00
+        rts
+
+emphCur  dw   0                         ; the emphasis applied to the CLUT (PPUMASK & $E0)
+emphNew  dw   0
+emphAttR db   0                         ; 0, or $10 to darken the channel (EMPH_TAB's second row)
+emphAttG db   0
+emphAttB db   0
+emphTmp  db   0
+emphBase ds   32                        ; the CLUT's colors without the tint
+emphOut  ds   32                        ; the tinted colors written to the CLUT

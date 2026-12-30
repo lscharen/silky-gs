@@ -4,7 +4,7 @@ setlocal
 REM Build the 800KB ProDOS images holding one game, for distribution
 REM
 REM   %1 = path of the Cadius tool
-REM   %2 = the game: smb, bf, lo, wump, ic, eb, dk, mb, zelda, contra, tetris, duckhunt or bench (npm run
+REM   %2 = the game: smb, bf, lo, wump, ic, eb, dk, mb, zelda, contra, tetris, duckhunt, ff1 or bench (npm run
 REM        build-image:<game>); with no game, every game but bench (npm run build:dist)
 REM
 REM Two images, named after the application (e.g. ZeldaGS), both with the application's name as the
@@ -18,14 +18,15 @@ REM                               disk made by scripts\make-boot-disk.bat) with 
 REM                               /System/Start, which GS/OS launches at boot (its saves and settings
 REM                               go next to it, in 1/)
 REM
-REM ContraGS is the largest, at about 360KB, and the boot files take about 210KB; the builds take the
-REM zeros out of the files, so every game fits on an 800KB disk, boot files included.
+REM ContraGS is the largest, at about 360KB (FinalFantasyGS about 345KB), and the boot files take about
+REM 210KB; the builds take the zeros out of the files, so every game fits on an 800KB disk, boot files
+REM included.
 
 set CADIUS="%~1"
 set GAME=%~2
 
 if "%GAME%"=="" (
-    for %%G in (smb bf lo wump ic eb dk mb zelda contra tetris duckhunt) do (
+    for %%G in (smb bf lo wump ic eb dk mb zelda contra tetris duckhunt ff1) do (
         call "%~f0" %1 %%G
         if errorlevel 1 exit /b 1
     )
@@ -46,8 +47,9 @@ if /i "%GAME%"=="bench" set APP=.\src\games\bench\BenchGS
 if /i "%GAME%"=="contra" set APP=.\src\games\contra\src\ContraGS
 if /i "%GAME%"=="tetris" set APP=.\src\games\tg-tetris\TetrisGS
 if /i "%GAME%"=="duckhunt" set APP=.\src\games\duckhunt\DuckHuntGS
+if /i "%GAME%"=="ff1" set APP=.\src\games\ff1\FinalFantasyGS
 if "%APP%"=="" (
-    echo build-single: unknown game "%GAME%" -- use smb, bf, lo, wump, ic, eb, dk, mb, zelda, contra, tetris, duckhunt or bench
+    echo build-single: unknown game "%GAME%" -- use smb, bf, lo, wump, ic, eb, dk, mb, zelda, contra, tetris, duckhunt, ff1 or bench
     exit /b 1
 )
 

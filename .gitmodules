@@ -1,0 +1,3 @@
+[submodule "src/games/ff1/src"]
+	path = src/games/ff1/src
+	url = https://github.com/Entroper/FF1Disassembly

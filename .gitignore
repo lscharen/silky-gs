@@ -2,3 +2,4 @@ node_modules/
 emu/
 /build/
 /src/game/
+__pycache__

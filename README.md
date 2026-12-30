@@ -70,6 +70,7 @@ mapper adapter.
 | Lights Out | `build:lo` | NROM |
 | Wumpus | `build:wump` | NROM |
 | The Legend of Zelda | `build:zelda` | MMC1, CHR-RAM |
+| Final Fantasy | `build:ff1` | MMC1, CHR-RAM |
 
 ## Prerequisites
 
@@ -85,6 +86,13 @@ The tool locations are set in the `config` section of `package.json`. Update the
 match your installation.
 
 ## Building
+
+Final Fantasy is converted from a [disassembly](https://github.com/Entroper/FF1Disassembly) that is a
+git submodule. Fetch it once before running `build:ff1` or `build:all`:
+
+```
+git submodule update --init
+```
 
 ```
 npm run build:smb      # build one game (see the table above for the targets)

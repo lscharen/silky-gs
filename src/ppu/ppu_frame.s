@@ -90,6 +90,10 @@ RenderDraw ENT
             phk
             plb
 
+; PPUMASK's color emphasis bits: tint the CLUT (ppu_palette.s).  Here, after the game's PRE_RENDER has
+; loaded this render's colors.
+            jsr  ApplyEmphasis
+
 ; If there are background updates to make, force a screen refresh.  Here and not in RenderLatch: the
 ; game's PRE_RENDER hook runs in between and can add to the frozen queues.  The grid renderer decides
 ; for itself in gridPrepare, since it can apply a limited number of background tile updates directly.
