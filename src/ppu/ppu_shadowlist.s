@@ -159,15 +159,34 @@ shadowBitmapToList
 
         jsr  ensureShadowBitmap           ; (built on demand)
 
-        sep  #$30
+        stz  shadowListCount              ; zero out the shadow list count
 
+        sep  #$10                        ; 8-bit index registers (16-bit A for the scan below)
+        mx   %01
         ldy  #y_offset_rows               ; Start at the top of the physical screen and walk the bitmap for 25 bytes (200 lines of height)
-        lda  #0
-        sta  shadowListCount              ; zero out the shadow list count
 
-; This loop is called when we are not tracking a sprite range
-:zero_loop
+; Not tracking a sprite range: skip the empty lines 16 at a time (two bitmap bytes, with a 16-bit load).  The
+; last load can read the byte after the screen's: a non-zero one is found to be past the end below.
+:zscan
         lda  shadowBitmap0,y
+        bne  :zfound
+        iny
+        iny
+        cpy  #y_height_rows+y_offset_rows
+        bcc  :zscan
+        bra  :exit
+
+:zfound
+        sep  #$20
+        mx   %11
+        lda  shadowBitmap0,y              ; The first of the two bytes, or else the second
+        bne  :zero_chk
+        iny
+        cpy  #y_height_rows+y_offset_rows
+        bcs  :exit                        ; (the byte after the screen's)
+        lda  shadowBitmap0,y
+
+; A = a byte with a sprite line, Y = its index (from :zfound, or the rest of a byte that ended a range)
 :zero_chk
         beq  :zero_next
         tax
@@ -180,10 +199,12 @@ shadowBitmapToList
 
 :zero_next
         iny
-        cpy  #y_height_rows+y_offset_rows ; +1              ; End at byte 27
-        bcc  :zero_loop
-        bra  :exit           ; ended while not tracking a sprite, so exit the function
+        cpy  #y_height_rows+y_offset_rows
+        bcs  :exit                        ; ended while not tracking a sprite, so exit the function
+        rep  #$20
+        bra  :zscan
 
+        mx   %11
 :one_loop
         lda  shadowBitmap0,y          ; if the next byte is all sprite, just continue
         cmp  #$FF

@@ -706,6 +706,26 @@ APU_COUNT_N             mac
                         FIN
                         <<<
 
+; A length counter: ]1 = the channel, ]2 = its halt flag in REG1.  It counts down to 0 (the channel is
+; silenced), unless halted.  A length loaded since the last DOC update (CH_LOADED) is not clocked until
+; that update has shown it: the 60Hz driver clocks a whole frame before it updates the DOC, and without
+; this a note loaded during the frame would be clocked for the part of the frame before it was written:
+; a length of 2 (e.g. SMB's brick shatter and short drum beats) would be silenced before it ever sounded.
+; (A macro, expanded once per channel by apu_clock: it runs on every tick.  No labels: the bne skips the 14
+; bytes of the count.)
+CLOCK_LENGTH            mac
+                        lda   #]2
+                        and   APU_CH+]1+CH_REG1
+                        ora   APU_CH+]1+CH_LOADED
+                        bne   *+16
+                        lda   APU_CH+]1+CH_LENGTH
+                        sec
+                        sbc   apu_halves
+                        bcs   *+4
+                        lda   #0
+                        sta   APU_CH+]1+CH_LENGTH
+                        <<<
+
 PULSE_HALT_FLAG      equ $20
 NOISE_HALT_FLAG      equ $20     ; noise and pulse channels have halt flag in same bit position in REG1
 PULSE_CONST_VOL_FLAG equ $10
@@ -743,18 +763,10 @@ apu_clock
                         lda   apu_halves
                         beq   :quarter
 
-                        lda   #PULSE_HALT_FLAG          ; the length counters
-                        ldx   #CH_PULSE1
-                        jsr   clock_length
-                        lda   #PULSE_HALT_FLAG
-                        ldx   #CH_PULSE2
-                        jsr   clock_length
-                        lda   #TRIANGLE_HALT_FLAG
-                        ldx   #CH_TRIANGLE
-                        jsr   clock_length
-                        lda   #NOISE_HALT_FLAG
-                        ldx   #CH_NOISE
-                        jsr   clock_length
+                        CLOCK_LENGTH CH_PULSE1;PULSE_HALT_FLAG     ; the length counters
+                        CLOCK_LENGTH CH_PULSE2;PULSE_HALT_FLAG
+                        CLOCK_LENGTH CH_TRIANGLE;TRIANGLE_HALT_FLAG
+                        CLOCK_LENGTH CH_NOISE;NOISE_HALT_FLAG
 
 :sweep                  lda   APU_PULSE1_REG2           ; the sweep units, once per half frame, while
                         bpl   :sweep2                   ; enabled (see clock_sweep)
@@ -774,23 +786,6 @@ apu_clock
                         jsr   clock_envelope
                         ldx   #CH_NOISE
                         jmp   clock_envelope
-
-; A length counter: X = the channel, A = its halt flag in REG1.  It counts down to 0 (the channel is
-; silenced), unless halted.  A length loaded since the last DOC update (CH_LOADED) is not clocked until
-; that update has shown it: the 60Hz driver clocks a whole frame before it updates the DOC, and without
-; this a note loaded during the frame would be clocked for the part of the frame before it was written:
-; a length of 2 (e.g. SMB's brick shatter and short drum beats) would be silenced before it ever sounded.
-clock_length
-                        and   APU_CH+CH_REG1,x
-                        ora   APU_CH+CH_LOADED,x
-                        bne   :out
-                        lda   APU_CH+CH_LENGTH,x
-                        sec
-                        sbc   apu_halves
-                        bcs   *+4
-                        lda   #0
-                        sta   APU_CH+CH_LENGTH,x
-:out                    rts
 
 ; One clock of a pulse channel's sweep unit: X = the channel (CH_PULSE1 / CH_PULSE2).  The divider counts
 ; down from P (REG2 bits 4-6) to 0 and then, if the shift count isn't 0, the period moves by period >> shift:
@@ -991,7 +986,7 @@ update_doc_registers
                         APU_COUNT apu_stat_update
                         stz   APU_PULSE1_LENGTH_LOADED      ; the lengths loaded since the last update are
                         stz   APU_PULSE2_LENGTH_LOADED      ; shown now: clocked from the next tick on
-                        stz   APU_TRIANGLE_LENGTH_LOADED    ; (clock_length)
+                        stz   APU_TRIANGLE_LENGTH_LOADED    ; (CLOCK_LENGTH)
                         stz   APU_NOISE_LENGTH_LOADED
 
                         ldy   #CH_PULSE1

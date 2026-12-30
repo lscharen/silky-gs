@@ -343,8 +343,9 @@ NES_TriggerNMI
 ;
 ;   1. The joystick's scanline interrupts (JoyScanService), while armed during dirty renders
 ;   2. The DOC timer oscillator (APU_timer_tick), the 120 / 240Hz audio
-;   3. The VBL: the interrupt's hardware frame (P at 4,s, PC at 5,s, PBR at 7,s) is redirected to
-;      irqPost (saved in irqSave*), which runs vblWork and the scheduler after the rti
+;   3. The VBL: a second hardware frame, for irqPost, is put under the interrupt's own (P at 4,s, PC at
+;      5,s, PBR at 7,s; it moves up to 8,s - 11,s, untouched), so the rti goes to irqPost, which runs
+;      vblWork and the scheduler and finds the interrupted code's frame on the stack, as saveCtx leaves it
 ;
 ; Then rti if any of them was handled.  Nothing else is cleared, so another pending source holds the IRQ
 ; line and comes right back here; a pass that finds none of ours goes to the firmware.  A scanline pass
@@ -358,9 +359,9 @@ NES_TriggerNMI
 ; An emulation-mode interrupt has a 3-byte frame with no PBR, so the scheduler can't switch out of it:
 ; the firmware takes it, and irqVbl runs only vblWork (the dirty renders that arm the scanline interrupts
 ; run in native mode).  A VBL the firmware must take (a GS/OS call in progress, bank 0 I/O off) is
-; redirected all the same, to run only the scheduler: the firmware's rti lands in irqPost after irqVbl.  BRKs (the firmware's stubs at
-; $C071 / $C074 enter with V set for a BRK, clear for an IRQ) go to the firmware.  The firmware gets the
-; registers, P and the mode exactly as they were.
+; redirected all the same, to run only the scheduler: the firmware's rti lands in irqPost after irqVbl.
+; BRKs (the firmware's stubs at $C071 / $C074 enter with V set for a BRK, clear for an IRQ) go to the
+; firmware.  The firmware gets the registers, P and the mode exactly as they were.
 ;
 ; The register widths on entry are the interrupted code's: the tests run with an 8-bit A (A is saved in
 ; full first); X and Y are saved before anything that uses them.
@@ -460,21 +461,23 @@ irqHook
             stal  irqPass
             dec
 :redirect   stal  irqPostWork
-            lda   4,s                     ; The hardware frame's P and PBR to irqSave*, and P = interrupts
-            stal  irqSaveP                ; off, 16-bit registers, PBR = this bank
-            lda   7,s
-            stal  irqSavePBR
-            lda   #$04
-            sta   4,s
-            phk
-            pla
-            sta   7,s
-            rep   #$20
-            lda   5,s                     ; The PC
-            stal  irqSavePC
-            lda   #irqPost
+            rep   #$20                    ; Four bytes under the saved A and P for irqPost's frame: the
+            mx    %01                     ; interrupted code's frame stays where the interrupt put it
+            pha                           ; (any value)
+            pha
+            lda   5,s                     ; The saved A, moved down
+            sta   1,s
+            lda   7,s                     ; The saved P, moved down, and the frame's P = $04: interrupts
+            and   #$00FF                  ; off, 16-bit registers
+            ora   #$0400
+            sta   3,s
+            lda   #irqPost                ; The frame's PC
             sta   5,s
             sep   #$20
+            mx    %11
+            phk                           ; and PBR = this bank (8,s - 11,s: the interrupted code's frame)
+            pla
+            sta   7,s
             bra   :taken
 
 :vbl_fw     lda   #1                      ; In this same pass
@@ -577,6 +580,9 @@ vblWork
 
 :out        rts
 
+IRQ_POST_PBR equ  13                      ; irqPost: the interrupted code's PBR (its frame's last byte) is
+                                          ; at 13,s (schedTask, called with jsr: 15,s)
+
 ; schedTask
 ;
 ; The scheduler.  Decides which task runs after this VBL: returns C = 1 to switch tasks.  Called by
@@ -613,7 +619,7 @@ schedTask
             bcc   :out
 
             sep   #$20                    ; Never preempt the NES task in the ENGINE segment (e.g. halfway
-            lda   irqSavePBR              ; through a PPU write: the shims in ppu_regs.s); try again on the
+            lda   IRQ_POST_PBR+2,s        ; through a PPU write: the shims in ppu_regs.s); try again on the
             cmp   #^RenderLatch           ; next VBL.  Code the NES task must not be preempted in goes there.
             rep   #$20                    ; (The interrupted PBR = the ENGINE bank?)
             beq   :out
@@ -625,34 +631,17 @@ schedTask
 :out        clc
             rts
 
-irqSaveA    dw    0                       ; irqPost's saved A
-irqSavePC   dw    0                       ; The interrupted code's hardware frame (irqHook)
-irqSaveP    db    0
-irqSavePBR  db    0
-
 ; irqPost
 ;
-; Where a native-mode interrupt with a VBL returns (irqHook redirects its hardware frame), after the
-; interrupt handling has completely finished: interrupts off, 16-bit registers, the interrupted code's
-; registers, D and DBR.  Puts the interrupted code's hardware frame back on the stack and the registers
+; Where a native-mode interrupt with a VBL returns (irqHook puts a frame for it under the interrupt's), after
+; the interrupt handling has completely finished: interrupts off, 16-bit registers, the interrupted code's
+; registers, D and DBR, and the interrupted code's hardware frame on top of the stack.  Pushes the registers
 ; on top of it, as saveCtx does, runs the VBL work (unless the firmware's irqVbl did) and the scheduler,
 ; then either returns to the interrupted code or switches tasks (saveCtxSwitch).  No scheduling while
 ; suspended, nor out of the firmware or the toolbox (PBR $E0 - $FF: e.g. the Desk Manager entering the
 ; CDA menu).
             mx    %00
 irqPost
-            stal  irqSaveA
-            sep   #$20
-            ldal  irqSavePBR
-            pha
-            rep   #$20
-            ldal  irqSavePC
-            pha
-            sep   #$20
-            ldal  irqSaveP
-            pha
-            rep   #$20
-            ldal  irqSaveA
             pha
             phx
             phy
@@ -671,7 +660,7 @@ irqPost
             ora   engineSuspended
             bne   :ret
             sep   #$20
-            lda   irqSavePBR
+            lda   IRQ_POST_PBR,s
             cmp   #$E0
             rep   #$20
             bcs   :ret

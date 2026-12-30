@@ -22,15 +22,16 @@
 ; Invariant after every frame (full or grid-dirty): the $01 playfield holds background + the current
 ; sprites, and the previous frame's sprite records cover exactly the cells of those sprites.
 
+; Sprites whose OAM bytes did not change, and which nothing being redrawn reaches, are neither
+; erased nor redrawn (8x8 sprites).  Defined in every build: drawSprites (ppu.s) tests it with
+; ENABLE_DIRTY_RENDERING, so it must exist when the grid is off.
+GRID_SPRITE_SKIP equ 1
+
             DO    ENABLE_DIRTY_RENDERING
 
 GRID_COLS   equ   32
 GRID_ROWS   equ   {y_height/8}
 GRID_MAX_METATILES equ 64                 ; Metatiles with redrawn tiles (palette changes or tile writes) tracked per frame
-
-; Sprites whose OAM bytes did not change, and which nothing being redrawn reaches, are neither
-; erased nor redrawn (8x8 sprites).
-GRID_SPRITE_SKIP equ 1
 
 ; Keep the frame / cell / tile counters (gs*) of the dirty and full renders (~150 cycles per frame;
 ; only for measurements)
@@ -504,6 +505,9 @@ gridSetPhase
             sta   gqPKC1+1
             sta   gqPKC2+1
             sta   gqPKC3+1
+            DO    1-SPRITE_CLIP
+            sta   gqPKC4+1                ; (gqSkipPrepare)
+            FIN
 :out        plb
             plx
             pla
@@ -659,6 +663,9 @@ gsMtCells       ds    4               ; Visible cells marked for those metatiles
 gsAttrFrames    ds    4               ; Grid-dirty frames with at least one attribute-driven cell
 gsEraseWords    ds    4               ; 16-bit words copied from the code field
 gsExposeWords   ds    4               ; 16-bit words exposed (copied with shadowing on)
+gsEraseCells    ds    4               ; (GRID_CELL_STATS) cells with erase quadrants, pads excluded
+gsEOCells       ds    4               ;   of those, cells with nothing to expose
+gsEOWords       ds    4               ;   words in quadrants erased but not exposed
 gsLastErased    dw    0
 gsLastExposed   dw    0
 gsLastSprTiles  dw    0

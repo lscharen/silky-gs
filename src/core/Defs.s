@@ -81,9 +81,9 @@ sprTmp2                equ pputmp+4
 sprTmp3                equ pputmp+6
 sprTmp4                equ pputmp+8
 
-unused76               equ   76
-unused78               equ   78
-unused80               equ   80
+gqCell                 equ   76          ; Grid dirty renderer: the cell of the sprite being marked
+GridKPtr               equ   78          ; (3 bytes) Grid dirty renderer: long write pointer of the cells kept for the next frame
+unused81               equ   81
 GridLPtr               equ   82          ; Grid dirty renderer (quad mode): write pointer of the cell list
 NtmPtr                 equ   84          ; PPUFlushQueuesAlt: long pointer to the shadow buffer being drawn (4 bytes)
 NtmTMask               equ   88          ; PPUFlushQueuesAlt: tiles written in the group this period
@@ -412,7 +412,6 @@ GQ_PREV_OAM   equ $6800               ; OAM_COPY as last drawn (256 bytes)
 GRID_CELL_SCR  equ $B000         ; SHR address of the cell
 GRID_CELL_PEA  equ $B800         ; code field address of the tile shown in the cell
 GRID_CELL_EQ   equ $C000         ; erase routine set (gridEQTbl): 0 = code field bank 1, 32 = bank 2, 64 = pad cell
-GRID_MAX_BG_TILES equ 64         ; Background tile cells in the quad grid's cell list (GQ_MAXCELLS)
 
 ; $C800-$CFFF / $E800-$EFFF: nametable shadow data buffers 0 / 1 (ppu_queues.s, NTM_SB0 / NTM_SB1)
 

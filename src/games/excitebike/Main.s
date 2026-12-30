@@ -189,5 +189,6 @@ EB_ScrollLock ENT
             put    ../../core/Graphics.s
             put    ../../core/Math.s
             put    ../../core/Memory.s
+            put    ../../core/LongData.s
             put    ../../core/blitter/BuildLite.s
 ; AUTOINC:END
